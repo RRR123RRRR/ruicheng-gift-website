@@ -20,3 +20,4 @@
 - 产品货盘接入：新增 `scripts/import_fulanna.py`，从《富安娜报价 - 新欧科-最新.xlsx》导入 207 款产品 + 205 张 WebP 图 → `site/assets/data/products.js|json`、`site/assets/products/`；重写 `site/products.html` 为数据驱动货盘页（搜索/类目筛选 chips 带数量/排序/加载更多/详情弹窗/询价预填）；contact.html 加预填条与 products.js；全站页脚产品链接改为 床品套件/被芯/枕芯/毛毯；新增 `docs/09_产品数据导入.md`；修复产品弹窗移动端底部吸底与详情首字符缺【
 - 按客户反馈改版：①价格改为「团购价(价格列,大字) + 原销售价(销售单价列,划线小字)」，卡片/弹窗/询价预填/排序同步；②全站联系方式替换为 小呈 19042498668、福田区富德生命大厦1305（邮箱位改联系人）；③客户 Logo 接入页头/页脚/关于页/favicon；④新增通用 `scripts/import_excel.py` + `configs/fulanna.json` + `scripts/extract_ppt.py`，新增 `docs/10_货盘上架流程.md`，github 选型新增 F 类 5 个项目；⑤关于页加品牌故事区
 - 新欧科洪多品牌货盘上架：新增 `scripts/import_hong.py`（11 sheet 配置、DISPIMG 解析、分类规则），导入 1057 款 → 总货盘 1264 款/12 品牌/1240 图；前台加品牌筛选 chips 与 `?brand=`；修「当前货盘」标签 undefined；docs/10、README、HANDOFF、scripts/README 同步
+- 新欧科杯壶表上架：新增 `scripts/import_cups.py`（3 sheet、合并单元格展开、组图共用、单价格列→团购价），导入 389 款（钛杯36/保温杯246/玻璃杯107）→ 总 1653 款/13 品牌/1627 图；docs/10、README、HANDOFF、scripts/README 同步

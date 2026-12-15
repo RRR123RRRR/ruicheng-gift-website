@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入 12 品牌 1264 款货盘**（富安娜 207 + 新欧科洪 1057，数据来自客户 Excel，由 `scripts/import_*` 生成；类目 + 品牌双筛选）；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
+官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入 13 品牌 1653 款货盘**（富安娜 207 + 新欧科洪 1057 + 新欧科杯壶 389，数据来自客户 Excel，由 `scripts/import_*` 生成；类目 + 品牌双筛选）；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
 
 ---
 
@@ -32,7 +32,7 @@
 | 首页 服务行业 | 「示例占位」7 个行业词 | 真实服务行业或客户 Logo（需授权） |
 | 首页 / 案例页 | 6 个示例案例（均标注占位） | 真实案例 + 授权客户名 + 实拍图 |
 | 首页 / 新闻页 | 6 篇示例文章标题与摘要 | 真实文章；详情页待建 |
-| 产品页 | ✅ 富安娜 207 款 + 新欧科洪 1057 款（11 品牌）= 1264 款、1240 张图；`scripts/import_fulanna.py` / `scripts/import_hong.py` 可重复导入；⏳ 待导入：新欧科燕之屋、飞剑钛杯、新欧科产品目录表 | 其余 Excel/PPT |
+| 产品页 | ✅ 富安娜 207 + 新欧科洪 1057 + 新欧科杯壶（钛杯 36/保温杯 246/玻璃杯 107）= **1653 款 / 13 品牌 / 1627 张图**；`scripts/import_fulanna.py` / `import_hong.py` / `import_cups.py` 可重复导入；⏳ 待导入：新欧科燕之屋、飞剑钛杯、新欧科产品目录表、若干 PPT/PDF | 其余 Excel/PPT |
 | 关于页 | 发展历程年份、4 个资质占位框 | 真实历程、证书图 |
 | 全站 | ✅ 品牌 Logo 已替换为客户提供的「瑞呈礼」徽标（`assets/img/logo-mark.png`、`logo-lockup.png`、favicon-64.png、apple-touch-icon.png）；⏳ 仍为占位：`粤ICP备XXXXXXXX号（占位）`、微信二维码 `assets/img/qr-placeholder.svg` | 真实备案号、微信二维码（可放小呈微信码） |
 | 联系表单 | 前端演示提交（`data-form`），无后端 | 接后端接口 / 企业微信机器人 / CRM |

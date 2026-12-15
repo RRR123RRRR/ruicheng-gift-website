@@ -6,6 +6,7 @@
 | `configs/fulanna.json` | 富安娜表的列映射 / 7 个类目 / 图片列配置 | 新品牌复制一份改字段即可 |
 | `import_fulanna.py` | 富安娜快捷入口（= import_excel + fulanna.json） | `"$PY" scripts/import_fulanna.py [xlsx路径]` |
 | `import_hong.py` | **新欧科洪货盘表**专用多 sheet 导入器（11 品牌，表头/列名各异；支持 WPS DISPIMG 嵌入图 + 浮动图；按品牌合并） | `"$PY" scripts/import_hong.py [xlsx路径]` |
+| `import_cups.py` | **新欧科 钛杯/保温杯/玻璃杯** 表导入器（3 sheet，合并单元格展开 + 组图共用，单价格列→团购价） | `"$PY" scripts/import_cups.py [xlsx路径]` |
 | `extract_ppt.py` | PPT/PPTX 产品目录提取：逐页标题+文字+导出图片，写 `slides.json` | `"$PY" scripts/extract_ppt.py "xxx.pptx"` |
 
 运行环境（openpyxl + Pillow + python-pptx）：

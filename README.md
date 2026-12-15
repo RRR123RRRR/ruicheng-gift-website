@@ -53,8 +53,8 @@ D:\hermes\wangzhan\
 │       ├── css/style.css     ← 主样式（含全部响应式断点）
 │       ├── css/pages.css     ← 内页样式
 │       ├── js/main.js        ← 交互脚本（菜单 / 动画 / Tab / 筛选 / 表单 / 货盘渲染 / 弹窗）
-│       ├── data/products.js|json ← 品牌货盘数据（1264 条 / 12 品牌，由 Excel 自动生成）
-│       ├── products/*.webp   ← 产品主图（1240 张，自动从 Excel 提取压缩）
+│       ├── data/products.js|json ← 品牌货盘数据（1653 条 / 13 品牌，由 Excel 自动生成）
+│       ├── products/*.webp   ← 产品主图（1627 张，自动从 Excel 提取压缩）
 │       └── img/              ← SVG 占位素材（logo、favicon、礼盒插画、二维码占位）
 │
 ├── github/                   ← GitHub 资源区（分类选型 6 类 25 个项目 / 仓库清单）
@@ -89,7 +89,7 @@ python -m http.server 8080
 - ✅ GitHub 开源项目选型清单已完成；本地 git 仓库已初始化
 - ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支）
 - ✅ 线上地址（GitHub Pages，7×24 在线，电脑关机也可访问）：https://rrr123rrrr.github.io/ruicheng-gift-website/
-- ✅ 产品中心已接入真实货盘：**12 个品牌 1264 款**（富安娜 207 + 新欧科洪 1057：膳魔师/艾美特/摩飞/徕芬/SKG/usmile笑容加/有色/北鼎/乐扣乐扣/康巴赫/BRUNO），支持类目 + 品牌双筛选、搜索、排序、详情弹窗、询价预填，团购价大字 + 原价划线
+- ✅ 产品中心已接入真实货盘：**13 个品牌 1653 款**（富安娜 207 + 新欧科洪 1057 + 新欧科杯壶 389），支持类目 + 品牌双筛选、搜索、排序、详情弹窗、询价预填，团购价大字 + 原价划线
 - ✅ 品牌升级：使用客户提供的「瑞呈礼」徽标（页头/页脚徽章 + 关于页品牌组合图 + favicon）；联系方式已替换为 小呈 19042498668 / 福田区富德生命大厦 1305
 - ✅ 货盘上架流水线：`scripts/import_excel.py`（多品牌合并）+ `scripts/extract_ppt.py`（PPT 目录抽取），流程见 `docs/10_货盘上架流程.md`
 - ✅ 已配自动部署（push 即上线）与每 6 小时自动巡检（失败自动开 issue），见 `docs/08_部署与运维.md`
