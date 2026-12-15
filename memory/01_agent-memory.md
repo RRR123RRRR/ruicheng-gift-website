@@ -8,3 +8,4 @@
 - 本机 GitHub CLI（`gh`）未安装；Hermes 自动化浏览器（chromium）中 github.com 为未登录状态；用户的 Edge 浏览器在运行（疑似已登录，但无法直接复用其登录态）。
 - GitHub REST API 未认证请求曾遇到共享出口 IP 限流（403 rate limit），stars 等信息用网页 `web_extract` 或浏览器读取更稳。
 - 元隆雅图官网（ylyato.com）对自动化浏览器有 WAF 拦截（雷池），需人工 / 换方式获取。
+- gh CLI 已下载安装：`%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`（v2.63.2），尚未登录；`gh auth login --web` 或 `gh auth login --with-token` 可完成授权后 `gh repo create ruicheng-gift-website --public --source=. --remote=origin --push`。

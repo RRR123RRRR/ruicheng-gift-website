@@ -12,3 +12,4 @@
 - 多端溢出检测通过（320–1920px），截图留档 · `docs/screenshots/*.png`
 - 完成 GitHub 开源项目选型清单 · `github/*`
 - 初始化本地 git 仓库并首次提交
+- 安装 gh CLI 到 `%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`；发起 GitHub 设备授权（未完成，代码已过期）；状态与命令写入 HANDOFF

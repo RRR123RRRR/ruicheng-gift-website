@@ -43,13 +43,16 @@
 ## 待办（按优先级）
 
 1. **P0 收真实资料**：向客户要 公司简介定稿、Logo 源文件、联系方式、产品图、案例授权、备案号。
-2. **P0 GitHub 远程仓库**：本机自动化浏览器未检测到 GitHub 登录态（github.com 显示 Sign in）。用户登录后执行：
+2. **P0 GitHub 远程仓库**：本机自动化浏览器未检测到 GitHub 登录态（github.com 显示 Sign in），自动推送未完成。已完成：`gh` CLI 已下载安装到 `%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`；本地仓库 `main` 分支已提交（46 个文件，提交 `f745d20`）。用户登录 / 授权后执行：
    ```bash
    cd /d/hermes/wangzhan
+   # 方式 A：gh 已登录
+   "$LOCALAPPDATA/hermes/tools/gh/bin/gh.exe" repo create ruicheng-gift-website --public --source=. --remote=origin --push
+   # 方式 B：手动建仓库后
    git remote add origin https://github.com/<用户名>/ruicheng-gift-website.git
    git push -u origin main
    ```
-   或在 GitHub 网页 New repository（名称 `ruicheng-gift-website`，Public/Private 由用户定），再推送。
+   推送后建议加 Topics：`gift` `corporate-gifts` `website` `static-site` `responsive` `wechat` `chinese`；可开启 GitHub Pages（`main` 分支 `/site` 目录）。
 3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。
 4. **P1 图片替换**：产品图、案例图、关于页配图（WebP，带 width/height）。
 5. **P2 SEO**：`sitemap.xml`、`robots.txt`、Open Graph、JSON-LD（Organization）。
