@@ -219,6 +219,7 @@ def main():
     payload = {
         "updated": time.strftime("%Y-%m-%d"),
         "brand": "、".join(dict.fromkeys(p.get("brand", "") for p in merged if p.get("brand"))),
+        "brands": list(dict.fromkeys(p.get("brand", "") for p in merged if p.get("brand"))),
         "source": os.path.basename(xlsx),
         "note": "数据由 scripts/import_excel.py 自动导入；price=原销售价（划线），dealPrice=团购价；挂网链接/备注/店铺不对外。",
         "categories": categories,

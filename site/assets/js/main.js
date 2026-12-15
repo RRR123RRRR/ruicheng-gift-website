@@ -209,6 +209,7 @@
   if (!data || !grid || !data.products) return;
 
   var chipsBox = doc.getElementById('catChips');
+  var brandBox = doc.getElementById('brandChips');
   var searchBox = doc.getElementById('catSearch');
   var searchWrap = doc.getElementById('catSearchWrap');
   var searchClear = doc.getElementById('catSearchClear');
@@ -237,7 +238,13 @@
     return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
   }
 
-  var state = { cat: param('cat') || 'all', q: '', sort: 'default', shown: PAGE };
+  var state = { cat: param('cat') || 'all', brand: param('brand') || 'all', q: '', sort: 'default', shown: PAGE };
+  var brandCounts = {}, brandList = [];
+  for (var bi = 0; bi < data.products.length; bi++) {
+    var bb = data.products[bi].brand || '其他';
+    if (!brandCounts[bb]) { brandCounts[bb] = 0; brandList.push(bb); }
+    brandCounts[bb]++;
+  }
 
   // 类目 chips（全部 + 各分类 + 数量）
   function renderChips() {
@@ -250,14 +257,24 @@
     chipsBox.innerHTML = html;
   }
 
+  function renderBrandChips() {
+    if (!brandBox) return;
+    var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + data.products.length + '</b></button>';
+    for (var i = 0; i < brandList.length; i++) {
+      html += '<button class="chip' + (state.brand === brandList[i] ? ' is-active' : '') + '" type="button" data-brand="' + esc(brandList[i]) + '">' + esc(brandList[i]) + '<b>' + brandCounts[brandList[i]] + '</b></button>';
+    }
+    brandBox.innerHTML = html;
+  }
+
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var out = [];
     for (var i = 0; i < data.products.length; i++) {
       var p = data.products[i];
       if (state.cat !== 'all' && p.category !== state.cat) continue;
+      if (state.brand !== 'all' && p.brand !== state.brand) continue;
       if (q) {
-        var hay = (p.name + ' ' + p.model + ' ' + p.barcode + ' ' + p.size + ' ' + p.series + ' ' + p.color + ' ' + p.category).toLowerCase();
+        var hay = (p.name + ' ' + p.brand + ' ' + p.model + ' ' + p.barcode + ' ' + p.size + ' ' + p.series + ' ' + p.color + ' ' + p.category).toLowerCase();
         if (hay.indexOf(q) === -1) continue;
       }
       out.push(p);
@@ -314,10 +331,25 @@
     }
   }
 
-  if (brandEl && data.updated) brandEl.textContent = '当前货盘：' + data.brand + '家纺 · 更新于 ' + data.updated;
+  if (brandEl && data.updated) {
+    var bTxt = (data.brands && data.brands.length) ? (data.brands.length + ' 个品牌') : ((data.brand || '') + '家纺');
+    brandEl.textContent = '当前货盘：' + bTxt + ' · 更新于 ' + data.updated;
+  }
 
   renderChips();
+  renderBrandChips();
   render();
+
+  if (brandBox) {
+    brandBox.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-brand]') : null;
+      if (!btn) return;
+      state.brand = btn.getAttribute('data-brand');
+      state.shown = PAGE;
+      renderBrandChips();
+      render();
+    });
+  }
 
   if (chipsBox) {
     chipsBox.addEventListener('click', function (e) {

@@ -5,6 +5,7 @@
 | `import_excel.py` | **通用 Excel 货盘导入器**（按配置映射列、类目、图片；按品牌合并进 `products.js|json`，图片压成 WebP） | `"$PY" scripts/import_excel.py --config scripts/configs/fulanna.json [--xlsx 路径]` |
 | `configs/fulanna.json` | 富安娜表的列映射 / 7 个类目 / 图片列配置 | 新品牌复制一份改字段即可 |
 | `import_fulanna.py` | 富安娜快捷入口（= import_excel + fulanna.json） | `"$PY" scripts/import_fulanna.py [xlsx路径]` |
+| `import_hong.py` | **新欧科洪货盘表**专用多 sheet 导入器（11 品牌，表头/列名各异；支持 WPS DISPIMG 嵌入图 + 浮动图；按品牌合并） | `"$PY" scripts/import_hong.py [xlsx路径]` |
 | `extract_ppt.py` | PPT/PPTX 产品目录提取：逐页标题+文字+导出图片，写 `slides.json` | `"$PY" scripts/extract_ppt.py "xxx.pptx"` |
 
 运行环境（openpyxl + Pillow + python-pptx）：

@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入富安娜货盘 207 款**（数据来自客户 Excel，由 `scripts/import_fulanna.py` 生成）；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
+官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入 12 品牌 1264 款货盘**（富安娜 207 + 新欧科洪 1057，数据来自客户 Excel，由 `scripts/import_*` 生成；类目 + 品牌双筛选）；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
 
 ---
 
@@ -32,7 +32,7 @@
 | 首页 服务行业 | 「示例占位」7 个行业词 | 真实服务行业或客户 Logo（需授权） |
 | 首页 / 案例页 | 6 个示例案例（均标注占位） | 真实案例 + 授权客户名 + 实拍图 |
 | 首页 / 新闻页 | 6 篇示例文章标题与摘要 | 真实文章；详情页待建 |
-| 产品页 | ✅ 已替换为富安娜真实货盘（207 款 + 205 张图，`scripts/import_fulanna.py` 可重复导入）；其它品牌货盘（新欧科洪/燕之屋/飞剑钛杯等）待导入 | 其余品牌 Excel 导入 |
+| 产品页 | ✅ 富安娜 207 款 + 新欧科洪 1057 款（11 品牌）= 1264 款、1240 张图；`scripts/import_fulanna.py` / `scripts/import_hong.py` 可重复导入；⏳ 待导入：新欧科燕之屋、飞剑钛杯、新欧科产品目录表 | 其余 Excel/PPT |
 | 关于页 | 发展历程年份、4 个资质占位框 | 真实历程、证书图 |
 | 全站 | ✅ 品牌 Logo 已替换为客户提供的「瑞呈礼」徽标（`assets/img/logo-mark.png`、`logo-lockup.png`、favicon-64.png、apple-touch-icon.png）；⏳ 仍为占位：`粤ICP备XXXXXXXX号（占位）`、微信二维码 `assets/img/qr-placeholder.svg` | 真实备案号、微信二维码（可放小呈微信码） |
 | 联系表单 | 前端演示提交（`data-form`），无后端 | 接后端接口 / 企业微信机器人 / CRM |
@@ -53,7 +53,7 @@
    - 部署 / 更新 / 回滚 / 自定义域名 / 国内加速：见 `docs/08_部署与运维.md`
    - 后续更新：`cd /d/hermes/wangzhan && git add -A && git commit -m "..." && git push`
    - 改仓库名 / 转私有：`gh repo edit RRR123RRRR/ruicheng-gift-website --visibility private`（私有后 Pages 可能不可用）
-2.5 **P1 更多品牌货盘导入**：`12月销售表` 目录还有 新欧科洪、燕之屋、飞剑钛杯、新欧科目录表 等 Excel 与多个 PPT/PDF；用 `scripts/import_excel.py --config scripts/configs/<brand>.json`（复制 `fulanna.json` 改列名/类目/前缀即可，自动按品牌合并）；PPT 目录先用 `scripts/extract_ppt.py` 抽摘要。流程见 `docs/10_货盘上架流程.md`。
+2.5 **P1 更多品牌货盘导入**：`12月销售表` 目录还有 燕之屋、飞剑钛杯、新欧科目录表 等 Excel 与多个 PPT/PDF；单 sheet 表用 `scripts/import_excel.py --config scripts/configs/<brand>.json`（复制 `fulanna.json`）；多 sheet 多品牌表参考 `scripts/import_hong.py`（`SHEETS` 配置 + DISPIMG 解析）；PPT 先用 `scripts/extract_ppt.py` 抽摘要。流程见 `docs/10_货盘上架流程.md`。
 3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。
 4. **P1 图片替换**：产品图、案例图、关于页配图（WebP，带 width/height）。
 5. **P2 SEO**：`sitemap.xml`、`robots.txt`、Open Graph、JSON-LD（Organization）。
