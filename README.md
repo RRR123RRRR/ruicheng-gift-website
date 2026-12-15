@@ -46,6 +46,7 @@ D:\hermes\wangzhan\
 │   ├── customization.html    ← 定制服务（六步流程 + FAQ）
 │   ├── cases.html            ← 客户案例（6 个示例）
 │   ├── news.html             ← 新闻动态（6 条示例）
+│   ├── handbook.html         ← 礼赠方案 · 瑞呈礼产品手册（122 款，复用产品页交互）
 │   ├── contact.html          ← 联系我们（联系卡片 + 表单）
 │   ├── 404.html              ← 404 页面（GitHub Pages 自动使用）
 │   ├── robots.txt / sitemap.xml ← SEO 文件
@@ -54,7 +55,9 @@ D:\hermes\wangzhan\
 │       ├── css/pages.css     ← 内页样式
 │       ├── js/main.js        ← 交互脚本（菜单 / 动画 / Tab / 筛选 / 表单 / 货盘渲染 / 弹窗）
 │       ├── data/products.js|json ← 品牌货盘数据（1653 条 / 13 品牌，由 Excel 自动生成）
+│       ├── data/handbook.js|json + handbook_meta.json ← 礼赠方案 122 条 / 案例 4 个 / 品牌 logo 44 个（来自 PPT）
 │       ├── products/*.webp   ← 产品主图（1627 张，自动从 Excel 提取压缩）
+│       ├── handbook/ cases/ brands/ ← 手册方案图 122 张 / 案例图 / 合作品牌 logo 44 个（来自 PPT，已压缩）
 │       └── img/              ← SVG 占位素材（logo、favicon、礼盒插画、二维码占位）
 │
 ├── github/                   ← GitHub 资源区（分类选型 6 类 25 个项目 / 仓库清单）
@@ -91,7 +94,8 @@ python -m http.server 8080
 - ✅ 线上地址（GitHub Pages，7×24 在线，电脑关机也可访问）：https://rrr123rrrr.github.io/ruicheng-gift-website/
 - ✅ 产品中心已接入真实货盘：**13 个品牌 1653 款**（富安娜 207 + 新欧科洪 1057 + 新欧科杯壶 389），支持类目 + 品牌双筛选、搜索、排序、详情弹窗、询价预填，团购价大字 + 原价划线
 - ✅ 品牌升级：使用客户提供的「瑞呈礼」徽标（页头/页脚徽章 + 关于页品牌组合图 + favicon）；联系方式已替换为 小呈 19042498668 / 福田区富德生命大厦 1305
-- ✅ 货盘上架流水线：`scripts/import_excel.py`（多品牌合并）+ `scripts/extract_ppt.py`（PPT 目录抽取），流程见 `docs/10_货盘上架流程.md`
+- ✅ 货盘上架流水线：`scripts/import_excel.py`（多品牌合并）+ `scripts/extract_handbook.py`（产品手册 PPT → 122 款礼赠方案 / 4 个案例 / 44 个合作品牌 logo）+ `scripts/extract_ppt.py`，流程见 `docs/10_货盘上架流程.md`
+- ✅ 首页新增「合作品牌」logo 墙（腾讯/华为/富安娜/摩飞/膳魔师/SKG/北鼎/双立人/飞利浦等 44 个）；成功案例页改为手册真实案例（富德生命人寿、港中大深圳）
 - ✅ 已配自动部署（push 即上线）与每 6 小时自动巡检（失败自动开 issue），见 `docs/08_部署与运维.md`
 - ⏳ 占位内容（电话、地址、邮箱、备案号、案例、产品图、统计数字）待替换为真实资料
 

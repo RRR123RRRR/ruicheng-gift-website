@@ -332,7 +332,7 @@
   }
 
   if (brandEl && data.updated) {
-    var bTxt = (data.brands && data.brands.length) ? (data.brands.length + ' 个品牌') : ((data.brand || '') + '家纺');
+    var bTxt = (data.brands && data.brands.length === 1) ? (data.brands[0] + ' 礼赠方案') : ((data.brands && data.brands.length) ? (data.brands.length + ' 个品牌') : ((data.brand || '') + '家纺'));
     brandEl.textContent = '当前货盘：' + bTxt + ' · 更新于 ' + data.updated;
   }
 
@@ -476,11 +476,15 @@
 (function () {
   var doc = document;
   var msg = doc.getElementById('f-msg');
-  if (!msg || !window.RC_PRODUCTS) return;
+  if (!msg) return;
   var m = /[?&]product=([^&]+)/.exec(window.location.search);
   if (!m) return;
   var id = decodeURIComponent(m[1]);
-  var ps = window.RC_PRODUCTS.products, p = null;
+  var ps = [];
+  if (window.RC_PRODUCTS && window.RC_PRODUCTS.products) ps = ps.concat(window.RC_PRODUCTS.products);
+  if (window.RC_HANDBOOK && window.RC_HANDBOOK.products) ps = ps.concat(window.RC_HANDBOOK.products);
+  if (!ps.length) return;
+  var p = null;
   for (var i = 0; i < ps.length; i++) if (ps[i].id === id) { p = ps[i]; break; }
   if (!p) return;
   var lines = ['咨询产品：' + p.name];

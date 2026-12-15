@@ -70,3 +70,10 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 图片：合并区域组内共用；从 zip 按 `im.path` 读取（`im._data()` 只能读一次，会报 I/O on closed file）
 - 结果：389 款（仅 2 款无图）；合并后 **1653 款 / 13 品牌 / 1627 图（12.9MB）**；products.js 782KB
 - 待导入：新欧科 燕之屋、飞剑钛杯等；新欧科 产品目录表；`瑞呈礼品产品手册202612 14.pptx`（918MB）等 PPT
+
+## 2026-12-15 第五轮：产品手册 PPT 内容上线
+- 源：`瑞呈礼品产品手册202612 14.pptx`（919MB，161 页，550 图 875MB）
+- 脚本 `scripts/extract_handbook.py`（42s）：→ 122 条礼赠方案（10 类：节庆礼盒10/商务伴手礼14/办公用品9/保险行销32/高校文创7/常备现货快反10/宣传随手礼5/员工福利6/ZGA精选11/REMAX精选18）；4 个案例；44 个合作品牌 logo
+- 压缩：875MB 原图 → handbook 4.2MB + cases 0.6MB + brands 0.2MB（WebP q80-86，≤900/1200/200px）
+- 页面：`handbook.html`（复用产品页交互，数据 `handbook.js`，无价显示详询）；`cases.html` 重写为 4 个真实案例（富德生命人寿、港中大深圳 APEC/胸针/第八书院）；首页 logo 墙（44 品牌，跑马灯+白底卡+渐隐）；关于页公司简介换手册官方文案
+- 注意：PPT 无价格列；`handbook.html` 里 `window.RC_PRODUCTS = window.RC_HANDBOOK` 复用主 JS；品牌墙图片须 eager（否则跑马灯懒加载露白）

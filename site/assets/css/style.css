@@ -461,6 +461,29 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
+/* 合作品牌 logo 墙（来自产品手册 PPT 第 6 页） */
+.brandwall { background: var(--bg-warm); padding: 26px 0 30px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.brandwall__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+.brandwall__label { flex: none; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: var(--ink); padding-right: 20px; border-right: 1px solid var(--line); }
+.brandwall__hint { font-size: 12.5px; color: #6F675C; line-height: 1.7; }
+.brandwall__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.brandwall__track { display: flex; width: max-content; animation: brandScroll 70s linear infinite; will-change: transform; }
+.brandwall__track:hover { animation-play-state: paused; }
+.brandwall__row { display: flex; align-items: center; gap: 36px; padding-right: 36px; flex: none; }
+.brandwall__item { flex: none; display: grid; place-items: center; height: 54px; width: 116px; background: #fff; border: 1px solid rgba(233, 225, 212, .9); border-radius: 10px; padding: 6px 10px; }
+.brandwall__item img { max-height: 40px; max-width: 96px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
+.brandwall__item:hover img { filter: none; opacity: 1; }
+@keyframes brandScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .brandwall__track { animation: none; width: auto; flex-direction: column; }
+  .brandwall__row { flex-wrap: wrap; padding-right: 0; gap: 18px 28px; }
+  .brandwall__row[aria-hidden="true"] { display: none; }
+}
+
 /* ---------- 05. 产品中心 ---------- */
 .products__grid {
   display: grid;
@@ -531,7 +554,7 @@ button { cursor: pointer; }
 }
 .p-card:hover .p-card__more::after { transform: translateX(4px); }
 
-.products__foot { text-align: center; margin-top: 44px; }
+.products__foot { text-align: center; margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
 /* ---------- 06. 行业解决方案 ---------- */
 .solutions__layout {
@@ -708,6 +731,10 @@ button { cursor: pointer; }
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.case-card__cover--img { padding: 0; align-items: stretch; }
+.case-card__cover--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case-card__cover--img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.02) 30%, rgba(0,0,0,.5)); }
+.case-card__cover--img .case-card__tag, .case-card__cover--img .case-card__no { z-index: 1; }
 .case-card__cover {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -1217,6 +1244,13 @@ button { cursor: pointer; }
   .stat strong { font-size: 26px; }
   .stat em { font-size: 11.5px; margin-top: 5px; }
 
+  .brandwall { padding: 18px 0 22px; }
+  .brandwall__head { justify-content: center; margin-bottom: 12px; }
+  .brandwall__label { border-right: 0; padding-right: 0; text-align: center; }
+  .brandwall__hint { display: none; }
+  .brandwall__item { height: 44px; width: 92px; padding: 5px 8px; }
+  .brandwall__item img { max-height: 32px; max-width: 76px; }
+  .brandwall__row { gap: 24px; padding-right: 24px; }
   .partners { padding: 18px 0; }
   .partners__label { padding-right: 0; border-right: 0; width: 100%; }
   .partners__list { justify-content: space-between; gap: 8px 16px; }
