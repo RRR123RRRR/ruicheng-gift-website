@@ -262,8 +262,9 @@
       }
       out.push(p);
     }
-    if (state.sort === 'price-asc') out.sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
-    else if (state.sort === 'price-desc') out.sort(function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
+    function dp(p) { return p.dealPrice != null ? p.dealPrice : p.price; }
+    if (state.sort === 'price-asc') out.sort(function (a, b) { return (dp(a) == null ? 1e9 : dp(a)) - (dp(b) == null ? 1e9 : dp(b)); });
+    else if (state.sort === 'price-desc') out.sort(function (a, b) { return (dp(b) == null ? -1 : dp(b)) - (dp(a) == null ? -1 : dp(a)); });
     else if (state.sort === 'name') out.sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-Hans-CN'); });
     return out;
   }
@@ -275,7 +276,17 @@
     var spec = '';
     if (p.size) spec += '规格 ' + esc(p.size);
     if (p.color) spec += (spec ? ' · ' : '') + '<i>' + esc(p.color) + '</i>';
-    var price = (p.price == null) ? '<b class="is-inq">详询</b>' : '<b>¥' + esc(money(p.price)) + '</b>';
+    var price = '', label = '';
+    if (p.dealPrice != null) {
+      label = p.dealLabel || '团购价';
+      price = '<b>¥' + esc(money(p.dealPrice)) + '</b>';
+      if (p.price != null && p.price > p.dealPrice) price += '<s>¥' + esc(money(p.price)) + '</s>';
+    } else if (p.price != null) {
+      label = '销售价';
+      price = '<b>¥' + esc(money(p.price)) + '</b>';
+    } else {
+      price = '<b class="is-inq">详询</b>';
+    }
     return '<article class="cat-card">' +
       '<button class="cat-card__cover" type="button" data-open="' + esc(p.id) + '" aria-label="查看 ' + esc(p.name) + ' 详情">' + img +
         '<span class="cat-card__badge">' + esc(catNames[p.category] || '其他') + '</span></button>' +
@@ -283,7 +294,7 @@
         '<h3 data-open="' + esc(p.id) + '">' + esc(p.name) + '</h3>' +
         (spec ? '<p class="cat-card__spec">' + spec + '</p>' : '') +
         '<div class="cat-card__foot">' +
-          '<div class="cat-card__price"><small>销售价</small>' + price + '</div>' +
+          '<div class="cat-card__price"><small>' + label + '</small>' + price + '</div>' +
           '<a class="cat-card__btn" href="contact.html?product=' + encodeURIComponent(p.id) + '">询价</a>' +
         '</div>' +
       '</div></article>';
@@ -380,8 +391,25 @@
     desc.textContent = p.desc || '暂无详细介绍，可点击「详细询价」获取完整产品资料与报价。';
     desc.hidden = false;
     var priceEl = doc.getElementById('pmPrice');
-    if (p.price == null) { priceEl.textContent = '详询'; priceEl.className = 'is-inq'; }
-    else { priceEl.textContent = '¥' + money(p.price); priceEl.className = ''; }
+    var labelEl = doc.getElementById('pmPriceLabel');
+    var oldEl = doc.getElementById('pmOldPrice');
+    var noteEl = doc.getElementById('pmPriceNote');
+    if (p.dealPrice != null) {
+      priceEl.textContent = '¥' + money(p.dealPrice); priceEl.className = '';
+      if (labelEl) labelEl.textContent = p.dealLabel || '团购价';
+      if (oldEl) { oldEl.textContent = (p.price != null && p.price > p.dealPrice) ? '原销售价 ¥' + money(p.price) : ''; oldEl.hidden = !(p.price != null && p.price > p.dealPrice); }
+      if (noteEl) noteEl.hidden = false;
+    } else if (p.price != null) {
+      priceEl.textContent = '¥' + money(p.price); priceEl.className = '';
+      if (labelEl) labelEl.textContent = '销售价';
+      if (oldEl) { oldEl.textContent = ''; oldEl.hidden = true; }
+      if (noteEl) noteEl.hidden = true;
+    } else {
+      priceEl.textContent = '详询'; priceEl.className = 'is-inq';
+      if (labelEl) labelEl.textContent = '价格';
+      if (oldEl) { oldEl.textContent = ''; oldEl.hidden = true; }
+      if (noteEl) noteEl.hidden = true;
+    }
     var inq = doc.getElementById('pmInquire');
     if (inq) inq.href = 'contact.html?product=' + encodeURIComponent(p.id);
     lastFocus = doc.activeElement;
@@ -427,11 +455,13 @@
   if (p.model) lines.push('厂家型号：' + p.model);
   if (p.size) lines.push('规格尺寸：' + p.size);
   if (p.color) lines.push('颜色：' + p.color);
-  lines.push('销售价：' + (p.price == null ? '需询价' : '¥' + p.price));
+  if (p.dealPrice != null) lines.push((p.dealLabel || '团购价') + '：¥' + p.dealPrice + (p.price != null && p.price > p.dealPrice ? '（原销售价 ¥' + p.price + '）' : ''));
+  else lines.push('销售价：' + (p.price == null ? '需询价' : '¥' + p.price));
   if (!msg.value) msg.value = lines.join('\n') + '\n\n我的需求（数量 / 预算 / 交期 / 是否需要定制 LOGO 或包装）：';
   var pre = doc.getElementById('formPrefill');
   if (pre) {
     pre.hidden = false;
-    pre.innerHTML = '正在咨询：<strong>' + p.name.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</strong>（' + (p.price == null ? '详询' : '¥' + p.price) + '）· <a href="products.html" style="text-decoration:underline">返回产品中心</a>';
+    var showP = p.dealPrice != null ? p.dealPrice : p.price;
+    pre.innerHTML = '正在咨询：<strong>' + p.name.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</strong>（' + (showP == null ? '详询' : '¥' + showP) + '）· <a href="products.html" style="text-decoration:underline">返回产品中心</a>';
   }
 })();

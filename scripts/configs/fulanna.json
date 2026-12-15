@@ -1,0 +1,31 @@
+{
+  "brand": "富安娜",
+  "idPrefix": "fn",
+  "xlsx": "C:/Users/admin/Desktop/采购/采购成本表/12月销售表/富安娜报价 - 新欧科-最新.xlsx",
+  "sheet": 0,
+  "imageCol": 5,
+  "imageSize": 520,
+  "quality": 76,
+  "columns": {
+    "seq": "序号",
+    "brand": "品牌",
+    "barcode": "69条形码",
+    "model": "厂家型号",
+    "name": "上架产品名称",
+    "series": "特征（产品系列）",
+    "size": "规格尺寸",
+    "color": "颜色",
+    "desc": "产品介绍",
+    "dealPrice": "价格",
+    "price": "销售单价"
+  },
+  "categories": [
+    {"id": "bedding", "name": "床品套件", "series": ["素绣套件", "磨毛套件", "纯棉套件", "素色套件", "素提套件", "印花套件", "中性套件", "涤棉套件", "牛奶绒四件套"]},
+    {"id": "quilt", "name": "被芯", "series": ["夏被", "四季被", "蚕丝被", "羊毛被", "冬厚被", "化纤冬被", "鹅绒被", "纯棉冬被", "二合一被"]},
+    {"id": "pillow", "name": "枕芯", "series": ["慢回弹枕", "草本枕", "乳胶枕", "化纤枕"]},
+    {"id": "mat", "name": "凉席", "series": ["凉席"]},
+    {"id": "blanket", "name": "毛毯", "series": ["毛毯"]},
+    {"id": "towel", "name": "毛巾浴巾", "series": ["毛方浴"]}
+  ],
+  "defaultCategory": {"id": "other", "name": "其他家纺"}
+}

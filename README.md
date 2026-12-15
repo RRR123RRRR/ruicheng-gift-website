@@ -34,6 +34,7 @@ D:\hermes\wangzhan\
 │   ├── 07_待办与路线图.md
 │   ├── 08_部署与运维.md       ← 上线、更新、回滚、自定义域名、国内加速
 │   ├── 09_产品数据导入.md     ← Excel 货盘导入规则、字段映射、类目体系
+│   ├── 10_货盘上架流程.md     ← 收到 Excel / PPT 后怎么自动整理上架
 │   └── screenshots/          ← 桌面端 / 手机端验收截图
 │
 ├── .github/workflows/          ← pages.yml 自动部署；healthcheck.yml 每 6 小时自动巡检
@@ -56,7 +57,7 @@ D:\hermes\wangzhan\
 │       ├── products/*.webp   ← 产品主图（205 张，自动从 Excel 提取压缩）
 │       └── img/              ← SVG 占位素材（logo、favicon、礼盒插画、二维码占位）
 │
-├── github/                   ← GitHub 资源区（分类选型 / 仓库清单）
+├── github/                   ← GitHub 资源区（分类选型 6 类 25 个项目 / 仓库清单）
 │   ├── README.md             ← GitHub 分类体系与仓库说明
 │   ├── 01_开源项目选型.md     ← 精选开源项目（按用途分类）
 │   └── repos.json            ← 机器可读清单
@@ -88,7 +89,9 @@ python -m http.server 8080
 - ✅ GitHub 开源项目选型清单已完成；本地 git 仓库已初始化
 - ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支）
 - ✅ 线上地址（GitHub Pages，7×24 在线，电脑关机也可访问）：https://rrr123rrrr.github.io/ruicheng-gift-website/
-- ✅ 产品中心已接入真实货盘：富安娜家纺 207 款（搜索 / 7 个类目筛选 / 排序 / 详情弹窗 / 详细询价预填），见 `docs/09_产品数据导入.md`
+- ✅ 产品中心已接入真实货盘：富安娜家纺 207 款（团购价 + 划线原价、搜索 / 7 类筛选 / 排序 / 详情弹窗 / 详细询价预填），见 `docs/09_产品数据导入.md`
+- ✅ 品牌升级：使用客户提供的「瑞呈礼」徽标（页头/页脚徽章 + 关于页品牌组合图 + favicon）；联系方式已替换为 小呈 19042498668 / 福田区富德生命大厦 1305
+- ✅ 货盘上架流水线：`scripts/import_excel.py`（多品牌合并）+ `scripts/extract_ppt.py`（PPT 目录抽取），流程见 `docs/10_货盘上架流程.md`
 - ✅ 已配自动部署（push 即上线）与每 6 小时自动巡检（失败自动开 issue），见 `docs/08_部署与运维.md`
 - ⏳ 占位内容（电话、地址、邮箱、备案号、案例、产品图、统计数字）待替换为真实资料
 

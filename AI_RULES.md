@@ -66,7 +66,7 @@
 - **CSS**：设计变量集中在 `site/assets/css/style.css` 顶部 `:root`（品牌色 `--red` `--gold`，字体 `--font-sans` `--font-serif`，圆角、阴影）；类名用 BEM 近似风格（`.p-card__body`、`.sol-tab.is-active`）；新增区块优先复用已有 `.section` `.section-head` `.btn` `.reveal`。
 - **断点**：`1080px`（导航折叠 / 移动端底栏 / 侧栏隐藏）、`900px`、`600px`、`390px` 四档；内页样式放 `pages.css`，并在文件末尾对应断点内补充规则。
 - **JS**：`site/assets/js/main.js` 是唯一脚本，IIFE 包裹，`'use strict'`，ES5 风格（`var`、无箭头函数）以兼容旧版微信 X5；功能按编号注释分块，新增功能往对应块加；事件用 `addEventListener`，滚动监听 `{ passive: true }`。
-- **产品数据**：`site/products.html` 由 `site/assets/data/products.js`（`window.RC_PRODUCTS`）驱动渲染，数据由 `scripts/import_fulanna.py` 从客户 Excel 生成，**不要手改 products.js**；导入规则见 `docs/09_产品数据导入.md`。`price` 只放销售单价，成本价「价格」列绝不导入前台。
+- **产品数据**：`site/products.html` 由 `site/assets/data/products.js`（`window.RC_PRODUCTS`）驱动渲染，数据由 `scripts/import_excel.py`（富安娜：`import_fulanna.py`）从客户 Excel 生成，**不要手改 products.js**；导入规则见 `docs/09_产品数据导入.md`、上架流程见 `docs/10_货盘上架流程.md`。`price`=原销售价（划线小字），`dealPrice`=团购价（表格「价格」列，客户指定主展示）；挂网链接/备注/店铺不导入。数据由 `scripts/import_excel.py --config scripts/configs/<brand>.json` 生成，新品牌只加 config 不改代码（见 `docs/10_货盘上架流程.md`）。
 - **图片**：静态占位素材在 `assets/img/*.svg`；产品实拍图在 `assets/products/*.webp`（≤520px）；新图片加 `width` `height` 与 `loading="lazy"`（首屏图 `eager`）。
 - **HTML**：每页 `<head>` 包含 viewport（含 `viewport-fit=cover`）、`format-detection`、`theme-color`、description、favicon、`style.css`、`<script>document.documentElement.className += ' js';</script>`；内页额外引入 `pages.css`。
 

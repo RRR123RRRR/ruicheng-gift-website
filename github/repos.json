@@ -6,7 +6,8 @@
     "B-样式与组件框架": "整体样式方案（当前项目未引入）",
     "C-移动端与多端": "H5 商城 / 小程序 / 后台组件库",
     "D-电商与礼品商城（后期）": "后期选品商城 / 福利商城参考架构",
-    "E-模板与起始项目": "结构与设计参考模板"
+    "E-模板与起始项目": "结构与设计参考模板",
+    "F-货盘数据处理（Excel/PPT→上架）": "收到 Excel/PPT 货盘后自动整理上架的构建期工具"
   },
   "repos": [
     {
@@ -188,6 +189,51 @@
       "license": "GPL",
       "desc": "全球最流行的 CMS",
       "use": "若客户需要自己频繁改内容，可考虑 WordPress / 国内 CMS 替代方案。"
+    },
+    {
+      "name": "openpyxl/openpyxl",
+      "url": "https://github.com/openpyxl/openpyxl",
+      "category": "F-货盘数据处理（Excel/PPT→上架）",
+      "lang": "Python",
+      "license": "MIT",
+      "desc": "读写 .xlsx（含单元格值与内嵌图片）的 Python 库",
+      "use": "scripts/import_excel.py 的核心依赖：读客户 Excel 货盘 + 按行提取产品图（已使用）。"
+    },
+    {
+      "name": "python-pillow/Pillow",
+      "url": "https://github.com/python-pillow/Pillow",
+      "category": "F-货盘数据处理（Excel/PPT→上架）",
+      "lang": "Python",
+      "license": "MIT-CMU",
+      "desc": "Python 图像处理库（缩放 / 转 WebP / 压缩）",
+      "use": "把 Excel 里 600KB 的原图压成 20–40KB WebP（已使用，205 张共 4.9MB）。"
+    },
+    {
+      "name": "scanny/python-pptx",
+      "url": "https://github.com/scanny/python-pptx",
+      "category": "F-货盘数据处理（Excel/PPT→上架）",
+      "lang": "Python",
+      "license": "MIT",
+      "desc": "不装 Office 也能读写 .pptx 的 Python 库",
+      "use": "scripts/extract_ppt.py 用它抽取 PPT 产品目录逐页文字与图片（已使用）。"
+    },
+    {
+      "name": "SheetJS/sheetjs",
+      "url": "https://github.com/SheetJS/sheetjs",
+      "category": "F-货盘数据处理（Excel/PPT→上架）",
+      "lang": "JavaScript",
+      "license": "Apache-2.0",
+      "desc": "浏览器 & Node 端读写 Excel 的库（xlsx.js）",
+      "use": "若以后想在网页/后台直接解析上传的 Excel（在线预览货盘、后台批量导入），优先选它。"
+    },
+    {
+      "name": "exceljs/exceljs",
+      "url": "https://github.com/exceljs/exceljs",
+      "category": "F-货盘数据处理（Excel/PPT→上架）",
+      "lang": "JavaScript",
+      "license": "MIT",
+      "desc": "Node.js 读写 Excel（样式/公式/流式写入）",
+      "use": "若做 Node 后台的货盘导入 / 导出 Excel 报价单，可用它。"
     }
   ]
 }

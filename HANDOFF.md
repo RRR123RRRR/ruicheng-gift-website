@@ -26,14 +26,15 @@
 
 | 位置 | 占位内容 | 替换为 |
 |---|---|---|
-| 全部页面 顶部 / 页脚 / 联系区 | 电话 `0755-0000 0000`、邮箱 `service@ruicheng-gift.com`、地址「广东省深圳市 · 详细地址待填写」 | 真实电话 / 邮箱 / 地址（注意全站搜索替换） |
+| 全部页面 顶部 / 页脚 / 联系区 | ✅ 已替换：服务热线 / 联系人 **小呈 19042498668**；地址 **广东省深圳市福田区金田路与福中一路富德生命大厦1305**；无邮箱（原邮箱位改为联系人） | 如需企业邮箱可再补 |
 | 首页 Hero 数据条 | 500+ / 1000+ / 300+ / 99%（已标「占位」） | 真实数据或删除 |
+| 产品页价格 | ✅ 已按客户口径：`团购价`（表格「价格」列，大字）+ 划线 `原销售价`（表格「销售单价」列） | — |
 | 首页 服务行业 | 「示例占位」7 个行业词 | 真实服务行业或客户 Logo（需授权） |
 | 首页 / 案例页 | 6 个示例案例（均标注占位） | 真实案例 + 授权客户名 + 实拍图 |
 | 首页 / 新闻页 | 6 篇示例文章标题与摘要 | 真实文章；详情页待建 |
 | 产品页 | ✅ 已替换为富安娜真实货盘（207 款 + 205 张图，`scripts/import_fulanna.py` 可重复导入）；其它品牌货盘（新欧科洪/燕之屋/飞剑钛杯等）待导入 | 其余品牌 Excel 导入 |
 | 关于页 | 发展历程年份、4 个资质占位框 | 真实历程、证书图 |
-| 全站 | `粤ICP备XXXXXXXX号（占位）`、二维码占位图 `assets/img/qr-placeholder.svg` | 真实备案号、企业微信 / 个人微信二维码 |
+| 全站 | ✅ 品牌 Logo 已替换为客户提供的「瑞呈礼」徽标（`assets/img/logo-mark.png`、`logo-lockup.png`、favicon-64.png、apple-touch-icon.png）；⏳ 仍为占位：`粤ICP备XXXXXXXX号（占位）`、微信二维码 `assets/img/qr-placeholder.svg` | 真实备案号、微信二维码（可放小呈微信码） |
 | 联系表单 | 前端演示提交（`data-form`），无后端 | 接后端接口 / 企业微信机器人 / CRM |
 
 建议用全局搜索关键词一次性定位：`占位`、`placeholder`、`0755-0000`、`ruicheng-gift.com`、`XXXXXXXX`。
@@ -52,7 +53,7 @@
    - 部署 / 更新 / 回滚 / 自定义域名 / 国内加速：见 `docs/08_部署与运维.md`
    - 后续更新：`cd /d/hermes/wangzhan && git add -A && git commit -m "..." && git push`
    - 改仓库名 / 转私有：`gh repo edit RRR123RRRR/ruicheng-gift-website --visibility private`（私有后 Pages 可能不可用）
-2.5 **P1 更多品牌货盘导入**：`12月销售表` 目录还有 新欧科洪、燕之屋、飞剑钛杯、新欧科目录表 等 Excel；做法同 `docs/09_产品数据导入.md`（复制脚本改类目/前缀，合并进 `products.js`），需先确认各表字段结构。
+2.5 **P1 更多品牌货盘导入**：`12月销售表` 目录还有 新欧科洪、燕之屋、飞剑钛杯、新欧科目录表 等 Excel 与多个 PPT/PDF；用 `scripts/import_excel.py --config scripts/configs/<brand>.json`（复制 `fulanna.json` 改列名/类目/前缀即可，自动按品牌合并）；PPT 目录先用 `scripts/extract_ppt.py` 抽摘要。流程见 `docs/10_货盘上架流程.md`。
 3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。
 4. **P1 图片替换**：产品图、案例图、关于页配图（WebP，带 width/height）。
 5. **P2 SEO**：`sitemap.xml`、`robots.txt`、Open Graph、JSON-LD（Organization）。
