@@ -1,0 +1,26 @@
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# 依赖与构建（本项目当前零依赖，预留）
+node_modules/
+dist/
+.cache/
+
+# 日志与临时文件
+*.log
+*.tmp
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# 本地个人文件
+private/

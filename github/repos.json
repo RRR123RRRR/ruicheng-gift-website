@@ -1,0 +1,193 @@
+{
+  "updated": "2026-12-15",
+  "note": "许可证与描述以 GitHub 仓库页面为准；星标数未记录以免过期。",
+  "categories": {
+    "A-官网可直接用": "官网框架可直接借用的交互 / 图标库",
+    "B-样式与组件框架": "整体样式方案（当前项目未引入）",
+    "C-移动端与多端": "H5 商城 / 小程序 / 后台组件库",
+    "D-电商与礼品商城（后期）": "后期选品商城 / 福利商城参考架构",
+    "E-模板与起始项目": "结构与设计参考模板"
+  },
+  "repos": [
+    {
+      "name": "nolimits4web/swiper",
+      "url": "https://github.com/nolimits4web/swiper",
+      "category": "A-官网可直接用",
+      "lang": "JavaScript",
+      "license": "MIT",
+      "desc": "现代移动端触摸轮播组件，支持硬件加速过渡",
+      "use": "后续首页 Hero 多图轮播 / 案例横滑，微信与移动端支持好。当前框架用 CSS/原生实现，未引入。"
+    },
+    {
+      "name": "michalsnik/aos",
+      "url": "https://github.com/michalsnik/aos",
+      "category": "A-官网可直接用",
+      "lang": "JavaScript",
+      "license": "MIT",
+      "desc": "滚动进入视口时的显现动画库",
+      "use": "替代/增强当前 .reveal IntersectionObserver 实现的备选。"
+    },
+    {
+      "name": "animate-css/animate.css",
+      "url": "https://github.com/animate-css/animate.css",
+      "category": "A-官网可直接用",
+      "lang": "CSS",
+      "license": "Hippocratic-2.1（以仓库为准）",
+      "desc": "跨浏览器 CSS 动画库",
+      "use": "需要复杂入场动效时参考；注意许可证非 MIT。"
+    },
+    {
+      "name": "alpinejs/alpine",
+      "url": "https://github.com/alpinejs/alpine",
+      "category": "A-官网可直接用",
+      "lang": "JavaScript",
+      "license": "MIT",
+      "desc": "轻量级框架，HTML 里写交互逻辑",
+      "use": "后期表单 / Tab / 筛选逻辑变复杂时可引入（约 15KB）。"
+    },
+    {
+      "name": "Remix-Design/RemixIcon",
+      "url": "https://github.com/Remix-Design/RemixIcon",
+      "category": "A-官网可直接用",
+      "lang": "SVG",
+      "license": "Apache-2.0",
+      "desc": "开源中性风格图标库（2000+ 图标）",
+      "use": "替换/扩充当前内联线性 SVG 图标（产品品类、优势、联系图标）。"
+    },
+    {
+      "name": "tabler/tabler-icons",
+      "url": "https://github.com/tabler/tabler-icons",
+      "category": "A-官网可直接用",
+      "lang": "SVG",
+      "license": "MIT",
+      "desc": "免费开源图标集（6000+ 图标）",
+      "use": "图标备选，风格与当前线性图标接近。"
+    },
+    {
+      "name": "twbs/bootstrap",
+      "url": "https://github.com/twbs/bootstrap",
+      "category": "B-样式与组件框架",
+      "lang": "CSS/JS",
+      "license": "MIT",
+      "desc": "经典响应式前端框架（栅格 / 组件）",
+      "use": "若后续页面快速扩张，可作为栅格与组件参考；当前纯手写 CSS 更轻。"
+    },
+    {
+      "name": "tailwindlabs/tailwindcss",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "category": "B-样式与组件框架",
+      "lang": "CSS",
+      "license": "MIT",
+      "desc": "原子化 CSS 框架",
+      "use": "重做 / 新项目时的样式方案；当前项目坚持零构建未引入。"
+    },
+    {
+      "name": "youzan/vant",
+      "url": "https://github.com/youzan/vant",
+      "category": "C-移动端与多端",
+      "lang": "JavaScript (Vue)",
+      "license": "MIT",
+      "desc": "轻量、可定制的移动端 Vue 组件库",
+      "use": "若做 H5 选品商城 / 福利兑换商城（Vue）首选。"
+    },
+    {
+      "name": "dcloudio/uni-app",
+      "url": "https://github.com/dcloudio/uni-app",
+      "category": "C-移动端与多端",
+      "lang": "JavaScript/Vue",
+      "license": "Apache-2.0",
+      "desc": "用 Vue 语法开发微信小程序 / H5 / App 的跨端框架",
+      "use": "后续做「瑞呈礼品」微信小程序（选品 / 兑换 / 福利卡册）时选它。"
+    },
+    {
+      "name": "element-plus/element-plus",
+      "url": "https://github.com/element-plus/element-plus",
+      "category": "C-移动端与多端",
+      "lang": "Vue",
+      "license": "MIT",
+      "desc": "Vue 3 桌面端组件库",
+      "use": "若做后台管理系统（商品 / 订单 / 客户管理）。"
+    },
+    {
+      "name": "ant-design/ant-design",
+      "url": "https://github.com/ant-design/ant-design",
+      "category": "C-移动端与多端",
+      "lang": "React/TS",
+      "license": "MIT",
+      "desc": "企业级 UI 设计语言与 React 组件库",
+      "use": "后台管理系统（React 路线）备选。"
+    },
+    {
+      "name": "medusajs/medusa",
+      "url": "https://github.com/medusajs/medusa",
+      "category": "D-电商与礼品商城（后期）",
+      "lang": "TypeScript (Node)",
+      "license": "MIT",
+      "desc": "开源可组合电商平台（商品 / 订单 / 促销 / 履约）",
+      "use": "若未来要做在线选品商城 / 福利商城，现代化 Node 技术栈首选参考。"
+    },
+    {
+      "name": "saleor/saleor",
+      "url": "https://github.com/saleor/saleor",
+      "category": "D-电商与礼品商城（后期）",
+      "lang": "Python/Django",
+      "license": "BSD-3-Clause（以仓库为准）",
+      "desc": "GraphQL 驱动的开源电商平台",
+      "use": "Python 技术栈的电商中台备选。"
+    },
+    {
+      "name": "vercel/commerce",
+      "url": "https://github.com/vercel/commerce",
+      "category": "D-电商与礼品商城（后期）",
+      "lang": "TypeScript/Next.js",
+      "license": "MIT",
+      "desc": "Next.js 电商前台模板（Commercetools 等后端）",
+      "use": "做高端品牌商城前台时的结构与 UX 参考。"
+    },
+    {
+      "name": "macrozheng/mall",
+      "url": "https://github.com/macrozheng/mall",
+      "category": "D-电商与礼品商城（后期）",
+      "lang": "Java (Spring Boot)",
+      "license": "以仓库为准",
+      "desc": "国内经典电商系统：前台商城 + 后台管理（商品 / 订单 / 促销 / 会员 / 内容 / 报表）",
+      "use": "国内企业做 B2B 礼品商城 / 福利商城的常见参考架构。"
+    },
+    {
+      "name": "newbee-ltd/newbee-mall",
+      "url": "https://github.com/newbee-ltd/newbee-mall",
+      "category": "D-电商与礼品商城（后期）",
+      "lang": "Java (Spring Boot + Vue)",
+      "license": "以仓库为准",
+      "desc": "新蜂商城：前后端分离的轻量电商系统",
+      "use": "小型礼品商城 / 内购商城的快速验证原型。"
+    },
+    {
+      "name": "startbootstrap/startbootstrap-agency",
+      "url": "https://github.com/startbootstrap/startbootstrap-agency",
+      "category": "E-模板与起始项目",
+      "lang": "HTML/CSS",
+      "license": "MIT",
+      "desc": "Bootstrap 单页企业站模板",
+      "use": "企业官网结构参考（Hero / 服务 / 案例 / 联系）。"
+    },
+    {
+      "name": "cruip/tailwind-landing-page-template",
+      "url": "https://github.com/cruip/tailwind-landing-page-template",
+      "category": "E-模板与起始项目",
+      "lang": "HTML/Tailwind",
+      "license": "以仓库为准",
+      "desc": "Tailwind 落地页模板",
+      "use": "落地页 / 活动页设计参考。"
+    },
+    {
+      "name": "WordPress/WordPress",
+      "url": "https://github.com/WordPress/WordPress",
+      "category": "E-模板与起始项目",
+      "lang": "PHP",
+      "license": "GPL",
+      "desc": "全球最流行的 CMS",
+      "use": "若客户需要自己频繁改内容，可考虑 WordPress / 国内 CMS 替代方案。"
+    }
+  ]
+}

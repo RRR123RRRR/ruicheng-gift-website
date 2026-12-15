@@ -1,0 +1,39 @@
+# 02 · 项目上下文速查
+
+## 项目
+- **客户**：深圳市瑞呈礼品有限公司（英文：SHENZHEN RUICHENG GIFTS CO., LTD.）
+- **品牌口号**：以礼传情 · 以心呈瑞
+- **定位**：企业礼品定制 · 一站式礼赠解决方案服务商（深圳，服务全国）
+- **参考站点**：云中鹤 https://www.yunzhonghe.com/ ；元隆雅图 https://www.ylyato.com/
+
+## 业务描述（写在网站上，均为框架级通用描述，待客户确认）
+- 服务行业：金融·银行、保险、互联网·科技、央国企、汽车、医药健康（+ 高等院校作为示例）
+- 八大品类：商务礼品 / 节日礼盒 / 员工福利 / 定制文创 / 智能数码 / 家居生活 / 茗茶食品 / 品牌周边
+- 六步定制流程：需求沟通 → 选品提案 → 设计打样 → 批量生产 → 质检包装 → 交付售后
+- 四大优势：源头供应链 / 专属设计团队 / 严苛品控 / 全国仓配交付
+- 定制能力：LOGO 工艺（激光、丝印、烫金、压印、刺绣、UV）、包装定制、产品开模、预算组合、履约（分装贴标、多地址、代发、卡册兑换）
+
+## 站点地图（site/，平铺 8 页）
+index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4 示例 + 筛选）/ solutions（6 行业）/ customization（流程 + FAQ）/ cases（6 案例）/ news（6 条）/ contact（联系卡片 + 表单）
+
+## 设计语言
+- 主色：朱砂红 `#A3141D`（深 `#7C0D14` / `#5E090F`），金色 `#C8A15A`（浅 `#EBD3A0`），墨色 `#1B1613`，米白底 `#FBF8F3` / 暖底 `#F4EEE4`
+- 字体：正文 PingFang SC / HarmonyOS / 微软雅黑 栈；标题衬线宋体栈（Songti SC / Noto Serif SC）
+- 视觉：红金渐变 Hero + 礼盒 SVG 插画 + 细金线 + 大号"瑞/礼"字水印 + 英文小标（字距拉大）
+
+## 关键文件
+- 主样式 `site/assets/css/style.css`（约 1300 行，含 4 档响应式）
+- 内页样式 `site/assets/css/pages.css`
+- 脚本 `site/assets/js/main.js`
+- 素材 `site/assets/img/`（全是 SVG 占位：favicon / logo / hero-gift / qr-placeholder）
+
+## 验证结论（2026-12-15）
+- 8 个页面在 320 / 360 / 390 / 768 / 1024 / 1440 / 1920 宽度下横向溢出均为 0
+- 手机抽屉菜单、Tab 切换、产品筛选、表单校验均通过人工点击验证
+- 截图见 `docs/screenshots/`
+
+## 已知坑（改代码前看）
+- 手机抽屉 `.nav` 在 ≤1080px 用 `display:none` → `.is-open{display:flex}`，不能用 `transform: translateX(105%)` 隐藏（会把文档 scrollWidth 撑大 ~330px）。
+- `.nav-mask` z-index 105 必须低于 `.header`（120），因为 `.nav` 是 header 内的 fixed 元素，受 header 层叠上下文限制。
+- 横向滚动容器（`.sol-tabs`）作为 grid 子项要 `min-width: 0`，否则会把页面撑宽。
+- 关于页 `.about__frame small` 左对齐是为了避开右下角 `.about__badge`。

@@ -1,0 +1,77 @@
+# HANDOFF.md · 交接状态（2026-12-15）
+
+## 一句话状态
+
+官网**框架已完成并验证**（8 页、响应式、零依赖）；内容全部为占位；GitHub 远程仓库待登录后创建推送。
+
+---
+
+## 已完成
+
+| 项 | 说明 | 位置 |
+|---|---|---|
+| 工作区目录 | 记忆 / 文档 / 源码 / GitHub 选型四区分明 | `D:\hermes\wangzhan` |
+| AI 接力体系 | `AI_RULES.md` + 本文件 + `memory/` 记忆区 | 根目录 / `memory/` |
+| 文档体系 | 需求、竞品分析、信息架构、设计规范、适配规范、开发规范、路线图 | `docs/` |
+| 官网首页 | Hero、数据条、服务行业、8 大品类、6 行业解决方案 Tab、六步流程、4 大优势、3 案例、关于、3 新闻、联系表单、页脚、悬浮侧栏、移动底栏 | `site/index.html` |
+| 7 个内页 | 关于 / 产品（筛选）/ 解决方案 / 定制服务（FAQ）/ 案例 / 新闻 / 联系 | `site/*.html` |
+| 样式与交互 | 红金商务风、4 档断点、抽屉菜单、滚动显现、数字滚动、Tab、筛选、表单校验 | `site/assets/` |
+| 多端验证 | 320 / 360 / 390 / 768 / 1024 / 1440 / 1920 宽度全部无横向溢出；截图留档 | `docs/screenshots/` |
+| GitHub 选型 | 3 类 20 个开源项目（含用途、许可证、使用建议） | `github/` |
+| 本地 Git 仓库 | `git init` + 首次提交（分支 `main`） | `D:\hermes\wangzhan\.git` |
+
+---
+
+## 占位内容清单（上线前必须替换）
+
+| 位置 | 占位内容 | 替换为 |
+|---|---|---|
+| 全部页面 顶部 / 页脚 / 联系区 | 电话 `0755-0000 0000`、邮箱 `service@ruicheng-gift.com`、地址「广东省深圳市 · 详细地址待填写」 | 真实电话 / 邮箱 / 地址（注意全站搜索替换） |
+| 首页 Hero 数据条 | 500+ / 1000+ / 300+ / 99%（已标「占位」） | 真实数据或删除 |
+| 首页 服务行业 | 「示例占位」7 个行业词 | 真实服务行业或客户 Logo（需授权） |
+| 首页 / 案例页 | 6 个示例案例（均标注占位） | 真实案例 + 授权客户名 + 实拍图 |
+| 首页 / 新闻页 | 6 篇示例文章标题与摘要 | 真实文章；详情页待建 |
+| 产品页 | 32 个产品条目、`图片占位` 卡片 | 真实产品名、图、规格、价格区间 |
+| 关于页 | 发展历程年份、4 个资质占位框 | 真实历程、证书图 |
+| 全站 | `粤ICP备XXXXXXXX号（占位）`、二维码占位图 `assets/img/qr-placeholder.svg` | 真实备案号、企业微信 / 个人微信二维码 |
+| 联系表单 | 前端演示提交（`data-form`），无后端 | 接后端接口 / 企业微信机器人 / CRM |
+
+建议用全局搜索关键词一次性定位：`占位`、`placeholder`、`0755-0000`、`ruicheng-gift.com`、`XXXXXXXX`。
+
+---
+
+## 待办（按优先级）
+
+1. **P0 收真实资料**：向客户要 公司简介定稿、Logo 源文件、联系方式、产品图、案例授权、备案号。
+2. **P0 GitHub 远程仓库**：本机自动化浏览器未检测到 GitHub 登录态（github.com 显示 Sign in）。用户登录后执行：
+   ```bash
+   cd /d/hermes/wangzhan
+   git remote add origin https://github.com/<用户名>/ruicheng-gift-website.git
+   git push -u origin main
+   ```
+   或在 GitHub 网页 New repository（名称 `ruicheng-gift-website`，Public/Private 由用户定），再推送。
+3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。
+4. **P1 图片替换**：产品图、案例图、关于页配图（WebP，带 width/height）。
+5. **P2 SEO**：`sitemap.xml`、`robots.txt`、Open Graph、JSON-LD（Organization）。
+6. **P2 部署上线**：静态托管（腾讯云 COS / 阿里云 OSS / 腾讯云 EdgeOne / GitHub Pages），绑定域名 + HTTPS。
+7. **P3 增强**：新闻 / 案例详情页、CMS 接入、多语言、在线选品单。
+
+---
+
+## 未决问题（需用户确认）
+
+- 站点是否要备案 / 部署在境内？（影响地图、统计、微信分享）
+- 参考的两家（云中鹤、元隆雅图）更偏好哪家的气质？（当前：红金 + 商务稳重，偏元隆雅图）
+- 是否需要在线选品 / 报价计算器（后期可做）
+- GitHub 仓库公开还是私有？仓库名是否用 `ruicheng-gift-website`？
+
+---
+
+## 接手第一步
+
+```bash
+cd /d/hermes/wangzhan
+git log --oneline -5          # 看最近改动
+cat HANDOFF.md               # 看状态（本文件）
+cat AI_RULES.md              # 看规则
+```

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 460" role="img" aria-label="企业礼品定制礼盒插画">
+  <defs>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4DCA6"/>
+      <stop offset=".55" stop-color="#D2AB64"/>
+      <stop offset="1" stop-color="#B0893F"/>
+    </linearGradient>
+    <linearGradient id="goldG2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E3B4"/>
+      <stop offset="1" stop-color="#C39A50"/>
+    </linearGradient>
+    <linearGradient id="redG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D2373B"/>
+      <stop offset="1" stop-color="#8B0E16"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F0D090" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F0D090" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景圆与光环 -->
+  <circle cx="268" cy="226" r="205" fill="url(#glowG)" opacity=".55"/>
+  <circle cx="268" cy="226" r="200" fill="rgba(255,255,255,.045)"/>
+  <circle cx="268" cy="226" r="232" fill="none" stroke="#EBD3A0" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 10"/>
+
+  <!-- 星点装饰 -->
+  <g fill="#F0D9A8">
+    <circle cx="58" cy="92" r="2.4" opacity=".8"/>
+    <circle cx="462" cy="70" r="2" opacity=".7"/>
+    <circle cx="84" cy="356" r="1.8" opacity=".55"/>
+    <circle cx="474" cy="344" r="2.4" opacity=".7"/>
+    <path d="M430 150 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6z" opacity=".85"/>
+    <path d="M120 60 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2z" opacity=".6"/>
+  </g>
+
+  <!-- 地面投影 -->
+  <ellipse cx="270" cy="424" rx="156" ry="22" fill="#2A0406" opacity=".4"/>
+
+  <!-- 礼盒主体 -->
+  <rect x="150" y="226" width="240" height="180" rx="8" fill="url(#goldG)"/>
+  <rect x="150" y="226" width="22" height="180" rx="8" fill="#5E3208" opacity=".14"/>
+  <rect x="368" y="226" width="22" height="180" rx="8" fill="#FFFFFF" opacity=".12"/>
+
+  <!-- 盒盖 -->
+  <rect x="132" y="192" width="276" height="50" rx="9" fill="url(#goldG2)"/>
+  <rect x="146" y="198" width="248" height="7" rx="3.5" fill="#FFFFFF" opacity=".38"/>
+
+  <!-- 横向丝带 -->
+  <rect x="132" y="210" width="276" height="17" fill="#8B0E16"/>
+  <rect x="132" y="211" width="276" height="3" fill="#FFFFFF" opacity=".16"/>
+
+  <!-- 纵向丝带 -->
+  <rect x="251" y="192" width="38" height="214" fill="url(#redG)"/>
+  <rect x="265" y="192" width="4" height="214" fill="#FFFFFF" opacity=".18"/>
+
+  <!-- 蝴蝶结 -->
+  <g>
+    <path d="M270 200 C 236 198 194 178 200 148 C 206 120 248 128 263 158 C 268 169 270 186 270 200 Z" fill="url(#redG)"/>
+    <path d="M270 200 C 304 198 346 178 340 148 C 334 120 292 128 277 158 C 272 169 270 186 270 200 Z" fill="url(#redG)"/>
+    <path d="M266 194 C 246 184 224 172 222 154 C 220 140 238 136 250 152 C 258 163 264 180 266 194 Z" fill="#FFFFFF" opacity=".16"/>
+    <path d="M274 194 C 294 184 316 172 318 154 C 320 140 302 136 290 152 C 282 163 276 180 274 194 Z" fill="#FFFFFF" opacity=".16"/>
+    <path d="M270 200 C 258 214 244 224 232 230 C 246 228 262 220 270 208 Z" fill="#8B0E16"/>
+    <path d="M270 200 C 282 214 296 224 308 230 C 294 228 278 220 270 208 Z" fill="#8B0E16"/>
+    <rect x="256" y="186" width="28" height="26" rx="8" fill="#A3141D"/>
+    <rect x="260" y="190" width="10" height="6" rx="3" fill="#FFFFFF" opacity=".25"/>
+  </g>
+
+  <!-- 悬浮标签 -->
+  <g>
+    <rect x="352" y="318" width="140" height="56" rx="10" fill="#FFF8EC" opacity=".97"/>
+    <rect x="352" y="318" width="4" height="56" rx="2" fill="#C8A15A"/>
+    <text x="426" y="343" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#7C0D14" letter-spacing="1">企业礼品定制</text>
+    <text x="426" y="361" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" fill="#9C7838" letter-spacing="2.4">RUICHENG GIFTS</text>
+  </g>
+</svg>

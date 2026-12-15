@@ -1,0 +1,14 @@
+# 04 · 变更日志
+
+> 每次改动追加一行：日期 · 内容 · 涉及文件
+
+## 2026-12-15
+- 初始化工作区目录结构（memory / docs / site / github / scripts）· 全目录
+- 编写 AI 接力规则、总入口 README、交接状态 HANDOFF · `AI_RULES.md` `README.md` `HANDOFF.md`
+- 建立 7 份项目文档（需求 / 竞品 / 信息架构 / 设计规范 / 适配规范 / 开发规范 / 路线图）· `docs/*.md`
+- 完成官网 8 页框架 + 主样式 + 内页样式 + 脚本 · `site/*.html` `site/assets/**`
+- 制作 SVG 占位素材（favicon / logo / hero 礼盒插画 / 二维码）· `site/assets/img/*.svg`
+- 修复：手机端 `.sol-tabs` 撑宽页面（min-width:0）；抽屉菜单隐藏方式改 display:none；遮罩层级调整；关于页英文小标被徽章遮挡
+- 多端溢出检测通过（320–1920px），截图留档 · `docs/screenshots/*.png`
+- 完成 GitHub 开源项目选型清单 · `github/*`
+- 初始化本地 git 仓库并首次提交
