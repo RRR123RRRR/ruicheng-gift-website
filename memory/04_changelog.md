@@ -14,3 +14,4 @@
 - 初始化本地 git 仓库并首次提交
 - 安装 gh CLI 到 `%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`；发起 GitHub 设备授权（未完成，代码已过期）；状态与命令写入 HANDOFF
 - GitHub 授权成功（gh CLI 登录账号 RRR123RRRR）；创建公有仓库 ruicheng-gift-website 并推送 main；添加 Topics；新增 `.github/workflows/pages.yml` 自动发布 site/ 到 GitHub Pages；更新 HANDOFF/README/github README 状态
+- GitHub Pages 部署成功，线上预览 https://rrr123rrrr.github.io/ruicheng-gift-website/ 可访问；记录进 HANDOFF/README

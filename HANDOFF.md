@@ -46,7 +46,8 @@
 2. **P0 GitHub 远程仓库**：✅ 已完成。仓库 https://github.com/RRR123RRRR/ruicheng-gift-website （Public，`main` 分支，已推送）。
    - `gh` CLI 已安装并登录：`%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`（账号 RRR123RRRR，密钥环存储）
    - 已加 Topics：`gift` `corporate-gifts` `website` `static-site` `responsive` `wechat` `chinese`
-   - 已加 GitHub Actions 工作流 `.github/workflows/pages.yml`，自动把 `site/` 发布到 GitHub Pages（无需再手动设置）
+   - 已加 GitHub Actions 工作流 `.github/workflows/pages.yml`，自动把 `site/` 发布到 GitHub Pages
+   - 线上预览（已部署成功）：https://rrr123rrrr.github.io/ruicheng-gift-website/
    - 后续更新：`cd /d/hermes/wangzhan && git add -A && git commit -m "..." && git push`
    - 改仓库名 / 转私有：`gh repo edit RRR123RRRR/ruicheng-gift-website --visibility private`（私有后 Pages 可能不可用）
 3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。

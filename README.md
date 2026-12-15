@@ -80,7 +80,8 @@ python -m http.server 8080
 - ✅ 官网框架 8 个页面完成，纯静态零依赖，桌面 / 平板 / 手机响应式已验证（320–1920px 无横向溢出）
 - ✅ 微信内置浏览器、iPhone（含安全区）、安卓、桌面端适配要点已落实并写入规范
 - ✅ GitHub 开源项目选型清单已完成；本地 git 仓库已初始化
-- ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支，已配 GitHub Pages Actions）
+- ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支）
+- ✅ 线上预览（GitHub Pages）：https://rrr123rrrr.github.io/ruicheng-gift-website/
 - ⏳ 占位内容（电话、地址、邮箱、备案号、案例、产品图、统计数字）待替换为真实资料
 
 ---
