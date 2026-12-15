@@ -9,3 +9,4 @@
 - GitHub REST API 未认证请求曾遇到共享出口 IP 限流（403 rate limit），stars 等信息用网页 `web_extract` 或浏览器读取更稳。
 - 元隆雅图官网（ylyato.com）对自动化浏览器有 WAF 拦截（雷池），需人工 / 换方式获取。
 - gh CLI 已下载安装：`%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`（v2.63.2），尚未登录；`gh auth login --web` 或 `gh auth login --with-token` 可完成授权后 `gh repo create ruicheng-gift-website --public --source=. --remote=origin --push`。
+- GitHub 已授权：gh CLI 登录账号 `RRR123RRRR`（keyring），仓库 https://github.com/RRR123RRRR/ruicheng-gift-website （Public，main）。更新流程：`cd /d/hermes/wangzhan && git add -A && git commit -m ... && git push`。

@@ -24,3 +24,9 @@
    - 原因：GitHub API 被限流，star 数易过期；用用途 + 许可证 + 使用建议更有用。
 10. **Git 分支默认 `main`，仓库名建议 `ruicheng-gift-website`**
     - 原因：GitHub 新仓库默认 main；命名与项目一致，便于后续 Pages 部署。
+
+11. **GitHub 仓库设为 Public，名称 `ruicheng-gift-website`，账号 RRR123RRRR**
+    - 原因：用户明确要求把项目与代码放到 GitHub 并分类；Public 可用免费 GitHub Pages 直接预览。
+    - 后续可 `gh repo edit --visibility private` 切换。
+12. **用 GitHub Actions（pages.yml）发布 `site/` 到 Pages，而非仓库根目录**
+    - 原因：Pages 的 "deploy from branch" 只支持 `/` 或 `/docs`；项目根是工作区（docs/ 已被文档占用），用 Actions 上传 `site/` 最干净，不改动仓库结构。

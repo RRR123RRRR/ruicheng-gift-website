@@ -63,4 +63,5 @@ gh repo create ruicheng-gift-website --public --source=. --remote=origin --push
 ## 4. 状态
 
 - [x] 本地 git 仓库已初始化，首次提交完成（`main`）
-- [ ] 远程仓库创建与推送 —— Hermes 自动化浏览器检测到 github.com 为**未登录**状态，待用户在其浏览器登录后执行（也可直接提供仓库地址 / 授权后由 AI 执行 `git push`）
+- [x] 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （Public，账号 RRR123RRRR，Topics 已设置）
+- [x] GitHub Pages 自动部署：`.github/workflows/pages.yml`（push 到 main 时把 `site/` 发布）

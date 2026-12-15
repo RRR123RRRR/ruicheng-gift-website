@@ -34,6 +34,7 @@ D:\hermes\wangzhan\
 │   ├── 07_待办与路线图.md
 │   └── screenshots/          ← 桌面端 / 手机端验收截图
 │
+├── .github/workflows/pages.yml ← GitHub Pages 自动部署（发布 site/）
 ├── site/                     ← 网站源码（交付物）
 │   ├── index.html            ← 首页（完整框架）
 │   ├── about.html            ← 关于瑞呈
@@ -79,7 +80,7 @@ python -m http.server 8080
 - ✅ 官网框架 8 个页面完成，纯静态零依赖，桌面 / 平板 / 手机响应式已验证（320–1920px 无横向溢出）
 - ✅ 微信内置浏览器、iPhone（含安全区）、安卓、桌面端适配要点已落实并写入规范
 - ✅ GitHub 开源项目选型清单已完成；本地 git 仓库已初始化
-- ⏳ GitHub 远程仓库创建与推送：本机自动化浏览器未检测到 GitHub 登录态，待用户登录后执行（见 `HANDOFF.md`）
+- ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支，已配 GitHub Pages Actions）
 - ⏳ 占位内容（电话、地址、邮箱、备案号、案例、产品图、统计数字）待替换为真实资料
 
 ---
