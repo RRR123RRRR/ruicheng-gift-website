@@ -30,3 +30,9 @@
     - 后续可 `gh repo edit --visibility private` 切换。
 12. **用 GitHub Actions（pages.yml）发布 `site/` 到 Pages，而非仓库根目录**
     - 原因：Pages 的 "deploy from branch" 只支持 `/` 或 `/docs`；项目根是工作区（docs/ 已被文档占用），用 Actions 上传 `site/` 最干净，不改动仓库结构。
+
+13. **上线采用 GitHub Pages（Actions 发布 site/）+ 仓库内巡检工作流，不购买服务器**
+    - 原因：用户要求"电脑关了也能访问、稳定运行"；GitHub Pages 免费、强制 HTTPS、无需运维、与电脑无关；巡检跑在 GitHub 服务器上，同样不依赖本机。
+    - 国内访问速度实测偏慢（首字节 1–5s），已在 docs/08 给出腾讯云 COS/EdgeOne、阿里云 OSS 的升级方案（需账号 + 域名 + 备案），待用户决定。
+14. **404.html 使用绝对路径 `/ruicheng-gift-website/...`**
+    - 原因：GitHub Pages 对任意深度的未知路径都返回站点根 404，相对路径在深层路径下会失效；绑定自定义域名后需改成 `/...`（已写入 docs/08 与 AI_RULES）。

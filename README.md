@@ -32,9 +32,10 @@ D:\hermes\wangzhan\
 │   ├── 05_多端适配规范.md
 │   ├── 06_开发与协作规范.md
 │   ├── 07_待办与路线图.md
+│   ├── 08_部署与运维.md       ← 上线、更新、回滚、自定义域名、国内加速
 │   └── screenshots/          ← 桌面端 / 手机端验收截图
 │
-├── .github/workflows/pages.yml ← GitHub Pages 自动部署（发布 site/）
+├── .github/workflows/          ← pages.yml 自动部署；healthcheck.yml 每 6 小时自动巡检
 ├── site/                     ← 网站源码（交付物）
 │   ├── index.html            ← 首页（完整框架）
 │   ├── about.html            ← 关于瑞呈
@@ -44,6 +45,8 @@ D:\hermes\wangzhan\
 │   ├── cases.html            ← 客户案例（6 个示例）
 │   ├── news.html             ← 新闻动态（6 条示例）
 │   ├── contact.html          ← 联系我们（联系卡片 + 表单）
+│   ├── 404.html              ← 404 页面（GitHub Pages 自动使用）
+│   ├── robots.txt / sitemap.xml ← SEO 文件
 │   └── assets/
 │       ├── css/style.css     ← 主样式（含全部响应式断点）
 │       ├── css/pages.css     ← 内页样式
@@ -81,7 +84,8 @@ python -m http.server 8080
 - ✅ 微信内置浏览器、iPhone（含安全区）、安卓、桌面端适配要点已落实并写入规范
 - ✅ GitHub 开源项目选型清单已完成；本地 git 仓库已初始化
 - ✅ GitHub 远程仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website （`main` 分支）
-- ✅ 线上预览（GitHub Pages）：https://rrr123rrrr.github.io/ruicheng-gift-website/
+- ✅ 线上地址（GitHub Pages，7×24 在线，电脑关机也可访问）：https://rrr123rrrr.github.io/ruicheng-gift-website/
+- ✅ 已配自动部署（push 即上线）与每 6 小时自动巡检（失败自动开 issue），见 `docs/08_部署与运维.md`
 - ⏳ 占位内容（电话、地址、邮箱、备案号、案例、产品图、统计数字）待替换为真实资料
 
 ---

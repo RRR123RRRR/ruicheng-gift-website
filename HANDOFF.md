@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-官网**框架已完成并验证**（8 页、响应式、零依赖）；内容全部为占位；GitHub 仓库已创建并推送：https://github.com/RRR123RRRR/ruicheng-gift-website
+官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404，响应式已验证；内容仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
 
 ---
 
@@ -47,7 +47,9 @@
    - `gh` CLI 已安装并登录：`%LOCALAPPDATA%\hermes\tools\gh\bin\gh.exe`（账号 RRR123RRRR，密钥环存储）
    - 已加 Topics：`gift` `corporate-gifts` `website` `static-site` `responsive` `wechat` `chinese`
    - 已加 GitHub Actions 工作流 `.github/workflows/pages.yml`，自动把 `site/` 发布到 GitHub Pages
-   - 线上预览（已部署成功）：https://rrr123rrrr.github.io/ruicheng-gift-website/
+   - 线上地址（已部署并验证，电脑关机也可访问）：https://rrr123rrrr.github.io/ruicheng-gift-website/
+   - 已加 404 页面、robots.txt、sitemap.xml；已加自动巡检 `.github/workflows/healthcheck.yml`（每 6 小时，失败自动开 issue）
+   - 部署 / 更新 / 回滚 / 自定义域名 / 国内加速：见 `docs/08_部署与运维.md`
    - 后续更新：`cd /d/hermes/wangzhan && git add -A && git commit -m "..." && git push`
    - 改仓库名 / 转私有：`gh repo edit RRR123RRRR/ruicheng-gift-website --visibility private`（私有后 Pages 可能不可用）
 3. **P1 表单接后端**：替换 `main.js` 中「5. 表单演示提交」为 `fetch` 提交；可选企业微信机器人 webhook。

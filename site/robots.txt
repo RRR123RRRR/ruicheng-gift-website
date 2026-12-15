@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rrr123rrrr.github.io/ruicheng-gift-website/sitemap.xml

@@ -1,0 +1,50 @@
+name: Site health check
+
+# 每 6 小时从 GitHub 服务器巡检线上站点（不依赖任何人的电脑开机）
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check all pages over HTTPS
+        id: check
+        run: |
+          BASE="https://rrr123rrrr.github.io/ruicheng-gift-website"
+          FAIL=0
+          REPORT=""
+          for p in "" index.html about.html products.html solutions.html customization.html cases.html news.html contact.html 404.html assets/css/style.css assets/js/main.js; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 25 -L "$BASE/$p" || echo "000")
+            REPORT="${REPORT}- \`/${p}\` → HTTP ${CODE}"$'\n'
+            if [ "$CODE" != "200" ]; then FAIL=1; fi
+          done
+          echo "$REPORT"
+          echo "fail=$FAIL" >> "$GITHUB_OUTPUT"
+          {
+            echo "report<<EOF"
+            echo "$REPORT"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open issue when unhealthy
+        if: steps.check.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT: ${{ steps.check.outputs.report }}
+        run: |
+          gh label create site-health --color B60205 --description "站点健康检查" 2>/dev/null || true
+          if [ "$(gh issue list --state open --label site-health --json number --jq 'length')" = "0" ]; then
+            gh issue create \
+              --title "站点健康检查失败 $(date -u +%Y-%m-%dT%H:%MZ)" \
+              --label site-health \
+              --body "$(printf '自动巡检发现以下地址未返回 200：\n\n%s\n\n线上地址：https://rrr123rrrr.github.io/ruicheng-gift-website/\n\n排查：Actions → Deploy site to GitHub Pages 是否成功；Pages 设置是否仍为 workflow。' "$REPORT")"
+          else
+            echo "已有未关闭的 site-health issue，跳过新建。"
+          fi
