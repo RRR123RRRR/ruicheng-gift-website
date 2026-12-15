@@ -461,28 +461,18 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
-/* 合作品牌 logo 墙（来自产品手册 PPT 第 6 页） */
-.brandwall { background: var(--bg-warm); padding: 26px 0 30px; border-bottom: 1px solid var(--line); overflow: hidden; }
-.brandwall__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 16px; }
-.brandwall__label { flex: none; font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: var(--ink); padding-right: 20px; border-right: 1px solid var(--line); }
-.brandwall__hint { font-size: 12.5px; color: #6F675C; line-height: 1.7; }
-.brandwall__viewport {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+/* 合作品牌 logo 墙（彩色 logo · 静态网格 · 来自产品手册 PPT 第 6 页） */
+.brandwall { background: #fff; padding: 64px 0 66px; border-bottom: 1px solid var(--line); }
+.brandwall .section-head { margin-bottom: 34px; }
+.brandwall__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.brandwall__item {
+  flex: none; width: 136px; height: 66px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
 }
-.brandwall__track { display: flex; width: max-content; animation: brandScroll 70s linear infinite; will-change: transform; }
-.brandwall__track:hover { animation-play-state: paused; }
-.brandwall__row { display: flex; align-items: center; gap: 36px; padding-right: 36px; flex: none; }
-.brandwall__item { flex: none; display: grid; place-items: center; height: 54px; width: 116px; background: #fff; border: 1px solid rgba(233, 225, 212, .9); border-radius: 10px; padding: 6px 10px; }
-.brandwall__item img { max-height: 40px; max-width: 96px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .72; transition: filter .3s, opacity .3s; }
-.brandwall__item:hover img { filter: none; opacity: 1; }
-@keyframes brandScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .brandwall__track { animation: none; width: auto; flex-direction: column; }
-  .brandwall__row { flex-wrap: wrap; padding-right: 0; gap: 18px 28px; }
-  .brandwall__row[aria-hidden="true"] { display: none; }
-}
+.brandwall__item:hover { transform: translateY(-2px); border-color: rgba(200, 161, 90, .65); box-shadow: var(--shadow-sm); }
+.brandwall__item img { max-width: 100%; max-height: 40px; width: auto; height: auto; object-fit: contain; }
+.brandwall__item--lg img { max-height: 48px; max-width: 112px; }
 
 /* ---------- 05. 产品中心 ---------- */
 .products__grid {
@@ -1104,6 +1094,8 @@ button { cursor: pointer; }
 /* 平板横屏 / 小笔记本 */
 @media (max-width: 1080px) {
   :root { --gutter: 20px; }
+  .brandwall { padding: 52px 0 54px; }
+  .brandwall__item { width: 120px; height: 60px; }
 
   .topbar__meta a:last-of-type,
   .topbar__meta .topbar__sep { display: none; }
@@ -1244,13 +1236,12 @@ button { cursor: pointer; }
   .stat strong { font-size: 26px; }
   .stat em { font-size: 11.5px; margin-top: 5px; }
 
-  .brandwall { padding: 18px 0 22px; }
-  .brandwall__head { justify-content: center; margin-bottom: 12px; }
-  .brandwall__label { border-right: 0; padding-right: 0; text-align: center; }
-  .brandwall__hint { display: none; }
-  .brandwall__item { height: 44px; width: 92px; padding: 5px 8px; }
-  .brandwall__item img { max-height: 32px; max-width: 76px; }
-  .brandwall__row { gap: 24px; padding-right: 24px; }
+  .brandwall { padding: 42px 0 46px; }
+  .brandwall .section-head { margin-bottom: 24px; }
+  .brandwall__grid { gap: 8px; }
+  .brandwall__item { width: calc(33.333% - 6px); height: 52px; padding: 6px 5px; border-radius: 9px; }
+  .brandwall__item img { max-height: 30px; }
+  .brandwall__item--lg img { max-height: 38px; max-width: 100px; }
   .partners { padding: 18px 0; }
   .partners__label { padding-right: 0; border-right: 0; width: 100%; }
   .partners__list { justify-content: space-between; gap: 8px 16px; }

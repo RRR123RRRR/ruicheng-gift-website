@@ -1,0 +1,130 @@
+{
+ "fude": {
+  "id": "case-fude",
+  "title": "富德生命人寿 · 健康生命美好生活随手礼",
+  "client": "富德生命人寿",
+  "tag": "保险 · 客户礼赠",
+  "hero": "assets/cases/fude/s09-1.webp",
+  "desc": "围绕健康生命美好生活理念打造的生活化礼品方案，覆盖居家、出行、会务多场景。从厨房厨具、家居家纺、日用消耗品到服饰伞具，品类贴近客户真实生活需求，统一品牌视觉，实用性强、接受度高。适合用于客户维护、线下沙龙、节日慰问，传递富德生命人寿守护健康、相伴美好的品牌主张，是有温度、高落地性的客户礼赠选择",
+  "facts": [
+   [
+    "客户",
+    "富德生命人寿"
+   ],
+   [
+    "服务内容",
+    "整案策划 · 视觉设计 · 产品组合"
+   ],
+   [
+    "覆盖品类",
+    "厨房厨具 / 家居家纺 / 日用消耗 / 服饰伞具"
+   ],
+   [
+    "应用场景",
+    "客户维护 · 线下沙龙 · 节日慰问"
+   ]
+  ],
+  "sections": [
+   {
+    "key": "plan",
+    "no": "01",
+    "title": "品牌视觉规划",
+    "desc": "",
+    "images": [
+     "assets/cases/fude/s10-1.webp",
+     "assets/cases/fude/s10-2.webp",
+     "assets/cases/fude/s10-3.webp"
+    ]
+   },
+   {
+    "key": "gifts",
+    "no": "02",
+    "title": "礼赠组合与成品展示",
+    "desc": "",
+    "images": [
+     "assets/cases/fude/s11-1.webp",
+     "assets/cases/fude/s11-2.webp",
+     "assets/cases/fude/s11-3.webp",
+     "assets/cases/fude/s11-4.webp"
+    ]
+   }
+  ]
+ },
+ "cuhk": {
+  "id": "case-cuhk",
+  "title": "香港中文大学（深圳）· 校园文创与会议礼赠整案",
+  "client": "香港中文大学（深圳）",
+  "tag": "高校 · 文创定制",
+  "hero": "assets/cases/cuhk/s13-1.webp",
+  "desc": "围绕香港中文大学（深圳）校园地标、书院文化与学术活动，从会议伴手礼、纪念徽章到书院 IP 周边，形成统一视觉的校园文创产品体系，把院校精神融入日常使用场景。",
+  "facts": [
+   [
+    "客户",
+    "香港中文大学（深圳）"
+   ],
+   [
+    "服务内容",
+    "会议伴手礼 · 徽章文创 · 书院 IP 周边"
+   ],
+   [
+    "项目单元",
+    "APEC 大学论坛 / 港中深胸针 / 第八书院"
+   ],
+   [
+    "应用场景",
+    "国际论坛 · 校庆纪念 · 书院活动"
+   ]
+  ],
+  "sections": [
+   {
+    "key": "apec",
+    "no": "01",
+    "title": "APEC 大学论坛会议随手礼",
+    "desc": "设计以香港中文大学（深圳）校园地标建筑为视觉核心，沿用校园专属紫色，呼应 “礼约文博” 的文化主旨。选用通透亚克力材质，造型简洁利落，把院校形象、文化标语和实用支架功能结合在一起。让院校精神融入日常场景，兼具纪念价值与礼品质感。\nAPEC 大学论坛定制会议伴手礼，整套视觉统一，主题鲜明。甄选晴雨伞、移动电源、咖啡杯碟、典藏钢笔、地标金属徽章、书签文具等多款单品，兼顾会务接待、日常使用与收藏价值。以 “春华秋实” 寄寓学术耕耘、思想交汇，将学府形象与 APEC 论坛的国际交流属性相融，大气庄重，适配高端国际论坛嘉宾馈赠",
+    "images": [
+     "assets/cases/cuhk/s14-1.webp",
+     "assets/cases/cuhk/s14-2.webp",
+     "assets/cases/cuhk/s14-3.webp",
+     "assets/cases/cuhk/s15-1.webp",
+     "assets/cases/cuhk/s15-2.webp",
+     "assets/cases/cuhk/s15-3.webp",
+     "assets/cases/cuhk/s16-1.webp",
+     "assets/cases/cuhk/s16-2.webp",
+     "assets/cases/cuhk/s17-1.webp",
+     "assets/cases/cuhk/s18-1.webp",
+     "assets/cases/cuhk/s18-2.webp",
+     "assets/cases/cuhk/s18-3.webp",
+     "assets/cases/cuhk/s18-4.webp"
+    ]
+   },
+   {
+    "key": "pin",
+    "no": "02",
+    "title": "港中深胸针套装",
+    "desc": "这款黄花风铃木胸针以校园春日盛放的黄花风铃木为原型，以暖黄主色调呼应自然生机，融合传统纹样、器物寓意与年轻化设计，采用非遗绒花工艺手工绾丝、捻绒，还原花瓣灵动鲜活的姿态。适配纪念伴手礼、院校文化礼品、活动馈赠等场景，把文化意象转化为可触摸、可使用的日常好物，兼具观赏性、实用性与纪念价值。",
+    "images": [
+     "assets/cases/cuhk/s19-1.webp",
+     "assets/cases/cuhk/s20-1.webp",
+     "assets/cases/cuhk/s20-2.webp",
+     "assets/cases/cuhk/s20-3.webp"
+    ]
+   },
+   {
+    "key": "8th",
+    "no": "03",
+    "title": "第八书院文创周边",
+    "desc": "设计以书院葫芦形象为视觉核心，提取蓝白波浪纹与像素格点作为贯穿元素，覆盖毛绒挂件、帆布包、工牌卡套与笔记本四类周边；明快的多彩像素字与波点装饰呼应年轻校园气质，统一的视觉语言让整套周边既独立成件又彼此呼应。",
+    "images": [
+     "assets/cases/cuhk/s21-1.webp",
+     "assets/cases/cuhk/s21-2.webp",
+     "assets/cases/cuhk/s21-3.webp",
+     "assets/cases/cuhk/s22-1.webp",
+     "assets/cases/cuhk/s22-2.webp",
+     "assets/cases/cuhk/s22-3.webp",
+     "assets/cases/cuhk/s22-4.webp",
+     "assets/cases/cuhk/s22-5.webp"
+    ]
+   }
+  ]
+ }
+}

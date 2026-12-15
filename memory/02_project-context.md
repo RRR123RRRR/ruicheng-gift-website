@@ -77,3 +77,9 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 压缩：875MB 原图 → handbook 4.2MB + cases 0.6MB + brands 0.2MB（WebP q80-86，≤900/1200/200px）
 - 页面：`handbook.html`（复用产品页交互，数据 `handbook.js`，无价显示详询）；`cases.html` 重写为 4 个真实案例（富德生命人寿、港中大深圳 APEC/胸针/第八书院）；首页 logo 墙（44 品牌，跑马灯+白底卡+渐隐）；关于页公司简介换手册官方文案
 - 注意：PPT 无价格列；`handbook.html` 里 `window.RC_PRODUCTS = window.RC_HANDBOOK` 复用主 JS；品牌墙图片须 eager（否则跑马灯懒加载露白）
+
+## 2026-12-15 第六轮：合作品牌彩色静态墙 + 客户案例详情页
+- 品牌墙：去灰度/去跑马灯 → 44 个彩色 logo 静态网格（8 列，末行 4 居中；移动端 3 列）；源文件 12 个过淡细线 logo（31,34-44）用 `scripts/brand_logo_fix.py` 做深棕墨色+加粗修复，`.brandwall__item--lg` 放大显示
+- 案例：`scripts/extract_cases.py`（9s）→ 36 张 WebP（1.8MB）+ `assets/data/cases.json`；`scripts/build_case_pages.py` 生成 `case-fude.html`（8 图）/`case-cuhk.html`（3 子项 26 图，锚点 #apec #pin #8th）
+- cases.html 改为 2 个入口；首页 3 张案例卡 → case-fude.html / case-cuhk.html#apec / #8th
+- 坑：build_case_pages 模板曾把 cases.html `<main>` 前的旧 page-hero 带进详情页（出现双红区+占位文案），已在脚本内正则剔除；浏览器截图会缓存旧 logo 图，验证要 `Network.setCacheDisabled` + 给图片 URL 加版本号

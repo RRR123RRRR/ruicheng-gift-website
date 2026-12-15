@@ -610,8 +610,93 @@ body.p-modal-open { overflow: hidden; }
 .case-detail h2 { font-family: var(--font-serif); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.45; letter-spacing: .02em; color: var(--ink); margin-bottom: 14px; }
 .case-detail__body p { font-size: 14.5px; line-height: 1.95; color: #514A44; }
 .case-detail__meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
-.case-detail__meta span { font-size: 12px; padding: 4px 12px; border-radius: 4px; background: #F8F1E4; color: var(--gold-deep); }
+.case-detail__meta span, .case-detail__meta a { font-size: 12px; padding: 4px 12px; border-radius: 4px; background: #F8F1E4; color: var(--gold-deep); }
+.case-detail__meta a { transition: background-color .2s, color .2s; }
+.case-detail__meta a:hover { background: var(--red); color: #fff; }
 @media (max-width: 900px) {
   .case-detail { grid-template-columns: 1fr; gap: 20px; padding: 26px 0; }
   .case-detail:nth-child(even) .case-detail__media { order: 0; }
+}
+
+
+/* ==========================================================================
+   客户案例详情页（case-fude.html / case-cuhk.html）
+   ========================================================================== */
+.case-hero {
+  position: relative; overflow: hidden; color: #fff; padding: 56px 0 100px;
+  background:
+    radial-gradient(820px 420px at 88% 0%, rgba(214, 164, 88, .30), transparent 62%),
+    linear-gradient(118deg, #5E090F 0%, #8E1018 48%, #7C0D14 100%);
+}
+.case-hero::after {
+  content: "案"; position: absolute; right: -10px; bottom: -120px;
+  font-family: var(--font-serif); font-size: 340px; line-height: 1;
+  color: rgba(255, 255, 255, .05); pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+.case-hero .container { position: relative; z-index: 1; }
+.case-hero .breadcrumb { margin-bottom: 18px; }
+.case-hero__tag {
+  display: inline-block; padding: 4px 14px; margin-bottom: 14px;
+  border: 1px solid rgba(235, 211, 160, .55); border-radius: 999px;
+  font-size: 12px; letter-spacing: .14em; color: var(--gold-light);
+}
+.case-hero h1 {
+  font-family: var(--font-serif); font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.36; letter-spacing: .03em; color: #FFF8EC; max-width: 920px;
+}
+.case-hero__lead { margin-top: 14px; max-width: 760px; font-size: 15px; line-height: 1.9; color: rgba(255, 255, 255, .78); }
+.case-cover { position: relative; z-index: 2; margin-top: -58px; }
+.case-cover__fig { margin: 0; border-radius: 18px; overflow: hidden; background: #F4EEE4; box-shadow: 0 30px 70px rgba(31, 20, 12, .22); }
+.case-cover__fig img { display: block; width: 100%; height: auto; }
+.case-body { padding-top: 48px; }
+.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
+.fact { background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 12px; padding: 16px 18px; }
+.fact small { display: block; font-size: 12px; letter-spacing: .1em; color: var(--muted); margin-bottom: 5px; }
+.fact b { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+.case-intro { max-width: 920px; margin-bottom: 30px; }
+.case-intro h2 { font-family: var(--font-serif); font-size: clamp(22px, 2.4vw, 28px); color: var(--ink); margin: 4px 0 14px; letter-spacing: .04em; }
+.case-intro p, .case-block__desc p { font-size: 15px; line-height: 2; color: #4F4842; margin: 0 0 12px; }
+.case-subnav { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 8px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.case-subnav a {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 13.5px; color: var(--ink); transition: border-color .2s, color .2s, transform .2s;
+}
+.case-subnav a:hover { border-color: var(--gold); color: var(--red); transform: translateY(-1px); }
+.case-subnav a b { font-family: var(--font-serif); font-size: 12px; color: var(--gold-deep); }
+.case-block { padding: 36px 0 6px; scroll-margin-top: 104px; }
+.case-block + .case-block { border-top: 1px solid var(--line); margin-top: 30px; }
+.case-block__head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.case-block__no { font-family: var(--font-serif); font-size: 34px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--gold); letter-spacing: .02em; }
+.case-block__head h2 { font-family: var(--font-serif); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: .04em; color: var(--ink); }
+.case-block__desc { max-width: 920px; margin-bottom: 20px; }
+.masonry { column-count: 3; column-gap: 16px; }
+.masonry__item { margin: 0 0 16px; break-inside: avoid; border-radius: 14px; overflow: hidden; background: #F4EEE4; border: 1px solid var(--line); }
+.masonry__item a { display: block; }
+.masonry__item img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease); }
+.masonry__item:hover img { transform: scale(1.03); }
+.case-pager { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.case-pager a:hover { color: var(--red); }
+.case-pager__next { text-align: right; }
+.case-pager__next small { display: block; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+.case-pager__next strong { font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+@media (max-width: 1080px) {
+  .case-facts { grid-template-columns: repeat(2, 1fr); }
+  .masonry { column-count: 2; }
+}
+@media (max-width: 600px) {
+  .case-hero { padding: 40px 0 80px; }
+  .case-hero::after { font-size: 220px; bottom: -80px; }
+  .case-hero__lead { font-size: 13.5px; }
+  .case-cover { margin-top: -46px; }
+  .case-cover__fig { border-radius: 14px; }
+  .case-body { padding-top: 34px; }
+  .case-facts { gap: 10px; margin-bottom: 28px; }
+  .fact { padding: 12px 12px; }
+  .fact b { font-size: 13px; }
+  .case-intro p, .case-block__desc p { font-size: 14px; line-height: 1.9; }
+  .case-block { padding-top: 28px; }
+  .case-block__no { font-size: 28px; }
+  .masonry { column-gap: 10px; }
+  .masonry__item { margin-bottom: 10px; border-radius: 10px; }
 }
