@@ -125,6 +125,7 @@
         <form class="form-card reveal" data-form novalidate>
           <h3>获取定制方案</h3>
           <p class="form-card__tip">填写以下信息，我们尽快与您联系（带 <span style="color:#F0C36B">*</span> 为必填）</p>
+          <div class="form-prefill" id="formPrefill" hidden></div>
           <div class="form-grid">
             <div class="field">
               <label for="f-name">您的称呼<span class="req">*</span></label>
@@ -182,10 +183,10 @@
         <div>
           <h4>产品中心</h4>
           <ul class="footer__links">
-            <li><a href="products.html#cat-business">商务礼品</a></li>
-            <li><a href="products.html#cat-festival">节日礼盒</a></li>
-            <li><a href="products.html#cat-welfare">员工福利</a></li>
-            <li><a href="products.html#cat-culture">定制文创</a></li>
+            <li><a href="products.html?cat=bedding">床品套件</a></li>
+            <li><a href="products.html?cat=quilt">被芯</a></li>
+            <li><a href="products.html?cat=pillow">枕芯</a></li>
+            <li><a href="products.html?cat=blanket">毛毯</a></li>
             <li><a href="products.html">全部产品</a></li>
           </ul>
         </div>
@@ -253,6 +254,7 @@
     </div>
   </div>
 
+  <script src="assets/data/products.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

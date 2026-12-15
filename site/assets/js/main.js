@@ -195,3 +195,243 @@
     el.textContent = year;
   });
 })();
+
+
+/* ==========================================================================
+   9. 产品货盘（products.html）：读取 window.RC_PRODUCTS（site/assets/data/products.js）
+      搜索 / 类目筛选 / 排序 / 分页加载 / 详情弹窗 / 询价跳转
+   ========================================================================== */
+(function () {
+  var doc = document;
+  var body = doc.body;
+  var data = window.RC_PRODUCTS;
+  var grid = doc.getElementById('catalogGrid');
+  if (!data || !grid || !data.products) return;
+
+  var chipsBox = doc.getElementById('catChips');
+  var searchBox = doc.getElementById('catSearch');
+  var searchWrap = doc.getElementById('catSearchWrap');
+  var searchClear = doc.getElementById('catSearchClear');
+  var sortSel = doc.getElementById('catSort');
+  var countEl = doc.getElementById('catCount');
+  var brandEl = doc.getElementById('catUpdated');
+  var emptyEl = doc.getElementById('catalogEmpty');
+  var moreBtn = doc.getElementById('catalogMore');
+  var shownEl = doc.getElementById('catalogShown');
+  var PAGE = 24;
+
+  var catNames = {};
+  for (var ci = 0; ci < data.categories.length; ci++) catNames[data.categories[ci].id] = data.categories[ci].name;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) {
+    if (typeof n !== 'number' || isNaN(n)) return '';
+    return (n % 1 === 0) ? String(n) : n.toFixed(2);
+  }
+  function param(key) {
+    var m = new RegExp('[?&]' + key + '=([^&]*)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+
+  var state = { cat: param('cat') || 'all', q: '', sort: 'default', shown: PAGE };
+
+  // 类目 chips（全部 + 各分类 + 数量）
+  function renderChips() {
+    if (!chipsBox) return;
+    var html = '<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" type="button" data-cat="all">全部产品<b>' + data.products.length + '</b></button>';
+    for (var i = 0; i < data.categories.length; i++) {
+      var c = data.categories[i];
+      html += '<button class="chip' + (state.cat === c.id ? ' is-active' : '') + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.name) + '<b>' + c.count + '</b></button>';
+    }
+    chipsBox.innerHTML = html;
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < data.products.length; i++) {
+      var p = data.products[i];
+      if (state.cat !== 'all' && p.category !== state.cat) continue;
+      if (q) {
+        var hay = (p.name + ' ' + p.model + ' ' + p.barcode + ' ' + p.size + ' ' + p.series + ' ' + p.color + ' ' + p.category).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      out.push(p);
+    }
+    if (state.sort === 'price-asc') out.sort(function (a, b) { return (a.price == null ? 1e9 : a.price) - (b.price == null ? 1e9 : b.price); });
+    else if (state.sort === 'price-desc') out.sort(function (a, b) { return (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price); });
+    else if (state.sort === 'name') out.sort(function (a, b) { return a.name.localeCompare(b.name, 'zh-Hans-CN'); });
+    return out;
+  }
+
+  function card(p) {
+    var img = p.img
+      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="520" height="520">'
+      : '<span class="cat-card__noimg">图片待补</span>';
+    var spec = '';
+    if (p.size) spec += '规格 ' + esc(p.size);
+    if (p.color) spec += (spec ? ' · ' : '') + '<i>' + esc(p.color) + '</i>';
+    var price = (p.price == null) ? '<b class="is-inq">详询</b>' : '<b>¥' + esc(money(p.price)) + '</b>';
+    return '<article class="cat-card">' +
+      '<button class="cat-card__cover" type="button" data-open="' + esc(p.id) + '" aria-label="查看 ' + esc(p.name) + ' 详情">' + img +
+        '<span class="cat-card__badge">' + esc(catNames[p.category] || '其他') + '</span></button>' +
+      '<div class="cat-card__body">' +
+        '<h3 data-open="' + esc(p.id) + '">' + esc(p.name) + '</h3>' +
+        (spec ? '<p class="cat-card__spec">' + spec + '</p>' : '') +
+        '<div class="cat-card__foot">' +
+          '<div class="cat-card__price"><small>销售价</small>' + price + '</div>' +
+          '<a class="cat-card__btn" href="contact.html?product=' + encodeURIComponent(p.id) + '">询价</a>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function render() {
+    var list = filtered();
+    var slice = list.slice(0, state.shown);
+    var html = '';
+    for (var i = 0; i < slice.length; i++) html += card(slice[i]);
+    grid.innerHTML = html;
+    if (countEl) countEl.innerHTML = '共 <strong>' + list.length + '</strong> 件商品';
+    if (emptyEl) emptyEl.hidden = list.length !== 0;
+    if (moreBtn) moreBtn.hidden = state.shown >= list.length;
+    if (shownEl) {
+      shownEl.textContent = list.length ? ('已显示 ' + slice.length + ' / ' + list.length + ' 件') : '';
+    }
+  }
+
+  if (brandEl && data.updated) brandEl.textContent = '当前货盘：' + data.brand + '家纺 · 更新于 ' + data.updated;
+
+  renderChips();
+  render();
+
+  if (chipsBox) {
+    chipsBox.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-cat]') : null;
+      if (!btn) return;
+      state.cat = btn.getAttribute('data-cat');
+      state.shown = PAGE;
+      renderChips();
+      render();
+    });
+  }
+
+  var timer = null;
+  if (searchBox) {
+    searchBox.addEventListener('input', function () {
+      if (searchWrap) searchWrap.classList.toggle('has-value', searchBox.value.length > 0);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        state.q = searchBox.value;
+        state.shown = PAGE;
+        render();
+      }, 160);
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', function () {
+      if (!searchBox) return;
+      searchBox.value = '';
+      if (searchWrap) searchWrap.classList.remove('has-value');
+      state.q = '';
+      state.shown = PAGE;
+      render();
+      searchBox.focus();
+    });
+  }
+  if (sortSel) {
+    sortSel.addEventListener('change', function () {
+      state.sort = sortSel.value;
+      state.shown = PAGE;
+      render();
+    });
+  }
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      state.shown += PAGE;
+      render();
+    });
+  }
+
+  /* ---- 详情弹窗 ---- */
+  var modal = doc.getElementById('pModal');
+  var lastFocus = null;
+  function byId(id) {
+    for (var i = 0; i < data.products.length; i++) if (data.products[i].id === id) return data.products[i];
+    return null;
+  }
+  function openModal(id) {
+    var p = byId(id);
+    if (!p || !modal) return;
+    var img = doc.getElementById('pmImg');
+    var wrap = doc.getElementById('pmImgWrap');
+    if (p.img) { img.src = p.img; img.alt = p.name; img.hidden = false; if (wrap) wrap.style.display = ''; }
+    else { img.hidden = true; img.removeAttribute('src'); }
+    doc.getElementById('pmBrand').textContent = (p.brand || '') + (p.series ? ' · ' + p.series : '');
+    doc.getElementById('pmTitle').textContent = p.name;
+    doc.getElementById('pmSize').textContent = p.size || '—';
+    doc.getElementById('pmColor').textContent = p.color || '—';
+    doc.getElementById('pmSeries').textContent = (catNames[p.category] || '—') + (p.series ? ' / ' + p.series : '');
+    doc.getElementById('pmModel').textContent = p.model || '—';
+    var desc = doc.getElementById('pmDesc');
+    desc.textContent = p.desc || '暂无详细介绍，可点击「详细询价」获取完整产品资料与报价。';
+    desc.hidden = false;
+    var priceEl = doc.getElementById('pmPrice');
+    if (p.price == null) { priceEl.textContent = '详询'; priceEl.className = 'is-inq'; }
+    else { priceEl.textContent = '¥' + money(p.price); priceEl.className = ''; }
+    var inq = doc.getElementById('pmInquire');
+    if (inq) inq.href = 'contact.html?product=' + encodeURIComponent(p.id);
+    lastFocus = doc.activeElement;
+    modal.hidden = false;
+    body.classList.add('p-modal-open');
+    var closeBtn = modal.querySelector('.p-modal__close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    body.classList.remove('p-modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  grid.addEventListener('click', function (e) {
+    var opener = e.target.closest ? e.target.closest('[data-open]') : null;
+    if (opener) { openModal(opener.getAttribute('data-open')); }
+  });
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-close-modal]')) closeModal();
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+})();
+
+/* ==========================================================================
+   10. 联系页：从产品卡跳转过来时（contact.html?product=fn-001）自动预填咨询内容
+   ========================================================================== */
+(function () {
+  var doc = document;
+  var msg = doc.getElementById('f-msg');
+  if (!msg || !window.RC_PRODUCTS) return;
+  var m = /[?&]product=([^&]+)/.exec(window.location.search);
+  if (!m) return;
+  var id = decodeURIComponent(m[1]);
+  var ps = window.RC_PRODUCTS.products, p = null;
+  for (var i = 0; i < ps.length; i++) if (ps[i].id === id) { p = ps[i]; break; }
+  if (!p) return;
+  var lines = ['咨询产品：' + p.name];
+  if (p.model) lines.push('厂家型号：' + p.model);
+  if (p.size) lines.push('规格尺寸：' + p.size);
+  if (p.color) lines.push('颜色：' + p.color);
+  lines.push('销售价：' + (p.price == null ? '需询价' : '¥' + p.price));
+  if (!msg.value) msg.value = lines.join('\n') + '\n\n我的需求（数量 / 预算 / 交期 / 是否需要定制 LOGO 或包装）：';
+  var pre = doc.getElementById('formPrefill');
+  if (pre) {
+    pre.hidden = false;
+    pre.innerHTML = '正在咨询：<strong>' + p.name.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</strong>（' + (p.price == null ? '详询' : '¥' + p.price) + '）· <a href="products.html" style="text-decoration:underline">返回产品中心</a>';
+  }
+})();

@@ -37,3 +37,11 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - `.nav-mask` z-index 105 必须低于 `.header`（120），因为 `.nav` 是 header 内的 fixed 元素，受 header 层叠上下文限制。
 - 横向滚动容器（`.sol-tabs`）作为 grid 子项要 `min-width: 0`，否则会把页面撑宽。
 - 关于页 `.about__frame small` 左对齐是为了避开右下角 `.about__badge`。
+
+## 产品货盘（2026-12-15 接入）
+- 来源：`C:\Users\admin\Desktop\采购\采购成本表\12月销售表\富安娜报价 - 新欧科-最新.xlsx`（sheet「报价表」，207 行 × 16 列，内嵌 412 张图）
+- 结果：207 款富安娜家纺（床品套件 65 / 被芯 76 / 枕芯 13 / 凉席 12 / 毛毯 29 / 毛巾浴巾 5 / 其他 7），180 有销售价、27 详询；主图 205 张 WebP 共 4.9MB
+- 数据文件：`site/assets/data/products.js`（102KB，`window.RC_PRODUCTS`）+ `.json`；脚本 `scripts/import_fulanna.py`
+- 前台：products.html 搜索 / 类目 chips（含数量）/ 排序 / 24 条加载更多 / 详情弹窗 / `contact.html?product=id` 预填咨询
+- 安全：仅展示「销售单价」；「价格」（成本/供货价）、挂网链接、备注、店铺均不导入
+- 待办：新欧科洪 / 燕之屋 / 飞剑钛杯 / 新欧科目录表 等 Excel 尚未导入

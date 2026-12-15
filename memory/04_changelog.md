@@ -17,3 +17,4 @@
 - GitHub Pages 部署成功，线上预览 https://rrr123rrrr.github.io/ruicheng-gift-website/ 可访问；记录进 HANDOFF/README
 - 上线加固：新增 `site/404.html`、`site/robots.txt`、`site/sitemap.xml`；新增 `.github/workflows/healthcheck.yml`（每 6 小时巡检、失败自动开 issue）；新增 `docs/08_部署与运维.md`；设置仓库 homepage；更新 AI_RULES / README / HANDOFF
 - 上线验证：8 页 + 404 + robots + sitemap 线上均为 200（未知路径返回自定义 404 页）；healthcheck 工作流已注册为 active 且手动触发成功；部署 run 曾遇一次 GitHub 侧 artifact 瞬时失败，rerun 后 success。404 截图存 docs/screenshots/desk_404.png
+- 产品货盘接入：新增 `scripts/import_fulanna.py`，从《富安娜报价 - 新欧科-最新.xlsx》导入 207 款产品 + 205 张 WebP 图 → `site/assets/data/products.js|json`、`site/assets/products/`；重写 `site/products.html` 为数据驱动货盘页（搜索/类目筛选 chips 带数量/排序/加载更多/详情弹窗/询价预填）；contact.html 加预填条与 products.js；全站页脚产品链接改为 床品套件/被芯/枕芯/毛毯；新增 `docs/09_产品数据导入.md`；修复产品弹窗移动端底部吸底与详情首字符缺【
