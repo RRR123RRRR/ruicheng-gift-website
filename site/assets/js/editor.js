@@ -227,9 +227,16 @@
       card.classList.add('rce-item');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'rce-x'; b.textContent = '×'; b.title = '删除该商品（可撤销）';
       b.setAttribute('data-x-prod', pid); card.appendChild(b);
-      var y = document.createElement('button'); y.type = 'button'; y.className = 'rce-yen'; y.textContent = '¥'; y.title = '改价格 / 名称 / 图片';
+      var y = document.createElement('button'); y.type = 'button'; y.className = 'rce-yen'; y.innerHTML = '✎ 改价格·文案';
+      y.title = '点这里改：价格 / 商品名 / 规格 / 图片';
       y.setAttribute('data-pedit', pid); card.appendChild(y);
       card.querySelectorAll('img').forEach(function (im) { im.title = '点击换图'; });
+      // 编辑模式下：点价格或标题也能直接弹出编辑窗口
+      ['h3', '.cat-card__price', '.cat-card__spec'].forEach(function (sel) {
+        var t = card.querySelector(sel); if (!t) return;
+        t.classList.add('rce-ptitle');
+        t.title = '点击编辑价格 / 文案 / 图片';
+      });
     });
   }
 
@@ -453,12 +460,18 @@
     var curDeal = (o.dealPrice != null && o.dealPrice !== '') ? o.dealPrice : (b ? b.textContent.replace(/[^\d.]/g, '') : '');
     var curOrig = (o.price != null && o.price !== '') ? o.price : (sl ? sl.textContent.replace(/[^\d.]/g, '') : '');
     var curLabel = o.dealLabel || (sm ? sm.textContent.trim() : '团购价');
+    var specEl = card.querySelector('.cat-card__spec');
+    var specTxt = specEl ? specEl.innerText.replace(/^\s*规格\s*/, '').replace(/\s+/g, ' ').trim() : '';
+    var sp = specTxt.split('·');
+    var curSize = o.size || (sp[0] || '').trim(), curColor = o.color || (sp[1] || '').trim();
     var el = $('#rcePal');
     el.innerHTML = '<h4>编辑商品 <code>' + esc(pid) + '</code><button type="button" data-close="1">×</button></h4>' +
       '<label class="rce-fl">商品名称<input type="text" id="ppName" value="' + esc(curName) + '"></label>' +
       '<div class="rce-2c"><label class="rce-fl">优惠主价（前台大字）<input type="number" id="ppDeal" min="0" step="0.01" value="' + esc(String(curDeal)) + '"></label>' +
       '<label class="rce-fl">划线原价<input type="number" id="ppOrig" min="0" step="0.01" value="' + esc(String(curOrig)) + '"></label></div>' +
       '<label class="rce-fl">价格标签<select id="ppLabel"><option>团购价</option><option>集采价</option><option>优惠价</option><option>销售价</option></select></label>' +
+      '<div class="rce-2c"><label class="rce-fl">规格（如 203*229cm）<input type="text" id="ppSize" value="' + esc(curSize) + '"></label>' +
+      '<label class="rce-fl">颜色 / 副文案<input type="text" id="ppColor" value="' + esc(curColor) + '"></label></div>' +
       '<label class="rce-fl">商品图地址<input type="text" id="ppImg" value="' + esc(o.img || '') + '" placeholder="留空 = 不改图"></label>' +
       '<label class="rce-upload">上传新商品图（自动压缩 WebP）<input type="file" accept="image/*" id="ppFile"></label>' +
       '<div class="rce-row" style="justify-content:flex-end;gap:6px"><button type="button" class="rce-btn" data-reset="1">还原默认</button><button type="button" class="rce-btn rce-btn--red" data-ok="1">保存修改</button></div>';
@@ -475,6 +488,9 @@
         mo.dealLabel = $('#ppLabel').value;
         var im = ($('#ppImg').value || '').trim();
         if (im) mo.img = im;
+        var sz = ($('#ppSize').value || '').trim(), cc = ($('#ppColor').value || '').trim();
+        if (sz) mo.size = sz;
+        if (cc) mo.color = cc;
         snapshot();
         state.draft.productOverrides = state.draft.productOverrides || {};
         state.draft.productOverrides[pid] = mo;
@@ -490,9 +506,39 @@
     popAt(el, Math.min(window.innerWidth - 170, rr.left + 150), Math.max(70, Math.min(window.innerHeight - 420, rr.top + 50)));
   }
 
+  /* ---------- 绑定发布令牌（保存时用） ---------- */
+  function openBindPop() {
+    var el = $('#rcePal');
+    el.innerHTML = '<h4>绑定发布令牌后即可保存<button type="button" data-close="1">×</button></h4>' +
+      '<ol class="rce-steps">' +
+      '<li>点下面按钮打开 GitHub 令牌页（如未登录，先登录 GitHub 账号 <code>RRR123RRRR</code>）<br>' +
+      '<a class="rce-btn rce-btn--red" style="display:inline-block;margin-top:6px;text-decoration:none" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&description=ruicheng-website-editor">打开 GitHub 令牌页 → 点绿色 Generate token</a></li>' +
+      '<li>复制生成的那串 <code>ghp_</code> 开头的字符</li>' +
+      '<li>粘贴到下面 → 点「绑定并保存」（随后会自动保存并发布）</li>' +
+      '</ol>' +
+      '<label class="rce-fl">粘贴令牌（只存本机浏览器）<input type="password" id="bindTok" autocomplete="off" placeholder="ghp_… 粘贴到这里"></label>' +
+      '<div class="rce-row" style="justify-content:flex-end;gap:6px"><button type="button" class="rce-btn" data-close="1">先不绑</button><button type="button" class="rce-btn rce-btn--red" data-bind="1">绑定并保存</button></div>' +
+      '<p class="rce-hint">令牌只存本机浏览器、不会提交到仓库；本窗口绑定的令牌在当前标签页有效。想长期免绑定：回 <a class="rce-link" href="admin/">/admin/</a> 用账户名密码登录，在「发布令牌」那一步粘贴一次并勾选「在本机浏览器保持登录」。</p>';
+    el.onclick = function (e) {
+      if (e.target.closest('[data-close]')) { closePop(); return; }
+      var b = e.target.closest('[data-bind]'); if (!b) return;
+      var tok = ($('#bindTok').value || '').trim();
+      if (!tok) { toast('请先粘贴令牌', 'err'); return; }
+      b.disabled = true; b.textContent = '校验中…';
+      var oldTok = TOK; TOK = tok;
+      api('/user').then(function (r) {
+        if (!r.ok) { TOK = oldTok; b.disabled = false; b.textContent = '绑定并保存'; toast('令牌无效或已过期（' + r.status + '）', 'err'); return; }
+        sessionStorage.setItem('rc_edit_tok', tok);
+        closePop(); setState('已绑定令牌'); toast('令牌已绑定（当前标签页有效），开始保存…', 'ok');
+        save();
+      });
+    };
+    popAt(el, window.innerWidth / 2, 160);
+  }
+
   /* ---------- 保存 ---------- */
   function save() {
-    if (!TOK) { toast('未绑定发布令牌：请先到 /admin/ 登录并绑定一次', 'err'); return; }
+    if (!TOK) { openBindPop(); return; }
     var btn = $('[data-rce=save]'); btn.disabled = true; setState('正在提交到 GitHub…');
     state.draft.updated = today();
     var jsonText = JSON.stringify(state.draft, null, 1) + '\n';
@@ -511,9 +557,14 @@
 
   /* ---------- 交互绑定 ---------- */
   function onDocClick(e) {
-    // ¥ 改价格 / 名称 / 图片
+    // ✎ 改价格 / 文案 / 图片（按钮，或直接点卡片里的价格 / 标题 / 规格）
     var yen = e.target.closest ? e.target.closest('.rce-yen') : null;
     if (yen) { e.preventDefault(); e.stopPropagation(); openProductPop(yen.getAttribute('data-pedit'), yen.closest('.cat-card')); return; }
+    var pt = e.target.closest ? e.target.closest('.rce-ptitle') : null;
+    if (pt) {
+      var pcard = pt.closest('.cat-card'), pp = pcard && pcard.querySelector('[data-pedit]');
+      if (pp) { e.preventDefault(); e.stopPropagation(); openProductPop(pp.getAttribute('data-pedit'), pcard); return; }
+    }
     // × 删除
     var x = e.target.closest ? e.target.closest('.rce-x') : null;
     if (x) {
@@ -646,7 +697,7 @@
   /* ---------- 启动 ---------- */
   function buildChrome() {
     document.documentElement.classList.add('rce-on');
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=2'; document.head.appendChild(link);
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=3'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
     bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b><span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
       '<button type="button" data-rce="undo">撤销</button>' +

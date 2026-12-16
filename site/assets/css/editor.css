@@ -88,7 +88,7 @@ section[data-custom] > .rce-stool { display: flex; }
 .rce-choice { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid #E2D4B8; background: #fff; cursor: pointer; font-size: 13px; font-family: inherit; color: #3D342C; }
 .rce-choice:hover { border-color: #C8A15A; background: #FFFBF2; }
 .rce-choice.is-on { border-color: #C8A15A; background: #FFF3DC; font-weight: 600; color: #7C0D14; }
-.rce-pop input[type=text], .rce-pop input[type=number], .rce-pop select { width: 100%; border: 1px solid #E2D4B8; border-radius: 8px; padding: 7px 9px; font: 13px/1.4 inherit; margin-top: 4px; background: #fff; color: #231A14; }
+.rce-pop input[type=text], .rce-pop input[type=number], .rce-pop input[type=password], .rce-pop select { width: 100%; border: 1px solid #E2D4B8; border-radius: 8px; padding: 7px 9px; font: 13px/1.4 inherit; margin-top: 4px; background: #fff; color: #231A14; }
 .rce-pop input:focus, .rce-pop select:focus { outline: none; border-color: #C8A15A; box-shadow: 0 0 0 3px rgba(200, 161, 90, .16); }
 .rce-fl { display: block; font-size: 12px; color: #7A6E60; margin-bottom: 8px; }
 .rce-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -106,3 +106,23 @@ html.rce-on main > section img:hover { outline: 3px solid rgba(200, 161, 90, .9)
 @media (max-width: 900px) {
   html.rce-on .rce-item > .rce-x, html.rce-on .rce-item > .rce-yen { display: inline-flex; }
 }
+
+/* 商品卡：编辑按钮做成清晰的胶囊，价格/标题/规格点击即改 */
+.rce-yen { position: absolute; left: 6px; top: 6px; z-index: 60; width: auto; height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid rgba(200, 161, 90, .95); background: rgba(255, 248, 232, .97); color: #7C0D14; font-size: 12px; font-weight: 700; cursor: pointer; display: none; align-items: center; justify-content: center; font-family: inherit; box-shadow: 0 2px 6px rgba(0, 0, 0, .14); white-space: nowrap; }
+html.rce-on .rce-item:hover > .rce-yen { display: inline-flex; }
+.rce-yen:hover { background: #F3DDB0; transform: translateY(-1px); }
+html.rce-on .rce-ptitle { cursor: pointer; }
+html.rce-on .rce-ptitle:hover { outline: 2px dashed #C8A15A; outline-offset: 2px; border-radius: 4px; }
+html.rce-on .rce-item:hover { box-shadow: 0 0 0 2px rgba(200, 161, 90, .55); }
+.rce-steps { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; line-height: 1.65; color: #4A4038; }
+.rce-steps li { margin-bottom: 6px; }
+.rce-steps code { background: #F4EEE4; padding: 0 4px; border-radius: 3px; font-size: 12px; }
+.rce-link { color: #A3141D; text-decoration: underline; font-weight: 600; }
+.rce-hint { font-size: 11.5px; line-height: 1.6; color: #8A8378; margin: 8px 0 0; }
+@media (max-width: 900px) { html.rce-on .rce-item > .rce-yen { display: inline-flex; } }
+
+#rcePal { width: 348px; max-width: calc(100vw - 24px); }
+.rce-btn { display: inline-flex; align-items: center; justify-content: center; padding: 7px 12px; border-radius: 8px; border: 1px solid #E2D4B8; background: #fff; color: #3D342C; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.rce-btn:hover { border-color: #C8A15A; background: #FFFBF2; }
+.rce-btn--red { background: #A3141D; border-color: #A3141D; color: #fff; }
+.rce-btn--red:hover { background: #7C0D14; border-color: #7C0D14; color: #fff; }

@@ -243,13 +243,15 @@
     var OV = (window.RC_SITE && window.RC_SITE.productOverrides) || {};
     for (var oi = 0; oi < data.products.length; oi++) {
       var op = data.products[oi];
-      if (!op.__ov) op.__ov = { name: op.name, price: op.price, dealPrice: op.dealPrice, dealLabel: op.dealLabel, img: op.img };
+      if (!op.__ov) op.__ov = { name: op.name, price: op.price, dealPrice: op.dealPrice, dealLabel: op.dealLabel, img: op.img, size: op.size, color: op.color };
       var o = OV[op.id];
       op.name = (o && o.name) ? o.name : op.__ov.name;
       op.price = (o && o.price != null && o.price !== '') ? +o.price : op.__ov.price;
       op.dealPrice = (o && o.dealPrice != null && o.dealPrice !== '') ? +o.dealPrice : op.__ov.dealPrice;
       op.dealLabel = (o && o.dealLabel) ? o.dealLabel : op.__ov.dealLabel;
       op.img = (o && o.img) ? o.img : op.__ov.img;
+      op.size = (o && o.size) ? o.size : op.__ov.size;
+      op.color = (o && o.color) ? o.color : op.__ov.color;
     }
   }
   applyOverrides();

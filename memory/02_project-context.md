@@ -115,3 +115,4 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - `imageOverrides`：键 `板块id:第几张img`，site.js 应用；编辑模式点图片弹「更换图片」（上传 WebP 或地址）
 - editor.js 商品卡左上 ¥ 按钮 → 编辑商品弹层（名称/主价/原价/标签/图/还原默认）
 - 触屏 ≤900px 时 × 与 ¥ 常驻显示
+- editor 增强：商品卡悬停出现「✎ 改价格·文案」胶囊；点价格/标题/规格也弹编辑窗（含 size/color 覆盖）；保存无令牌时弹「绑定发布令牌」窗（链接 github tokens/new?scopes=repo）→ 校验 /user → 写 sessionStorage 并自动保存
