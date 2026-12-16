@@ -130,3 +130,8 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - scripts/extract_wuyi.py：318 unique products（345 rows w/ image），含税价→dealPrice（集采价）、市场价→price，参数→desc，尺寸→size，sheet→series；图片 → site/assets/wuyi/wy-001..318.webp（1000px q80 共 8.3MB）+ 8 张 hero 封面
 - scripts/build_wuyi_pages.py：site/wuyi.html（clone benyi 模板 + body.page-wuyi，3:2 封面 + 标题两行 + 搜索占位/文案）+ site/case-wuyi.html（8 品类 masonry，每类 12 张）+ products/handbook 横幅、cases.html 第 4 条、13 页菜单/页脚加链接
 - main.js：brandList ≤1 时隐藏品牌筛选行；注意 wire_links 需有 guard 防重复插入
+
+## 2026-12-16（七）：组合礼品并入产品中心 + 价格区间/排序 + 去勿一/腾讯 + 移动端
+- products.html 合并 wuyi.js（category 'wy' 组合礼品 318，sub 8 细分类 → P.subcats）；main.js 新增 sub 细分 chips、价格区间 min/max 注入过滤、排序沿用 catSort；contact 预填加 RC_WUYI
+- index 品牌墙删 logo-01(腾讯) 剩 43；全站「勿一」→「新欧科」（892 处）；scripts 同步清理（注意 SRC 路径行不动）
+- CSS：.cat-price/.cat-subchips；html{overflow-x:clip}（body hidden 会破坏 sticky）；≤860px 输入 16px 防 iOS 缩放

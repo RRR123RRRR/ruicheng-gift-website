@@ -719,8 +719,35 @@ body.p-modal-open { overflow: hidden; }
 .catalog-empty__acts { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 .cat-card { content-visibility: auto; contain-intrinsic-size: 360px; }
 
-/* ---------- 新欧科 · 勿一 货盘页（源图多为 16:9 横图，封面改 3:2 更饱满） ---------- */
+/* ---------- 新欧科 货盘页（源图多为 16:9 横图，封面改 3:2 更饱满） ---------- */
 body.page-wuyi .cat-card__cover { aspect-ratio: 3 / 2; }
 body.page-wuyi .cat-card__cover img { padding: 4px; box-sizing: border-box; }
 body.page-wuyi .cat-card__body h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
 body.page-wuyi .cat-card__body { padding-top: 10px; }
+
+/* ---------- 价格区间筛选 + 组合礼品细分类 + 移动端 / 缩放适配 ---------- */
+.cat-price { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); flex: 0 1 auto; }
+.cat-price label { white-space: nowrap; }
+.cat-price input { width: 78px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm, 10px); background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; text-align: center; -moz-appearance: textfield; }
+.cat-price input::-webkit-outer-spin-button, .cat-price input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cat-price input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200, 161, 90, .16); }
+.cat-price__sep { color: var(--muted); }
+.cat-price__clr { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+.cat-price__clr:hover { border-color: var(--gold); color: var(--red); }
+.cat-subchips { background: #FBF6EC; border: 1px dashed rgba(200, 161, 90, .55); border-radius: var(--radius, 14px); padding: 8px 12px; margin-top: -6px; }
+.cat-subchips__label { font-size: 12.5px; color: var(--muted); margin-right: 4px; white-space: nowrap; }
+@media (max-width: 860px) {
+  .cat-price { width: 100%; flex-wrap: wrap; }
+  .cat-price input { flex: 1 1 120px; height: 42px; font-size: 16px; }
+  .cat-price label { width: 100%; }
+  .cat-search input#catSearch, #catSort { font-size: 16px; }
+  .cat-subchips { margin-top: 0; }
+}
+@media (max-width: 400px) {
+  .cat-price input { flex-basis: 100%; }
+  .cat-price__sep { display: none; }
+}
+/* 保证 iPhone / Android 双指放大不失真、横向不溢出 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { overflow-x: clip; } /* clip 不会破坏 position: sticky（用 hidden 会让吸顶失效） */
+img, svg, video { max-width: 100%; height: auto; }

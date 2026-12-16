@@ -89,3 +89,11 @@ cat AI_RULES.md              # 看规则
 - `scripts/build_wuyi_pages.py`（生成 `site/wuyi.html`、`site/case-wuyi.html` 并接线 products/handbook/cases/各页菜单页脚）
 - 8 品类：wy-gf 国风礼盒 68 / wy-jq 节庆礼盒 39 / wy-sw 商务套装 99 / wy-kj 科技好礼 19 / wy-yd 运动户外 42 / wy-by 毕业季·入职礼 10 / wy-rs 热销爆款 21 / wy-lm 品牌联名专区 20
 - `pages.css` 新增 `body.page-wuyi` 规则（封面 3:2、标题两行）；`main.js` 单品牌隐藏品牌筛选行
+
+
+## 产品中心合并 / 价格区间 / 排序 / 移动端（2026-12-16）
+
+- 产品中心（products.html）合并 wuyi 318 款：类目 `wy`「组合礼品」+ `P.subcats.wy` 8 个细分 → main.js `renderSubChips()`
+- main.js：`state.sub / pmin / pmax`、`initPrice()` 注入价格区间到 `.cat-toolbar`、按价格过滤、清除/空态提示、contact 预填读 `RC_WUYI`
+- 首页品牌墙去掉腾讯 logo-01（43 个）；全站清理「勿一」字样
+- 兼容：`html{overflow-x:clip}`、≤860px 价格控件铺满且输入 16px；viewport 不设 maximum-scale，双指缩放可用

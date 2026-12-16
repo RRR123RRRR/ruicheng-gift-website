@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-导入「新欧科 · 勿一」产品目录 Excel（WPS 单元格图片版）到官网货盘：
+导入「新欧科」产品目录 Excel（WPS 单元格图片版）到官网货盘：
   C:\\Users\\admin\\Desktop\\采购\\采购成本表\\12月\\(已瘦身)勿一产品目录表（货盘）(1).xlsx
 输出：
   site/assets/wuyi/*.webp                商品主图（长边 ≤1000，WebP q80）
@@ -28,7 +28,7 @@ CATS = [
     ("wy-yd", "运动户外", ["YOU CAN 运动套装", "KeepMoving运动套装", "奇迹绽放"]),
     ("wy-by", "毕业季·入职礼", ["毕业季&入职礼"]),
     ("wy-rs", "热销爆款", ["时尚热销系列"]),
-    ("wy-lm", "品牌联名专区", ["勿一品牌联名专区"]),
+    ("wy-lm", "品牌联名专区", ["新欧科品牌联名专区"]),
 ]
 SHEET2CAT = {}
 for code, cname, sheets in CATS:
@@ -216,7 +216,7 @@ def main():
         if deal is None and orig is not None:
             deal, orig = orig, None
         p = {
-            "id": pid, "category": r["cat"], "series": r["sheet"], "brand": "新欧科 · 勿一",
+            "id": pid, "category": r["cat"], "series": r["sheet"], "brand": "新欧科",
             "model": r["model"], "name": r["clean_name"], "size": r["size"] or r["model"],
             "color": "", "img": rel,
             "dealPrice": round(deal, 2) if deal is not None else None,
@@ -241,11 +241,11 @@ def main():
     cats = [{"id": c[0], "name": c[1], "count": stats[c[0]]["n"], "hero": stats[c[0]].get("hero") or ""} for c in CATS if stats[c[0]]["n"] > 0]
     data = {
         "updated": "2026-12-16",
-        "brand": "新欧科 · 勿一",
+        "brand": "新欧科",
         "brandName": "新欧科",
-        "brands": ["新欧科 · 勿一"],
-        "source": "新欧科 · 勿一 产品目录表（货盘）",
-        "note": "数据来自《勿一产品目录表（货盘）》Excel（自动提取）；集采价为主价，市场价格为划线原价；LOGO 定制、包装与内容物调整可按预算另行配置。",
+        "brands": ["新欧科"],
+        "source": "新欧科 产品目录表（货盘）",
+        "note": "数据来自《新欧科产品目录表（货盘）》Excel（自动提取）；集采价为主价，市场价格为划线原价；LOGO 定制、包装与内容物调整可按预算另行配置。",
         "categories": cats,
         "products": products,
     }
