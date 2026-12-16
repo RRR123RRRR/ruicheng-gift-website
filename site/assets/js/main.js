@@ -239,8 +239,18 @@
   }
 
   var state = { cat: param('cat') || 'all', brand: param('brand') || 'all', q: '', sort: 'default', shown: PAGE };
+  var HIDE = window.RC_HIDE || [];
+  function isHidden(p) { return HIDE.length > 0 && HIDE.indexOf(p.id) >= 0; }
+  var visibleTotal = 0, catCounts = {};
+  for (var hi = 0; hi < data.products.length; hi++) {
+    var hp = data.products[hi];
+    if (isHidden(hp)) continue;
+    visibleTotal++;
+    catCounts[hp.category] = (catCounts[hp.category] || 0) + 1;
+  }
   var brandCounts = {}, brandList = [];
   for (var bi = 0; bi < data.products.length; bi++) {
+    if (isHidden(data.products[bi])) continue;
     var bb = data.products[bi].brand || '其他';
     if (!brandCounts[bb]) { brandCounts[bb] = 0; brandList.push(bb); }
     brandCounts[bb]++;
@@ -249,17 +259,17 @@
   // 类目 chips（全部 + 各分类 + 数量）
   function renderChips() {
     if (!chipsBox) return;
-    var html = '<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" type="button" data-cat="all">全部产品<b>' + data.products.length + '</b></button>';
+    var html = '<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" type="button" data-cat="all">全部产品<b>' + visibleTotal + '</b></button>';
     for (var i = 0; i < data.categories.length; i++) {
       var c = data.categories[i];
-      html += '<button class="chip' + (state.cat === c.id ? ' is-active' : '') + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.name) + '<b>' + c.count + '</b></button>';
+      html += '<button class="chip' + (state.cat === c.id ? ' is-active' : '') + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.name) + '<b>' + (catCounts[c.id] || 0) + '</b></button>';
     }
     chipsBox.innerHTML = html;
   }
 
   function renderBrandChips() {
     if (!brandBox) return;
-    var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + data.products.length + '</b></button>';
+    var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + visibleTotal + '</b></button>';
     for (var i = 0; i < brandList.length; i++) {
       html += '<button class="chip' + (state.brand === brandList[i] ? ' is-active' : '') + '" type="button" data-brand="' + esc(brandList[i]) + '">' + esc(brandList[i]) + '<b>' + brandCounts[brandList[i]] + '</b></button>';
     }
@@ -271,6 +281,7 @@
     var out = [];
     for (var i = 0; i < data.products.length; i++) {
       var p = data.products[i];
+      if (isHidden(p)) continue;
       if (state.cat !== 'all' && p.category !== state.cat) continue;
       if (state.brand !== 'all' && p.brand !== state.brand) continue;
       if (q) {

@@ -51,6 +51,7 @@ D:\hermes\wangzhan\
 │   ├── case-benyi.html       ← 案例详情：2027 新欧科 · 本一物国风礼盒系列（4 大系列 25 款图廊）
 │   ├── case-fude.html        ← 案例详情：富德生命人寿（产品手册 8-11 页，瀑布流图廊）
 │   ├── case-cuhk.html        ← 案例详情：香港中文大学（深圳）（12-22 页，3 个子项目：APEC / 胸针 / 第八书院）
+│   ├── admin/                ← 管理后台（index.html + admin.css + admin.js，GitHub 令牌登录，改板块/文字/配色/商品/新增区域）
 │   ├── contact.html          ← 联系我们（联系卡片 + 表单）
 │   ├── 404.html              ← 404 页面（GitHub Pages 自动使用）
 │   ├── robots.txt / sitemap.xml ← SEO 文件
@@ -59,6 +60,8 @@ D:\hermes\wangzhan\
 │       ├── css/pages.css     ← 内页样式
 │       ├── js/main.js        ← 交互脚本（菜单 / 动画 / Tab / 筛选 / 表单 / 货盘渲染 / 弹窗）
 │       ├── data/products.js|json ← 品牌货盘数据（1653 条 / 13 品牌，由 Excel 自动生成）
+│       ├── data/site.json|site.js ← 后台配置（主题色 / 板块顺序与显示 / 文案 / 商品隐藏 / 自定义区域）
+│       ├── js/site.js        ← 站点运行时（读取 RC_SITE 应用配置，先于 main.js 加载）
 │       ├── data/handbook.js|json + handbook_meta.json ← 礼赠方案 122 条 / 案例 4 个 / 品牌 logo 44 个（来自 PPT）
 │       ├── products/*.webp   ← 产品主图（1627 张，自动从 Excel 提取压缩）
 │       ├── handbook/ cases/ brands/ ← 手册方案图 122 张 / 案例图 / 合作品牌 logo 44 个（来自 PPT，已压缩）

@@ -89,3 +89,10 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - `scripts/extract_benyi.py`（12s）→ 25 款（6/8/6/5），带团购价（或集采价）+ 全国统一零售价，¥143–¥523；图片 1.9MB 主图 + 2.7MB 案例图
 - 页面：`benyi.html`（产品中心，RC_BENYI）+ `case-benyi.html`（客户案例，4 系列锚点 + 图注价格）；首页案例区 3→4 卡改 2×2；cases.html 3 入口
 - 细节：平安喜乐/钛杯海报右侧有品牌色块/留白 → 卡片图裁 64.5%/50%；案例图廊平安喜乐也裁 64.5%；二苏雅集葫芦香道重名 → 小盒/大盒
+
+## 2026-12-16：管理后台 /admin/ + 站点配置化（site.json）
+- 新增：`site/admin/index.html|admin.css|admin.js`（静态后台，GitHub Contents API，PAT 登录存 localStorage）、`site/assets/data/site.json|site.js`、`site/assets/js/site.js`
+- 首页 10 个 section 加 `data-section`，31 个文案位加 `data-k`；`main.js` 支持 `window.RC_HIDE`（隐藏商品计数与列表同步过滤）
+- 后台 5 页签：板块布局（排序/显示/背景色/自定义区域）、文字内容（DOM 自动发现 data-k）、配色方案（4 预设+12 变量 → CSS vars）、商品显示（benyi 25 / handbook 122 / products 1653 逐条隐藏）、添加区域（text/media/gallery/cta，图片前端压缩 ≤1600px WebP 上传 assets/uploads/）
+- 保存 = PUT site.json + site.js（带 sha，409/422 自动重取 sha 重试）；Actions 自动部署
+- 测试：本地 http.server + 浏览器 mock fetch 全流程通过；线上 /admin/ 200

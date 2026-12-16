@@ -1318,3 +1318,18 @@ button { cursor: pointer; }
   .hero__stats { grid-template-columns: 1fr 1fr; }
   .mobile-bar a { font-size: 13px; gap: 5px; }
 }
+
+
+/* ---------- 自定义区域（管理后台「添加区域」生成） ---------- */
+.csec__body { max-width: 900px; margin: 0 auto 18px; font-size: 14.5px; line-height: 1.95; color: var(--text); }
+.csec__body p { margin: 0 0 12px; }
+.csec__body h3 { font-family: var(--font-serif); font-size: 19px; color: var(--ink); margin: 0 0 10px; }
+.csec__media { margin: 0 auto 22px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); max-width: 1000px; background: #fff; }
+.csec__media img { display: block; width: 100%; height: auto; }
+.csec__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.csec__gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+.csec__foot { text-align: center; margin-top: 22px; }
+.csec .cta-band { margin: 0; }
+@media (max-width: 700px) {
+  .csec__gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}

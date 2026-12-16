@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>管理后台 · 深圳市瑞呈礼品有限公司</title>
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- 登录 -->
+<div class="login" id="login">
+  <div class="login__card">
+    <div class="login__logo">瑞</div>
+    <h1>瑞呈官网 · 管理后台</h1>
+    <p class="login__sub">修改内容 → 自动提交到 GitHub → 网站约 1 分钟后更新（无需服务器、电脑关机也在线）</p>
+    <ol class="login__steps">
+      <li>点下面按钮打开 GitHub 授权页，创建 <b>Fine-grained token</b>（<b>仅选择本仓库</b>，权限选 <code>Contents: Read and write</code>）</li>
+      <li>生成后复制令牌（<code>github_pat_…</code> 或 <code>ghp_…</code>），粘贴到下面</li>
+      <li>登录后即可编辑板块、文字、配色、商品与新增区域</li>
+    </ol>
+    <div class="login__links">
+      <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">创建 Fine-grained 令牌（推荐）</a>
+      <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=ruicheng-admin">创建经典令牌（repo 权限）</a>
+    </div>
+    <label class="login__label" for="tokenInput">GitHub 令牌</label>
+    <input class="login__input" id="tokenInput" type="password" placeholder="粘贴 github_pat_… 或 ghp_…" autocomplete="off" spellcheck="false">
+    <label class="login__check"><input type="checkbox" id="rememberToken" checked> 在本机浏览器记住登录（不清除就一直有效）</label>
+    <button class="btn btn--primary" id="loginBtn" type="button">登录后台</button>
+    <p class="login__msg" id="loginMsg"></p>
+    <p class="login__tip">令牌只保存在你的浏览器本地，不会上传到任何第三方；仓库：RRR123RRRR/ruicheng-gift-website</p>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="topbar__brand"><span class="topbar__seal">瑞</span><b>瑞呈官网管理后台</b><small>site/assets/data/site.json</small></div>
+    <div class="topbar__right">
+      <span class="who" id="who"></span>
+      <button class="btn btn--ghost btn--sm" id="reloadBtn" type="button">重新载入</button>
+      <button class="btn btn--ghost btn--sm" id="logoutBtn" type="button">退出</button>
+      <button class="btn btn--primary btn--sm" id="saveBtn" type="button">保存并发布</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-tab="sections" type="button">板块布局</button>
+    <button class="tab" data-tab="texts" type="button">文字内容</button>
+    <button class="tab" data-tab="theme" type="button">配色方案</button>
+    <button class="tab" data-tab="products" type="button">商品显示</button>
+    <button class="tab" data-tab="add" type="button">添加区域</button>
+  </nav>
+
+  <main class="panel">
+    <section class="pane is-active" id="pane-sections">
+      <div class="note">拖动不方便时用 ↑↓ 调整顺序；取消勾选即隐藏该板块；背景色留空则使用模板默认。</div>
+      <div id="sectionsList" class="list"></div>
+    </section>
+
+    <section class="pane" id="pane-texts">
+      <div class="note">字段从 index.html 自动识别（共 <span id="textCount">0</span> 个）；修改后点右上角「保存并发布」。</div>
+      <div id="textsList" class="fields"></div>
+    </section>
+
+    <section class="pane" id="pane-theme">
+      <div class="note">先选一套预设，再微调任意颜色；保存后全站（含产品/案例页）同步生效。</div>
+      <div class="presets" id="presets"></div>
+      <div id="themeFields" class="theme-grid"></div>
+      <div class="theme-preview" id="themePreview">
+        <span class="pv pv--red">主色</span><span class="pv pv--gold">金色</span><span class="pv pv--ink">墨色</span><span class="pv pv--bg">页面底色</span><span class="pv pv--warm">暖底色</span>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="themeReset" type="button">恢复默认配色</button>
+    </section>
+
+    <section class="pane" id="pane-products">
+      <div class="note">取消勾选 = 在前台隐藏（不删除数据，可随时恢复）。隐藏结果保存到 site.json 的 hiddenProducts。</div>
+      <div class="prod-bar">
+        <select id="prodSet"></select>
+        <input id="prodSearch" type="search" placeholder="搜索商品名称 / 编号 / 品牌">
+        <span class="prod-stat" id="prodStat"></span>
+        <button class="btn btn--ghost btn--sm" id="prodShowAll" type="button">全部显示</button>
+      </div>
+      <div id="prodList" class="prod-list"></div>
+    </section>
+
+    <section class="pane" id="pane-add">
+      <div class="note">新增一个首页区域（标题 + 描述 + 可选图片/正文/按钮），保存后显示在首页，可在「板块布局」里调整位置或隐藏。</div>
+      <form class="cform" id="cform" autocomplete="off">
+        <input type="hidden" id="cId">
+        <div class="row2">
+          <label>标题<input id="cTitle" placeholder="例如：企业专属定制服务"></label>
+          <label>英文小标（可选）<input id="cEn" placeholder="例如：Custom Service"></label>
+        </div>
+        <label>描述（可选）<textarea id="cDesc" rows="2" placeholder="一句话说明"></textarea></label>
+        <div class="row2">
+          <label>布局
+            <select id="cLayout">
+              <option value="text">纯文字（标题 + 描述 + 正文）</option>
+              <option value="media">图文（含一张大图）</option>
+              <option value="gallery">图片墙（多张图）</option>
+              <option value="cta">行动号召横幅（渐变底 + 按钮）</option>
+            </select>
+          </label>
+          <label>背景色（可选）<input id="cBg" type="color" value="#ffffff"> <span class="muted">留空用默认</span></label>
+        </div>
+        <label>正文 / HTML（可选，支持 &lt;p&gt;&lt;b&gt;&lt;br&gt;&lt;a&gt;）<textarea id="cBody" rows="3"></textarea></label>
+        <div class="row2">
+          <label>图片地址（图文用）
+            <span class="file-row"><input id="cImage" placeholder="assets/uploads/xxx.webp"><input id="cImageFile" type="file" accept="image/*"></span>
+          </label>
+          <label>图片墙图片（每行一个地址）
+            <span class="file-row"><textarea id="cImages" rows="2" placeholder="assets/uploads/a.webp"></textarea><input id="cImagesFile" type="file" accept="image/*" multiple></span>
+          </label>
+        </div>
+        <div class="row3">
+          <label>按钮文字（可选）<input id="cBtnText" placeholder="立即咨询"></label>
+          <label>按钮链接<input id="cBtnUrl" placeholder="contact.html"></label>
+          <label>排序号（越小越靠前）<input id="cOrder" type="number" min="1" max="999" value="500"></label>
+        </div>
+        <div class="cform__actions">
+          <button class="btn btn--primary" id="cSave" type="button">添加到页面</button>
+          <button class="btn btn--ghost" id="cReset" type="button">清空表单</button>
+          <span class="muted">上传图片会先在浏览器压缩（≤1600px WebP）再提交到仓库 assets/uploads/</span>
+        </div>
+      </form>
+      <h3 class="sub">已添加的区域</h3>
+      <div id="customList" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="statusText">就绪</span>
+    <span id="lastSaved"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -96,3 +96,13 @@
     - 原因：案例页 hero 已是深红渐变，红叠红对比弱；深色拼贴与红底形成对比，且直接展示产品。
 40. **首页客户案例区由 3 列改 2 列（2×2 四卡）**
     - 原因：新增第 4 个案例后 3 列会落单；2×2 更平衡，平板无需 last-child 通栏规则。
+
+41. **后台选型：自研静态后台 + GitHub Contents API（PAT），而不是 Decap/Sveltia CMS**
+    - 原因：GitHub Pages 无后端；Decap/Sveltia 需要 OAuth 中转服务且要改造成 front-matter 内容模型；自研后台复用现有 site.json/site.js，零依赖、零服务、改动直接 commit，与现有脚本流水线兼容。
+    - 登录用 GitHub 令牌粘贴（Fine-grained 仅本仓库 Contents 读写），存 localStorage；后台 noindex + robots Disallow。
+42. **站点配置走 `site.js`（window.RC_SITE）同步加载 + `site.json` 给后台读写（双文件，保存时一起提交）**
+    - 原因：异步 fetch 会与 main.js 竞态；同步 script 保证首屏无闪烁；json 给人和后台读。
+43. **首页板块配置化用「DOM 钩子 + flex order」而不是重写模板渲染**
+    - 原因：index.html 现有结构不变，`data-section` + `main{display:flex;flex-direction:column}` + `style.order` 即可实现排序/隐藏/背景色；文字用 `data-k` 覆盖 innerHTML；风险最小、回退容易。
+44. **商品「删减」用 hiddenProducts 隐藏清单，不删数据**
+    - 原因：货盘由脚本重新生成（import_*/extract_*），删数据会被下次导入覆盖；隐藏清单独立保存、可一键恢复。
