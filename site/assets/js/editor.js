@@ -77,7 +77,7 @@
   function normalize(site) {
     site = site || {};
     site.theme = site.theme || {}; site.texts = site.texts || {}; site.hiddenProducts = site.hiddenProducts || [];
-    site.customSections = site.customSections || []; site.sections = site.sections || []; site.hiddenItems = site.hiddenItems || {}; site.productOverrides = site.productOverrides || {}; site.imageOverrides = site.imageOverrides || {};
+    site.customSections = site.customSections || []; site.sections = site.sections || []; site.hiddenItems = site.hiddenItems || {}; site.productOverrides = site.productOverrides || {}; site.imageOverrides = site.imageOverrides || {}; site.elOverrides = site.elOverrides || {};
     BUILTIN.forEach(function (b, i) {
       var f = null; site.sections.forEach(function (s) { if (s.id === b.id) f = s; });
       if (!f) { f = { id: b.id, visible: true, order: (i + 1) * 10, bg: '' }; site.sections.push(f); }
@@ -99,6 +99,7 @@
     ['red', 'red-deep', 'red-dark', 'gold', 'gold-light', 'gold-deep', 'ink', 'text', 'muted', 'bg', 'bg-warm', 'line'].forEach(function (k) {
       document.documentElement.style.setProperty('--' + k, (d.theme && d.theme[k]) || '');
     });
+    if (d.font) document.documentElement.setAttribute('data-rce-font', d.font); else document.documentElement.removeAttribute('data-rce-font');
     if (!main) return;
     main.style.display = 'flex'; main.style.flexDirection = 'column';
     var byId = {}; $$('main > section[data-section]', main).forEach(function (s) { byId[s.getAttribute('data-section')] = s; });
@@ -143,6 +144,7 @@
     (d.customSections || []).forEach(function (cs) { if (cs && cs.visible !== false) main.appendChild(renderCustom(cs)); });
     applyCatalog();
     decorate();
+    applyElOverrides();
   }
 
   function renderCustom(cs) {
@@ -182,6 +184,74 @@
     $$('.cat-card', grid).forEach(function (card) {
       var o = card.querySelector('[data-open]'); if (!o) return;
       card.style.display = hid.indexOf(o.getAttribute('data-open')) >= 0 ? 'none' : '';
+    });
+  }
+
+  /* ---------- 通用元素覆盖：导航栏 / 页脚 / 任意元素的文字·字体·字号·颜色·链接·图片 ---------- */
+  var FONT_CSS = {
+    sans: '"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",Arial,sans-serif',
+    serif: '"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif',
+    kai: '"Kaiti SC","STKaiti","KaiTi","FangSong",serif',
+    round: '"Yuanti SC","YouYuan","Quicksand","PingFang SC",sans-serif'
+  };
+  function pageKey() {
+    var pth = location.pathname.split('/').pop() || '';
+    return (pth === 'index.html' || pth === '') ? '' : pth;
+  }
+  function cssPath(el) {
+    if (!el || el.nodeType !== 1) return '';
+    var parts = [], cur = el;
+    while (cur && cur.nodeType === 1 && cur.tagName !== 'BODY' && cur.tagName !== 'HTML') {
+      if (cur.id) { parts.unshift('#' + cur.id); return parts.join(' > '); }
+      var tag = cur.tagName.toLowerCase(), n = 1, sib = cur;
+      while ((sib = sib.previousElementSibling)) { if (sib.tagName === cur.tagName) n++; }
+      parts.unshift(tag + ':nth-of-type(' + n + ')');
+      cur = cur.parentElement;
+    }
+    if (!parts.length) return '';
+    return parts.join(' > '); // 从 body 的直接子元素开始，保证全局唯一
+  }
+  function storeKey(el) { return (el.closest && el.closest('header, footer')) ? '_global' : pageKey(); }
+  function isLeaf(el) {
+    for (var i = 0; i < el.children.length; i++) { if (el.children[i].tagName !== 'BR') return false; }
+    return true;
+  }
+  function isEditableTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.closest('.rce-bar, .rce-pop, .rce-stool, .rce-modal, .rce-toast, .rce-hovchip')) return false;
+    if (/^(HTML|BODY|SCRIPT|STYLE|LINK|META|BR|HR|PATH|DEFS|SVG|TITLE)$/.test(el.tagName)) return false;
+    return !!(el.closest && el.closest('header, main, footer'));
+  }
+  var ovTouched = [];
+  function applyElOverrides() {
+    var i, t;
+    for (i = 0; i < ovTouched.length; i++) {
+      t = ovTouched[i]; var o = t.__rceOv; if (!o) continue;
+      t.style.removeProperty('font-family'); if (o.fam) t.style.fontFamily = o.fam;
+      t.style.removeProperty('font-size'); if (o.size) t.style.fontSize = o.size;
+      t.style.removeProperty('color'); if (o.col) t.style.color = o.col;
+      t.style.removeProperty('background'); if (o.bg) t.style.background = o.bg;
+      if (o.href != null && t.tagName === 'A') t.setAttribute('href', o.href);
+      if (o.src != null && t.tagName === 'IMG') t.setAttribute('src', o.src);
+      if (o.html != null) t.innerHTML = o.html;
+      t.classList.remove('rce-ovd');
+    }
+    ovTouched = [];
+    var d = state.draft, all = d.elOverrides || {}, merged = {};
+    ['_global', pageKey()].forEach(function (k) { var o = all[k] || {}; Object.keys(o).forEach(function (s) { merged[s] = o[s]; }); });
+    Object.keys(merged).forEach(function (sel) {
+      var v = merged[sel]; if (!v) return;
+      var el; try { el = document.querySelector(sel); } catch (err) { return; }
+      if (!el) return;
+      if (!el.__rceOv) el.__rceOv = { fam: el.style.fontFamily, size: el.style.fontSize, col: el.style.color, bg: el.style.background, href: el.tagName === 'A' ? el.getAttribute('href') : null, src: el.tagName === 'IMG' ? el.getAttribute('src') : null, html: el.hasAttribute('data-k') ? null : el.innerHTML };
+      if (v.fontFamily && FONT_CSS[v.fontFamily]) el.style.setProperty('font-family', FONT_CSS[v.fontFamily], 'important');
+      if (v.fontSize) el.style.setProperty('font-size', v.fontSize + 'px', 'important');
+      if (v.color) el.style.setProperty('color', v.color, 'important');
+      if (v.bg) el.style.setProperty('background', v.bg, 'important');
+      if (v.href != null && el.tagName === 'A') el.setAttribute('href', v.href);
+      if (v.src != null && el.tagName === 'IMG') el.setAttribute('src', v.src);
+      if (typeof v.text === 'string' && !el.hasAttribute('data-k') && !el.querySelector('*')) el.textContent = v.text;
+      el.classList.add('rce-ovd'); ovTouched.push(el);
     });
   }
 
@@ -270,9 +340,17 @@
     var el = $('#rceTheme'), th = state.draft.theme || {};
     var presetHtml = PRESETS.map(function (p, i) { return '<button type="button" class="rce-preset" data-preset="' + i + '"><i style="background:' + p.v.red + '"></i><i style="background:' + p.v.gold + '"></i>' + esc(p.name) + '</button>'; }).join('');
     el.innerHTML = '<h4>全站配色<button type="button" data-close="1">×</button></h4><div class="rce-presets">' + presetHtml + '</div>' +
+      '<label class="rce-fl">全站字体（所有页面）<select id="rceGlobalFont"><option value="">默认（标题宋体 · 正文黑体）</option><option value="sans">黑体 · 无衬线</option><option value="serif">宋体 · 衬线</option><option value="kai">楷体</option><option value="round">圆体</option></select></label>' +
       THEME_KEYS.map(function (k) { return '<div class="rce-row"><label>' + esc(k[1]) + ' <code>--' + k[0] + '</code></label><input type="color" data-tk="' + k[0] + '" value="' + esc((th[k[0]] || getComputedStyle(document.documentElement).getPropertyValue('--' + k[0]) || '#c8a15a').trim()) + '"></div>'; }).join('') +
       '<button type="button" class="rce-btn" data-clear="1">恢复默认配色</button>';
     var snapDone = false;
+    var gf = el.querySelector('#rceGlobalFont'); if (gf) gf.value = state.draft.font || '';
+    el.onchange = function (e) {
+      if (e.target.id === 'rceGlobalFont') {
+        if (!snapDone) { snapshot(); snapDone = true; }
+        state.draft.font = e.target.value || ''; applyAll(); markDirty(); toast('全站字体已改');
+      }
+    };
     el.onclick = function (e) {
       var b = e.target.closest('[data-preset]');
       if (b) { if (!snapDone) { snapshot(); snapDone = true; } state.draft.theme = Object.assign({}, PRESETS[+b.getAttribute('data-preset')].v); applyAll(); markDirty(); openTheme(x, y); return; }
@@ -506,6 +584,118 @@
     popAt(el, Math.min(window.innerWidth - 170, rr.left + 150), Math.max(70, Math.min(window.innerHeight - 420, rr.top + 50)));
   }
 
+  /* ---------- 编辑任意元素（悬停出现「✎ 编辑这里」→ 弹窗） ---------- */
+  function openElPop(el) {
+    var sel = cssPath(el);
+    if (!sel) { toast('这个位置不支持单独编辑，请点里面更具体的文字/图片', 'err'); return; }
+    var store = storeKey(el);
+    var all = state.draft.elOverrides || {};
+    var ov = ((all[store] || {})[sel]) || {};
+    var isImg = el.tagName === 'IMG', isA = el.tagName === 'A', leaf = isLeaf(el) && !isImg;
+    var dk = el.getAttribute('data-k');
+    var curText = el.textContent.replace(/\s+/g, ' ').trim();
+    if (dk && state.draft.texts[dk] != null) curText = String(state.draft.texts[dk]).replace(/<[^>]+>/g, '');
+    var curHref = isA ? (ov.href != null ? ov.href : (el.getAttribute('href') || '')) : '';
+    var curSrc = isImg ? el.getAttribute('src') : '';
+    var p0 = $('#rcePal');
+    var SIZE_OPTS = ['', 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 42, 48, 56].map(function (n) {
+      return '<option value="' + n + '">' + (n === '' ? '默认' : n + ' px') + '</option>';
+    }).join('');
+    var colInit = /^#[0-9a-f]{6}$/i.test(ov.color || '') ? ov.color : '#3D3833';
+    var bgInit = /^#[0-9a-f]{6}$/i.test(ov.bg || '') ? ov.bg : '#FFFFFF';
+    p0.innerHTML = '<h4>编辑元素 <small style="font-weight:500;opacity:.6">' + esc(el.tagName.toLowerCase()) + (store === '_global' ? ' · 全站页头/页脚' : '') + '</small>' +
+      '<button type="button" data-close="1">×</button></h4>' +
+      (leaf ? '<label class="rce-fl">文字内容（改完点应用）<textarea id="epText" rows="2" style="width:100%;border:1px solid #E2D4B8;border-radius:8px;padding:7px 9px;font:13px/1.45 inherit;color:#231A14;background:#fff;box-sizing:border-box">' + esc(curText) + '</textarea></label>' : '') +
+      '<div class="rce-2c"><label class="rce-fl">字体<select id="epFont"><option value="">默认（不指定）</option><option value="sans">黑体 · 无衬线</option><option value="serif">宋体 · 衬线</option><option value="kai">楷体</option><option value="round">圆体</option></select></label>' +
+      '<label class="rce-fl">字号<select id="epSize">' + SIZE_OPTS + '</select></label></div>' +
+      '<div class="rce-2c"><label class="rce-fl">文字颜色<input type="color" id="epColor" value="' + colInit + '"></label>' +
+      '<label class="rce-fl">背景色<input type="color" id="epBg" value="' + bgInit + '"></label></div>' +
+      (isA ? '<label class="rce-fl">链接地址<input type="text" id="epHref" value="' + esc(curHref) + '" placeholder="如 products.html 或 #contact"></label>' : '') +
+      (isImg ? '<label class="rce-fl">图片地址<input type="text" id="epSrc" value="' + esc(curSrc) + '"></label><label class="rce-upload">上传新图片（自动压 WebP）<input type="file" accept="image/*" id="epFile"></label>' : '') +
+      '<div class="rce-row" style="justify-content:flex-end;gap:6px"><button type="button" class="rce-btn" data-reset="1">恢复默认</button><button type="button" class="rce-btn rce-btn--red" data-ok="1">应用</button></div>' +
+      '<p class="rce-hint">提示：这个窗口里能改字体、字号、颜色、背景、链接、图片；页头导航与页脚改动会应用到<b>所有页面</b>。</p>';
+    p0.querySelector('#epFont').value = ov.fontFamily || '';
+    p0.querySelector('#epSize').value = ov.fontSize ? String(ov.fontSize) : '';
+    p0.onclick = function (e) {
+      if (e.target.closest('[data-close]')) { closePop(); return; }
+      if (e.target.closest('[data-reset]')) {
+        snapshot();
+        if (state.draft.elOverrides && state.draft.elOverrides[store]) delete state.draft.elOverrides[store][sel];
+        applyAll(); markDirty(); closePop(); toast('已恢复默认'); return;
+      }
+      if (!e.target.closest('[data-ok]')) return;
+      snapshot();
+      var no = {}, textsChanged = false;
+      var tEl = $('#epText');
+      if (tEl) {
+        var txt = tEl.value.replace(/\s+/g, ' ').trim();
+        if (dk) {
+          if (txt && txt !== curText) { state.draft.texts[dk] = esc(txt); textsChanged = true; }
+          else if (!txt) { delete state.draft.texts[dk]; textsChanged = true; }
+        } else if (txt !== curText) { no.text = txt; }
+      }
+      var fam = $('#epFont').value, sz = $('#epSize').value;
+      if (fam) no.fontFamily = fam;
+      if (sz) no.fontSize = +sz;
+      var c = $('#epColor').value, b = $('#epBg').value;
+      if (c.toLowerCase() !== colInit.toLowerCase()) no.color = c;
+      if (b.toLowerCase() !== bgInit.toLowerCase()) no.bg = b;
+      if (isA) { var hv = ($('#epHref').value || '').trim(); if (hv !== curHref) no.href = hv; }
+      if (isImg) { var sv = ($('#epSrc').value || '').trim(); if (sv && sv !== curSrc) no.src = sv; }
+      if (Object.keys(no).length) {
+        state.draft.elOverrides = state.draft.elOverrides || {};
+        state.draft.elOverrides[store] = state.draft.elOverrides[store] || {};
+        state.draft.elOverrides[store][sel] = no;
+      }
+      applyAll(); markDirty(); closePop(); toast('已应用（记得「保存并发布」）', 'ok');
+    };
+    var fp = p0.querySelector('#epFile');
+    if (fp) fp.onchange = function () {
+      var f = this.files && this.files[0];
+      if (f) uploadOne(f).then(function (path) { if (path) { p0.querySelector('#epSrc').value = path; toast('图片已上传，点「应用」生效', 'ok'); } });
+      this.value = '';
+    };
+    var r = el.getBoundingClientRect();
+    popAt(p0, Math.min(window.innerWidth - 180, Math.max(190, r.left + r.width / 2)), Math.max(64, Math.min(window.innerHeight - 430, r.top + 24)));
+  }
+
+  var hovEl = null, hovChip = null, hovRaf = 0, hovEv = null;
+  function clearHover() {
+    if (hovEl) { hovEl.classList.remove('rce-hov'); hovEl = null; }
+    if (hovChip) hovChip.style.display = 'none';
+  }
+  function moveHoverChip() {
+    if (!hovEl || !hovChip) return;
+    var r = hovEl.getBoundingClientRect();
+    hovChip.style.left = Math.min(window.innerWidth - 128, Math.max(6, r.right - 108)) + 'px';
+    hovChip.style.top = Math.max(50, r.top - 30) + 'px';
+  }
+  function showHover() {
+    var e = hovEv; if (!e) return;
+    var el = e.target;
+    if (!el || el.nodeType !== 1) { clearHover(); return; }
+    if (el.closest('.rce-hovchip')) return;
+    if (!isEditableTarget(el)) { clearHover(); return; }
+    if (el === hovEl) { moveHoverChip(); return; }
+    clearHover(); hovEl = el; el.classList.add('rce-hov');
+    hovChip.textContent = el.tagName === 'IMG' ? '✎ 换图 / 编辑' : '✎ 编辑这里';
+    hovChip.style.display = 'inline-flex';
+    moveHoverChip();
+  }
+  function initHover() {
+    hovChip = document.createElement('div'); hovChip.className = 'rce-hovchip'; hovChip.textContent = '✎ 编辑这里';
+    hovChip.style.display = 'none'; document.body.appendChild(hovChip);
+    hovChip.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (hovEl) openElPop(hovEl);
+    }, true);
+    document.addEventListener('mousemove', function (e) {
+      hovEv = e; if (hovRaf) return;
+      hovRaf = requestAnimationFrame(function () { hovRaf = 0; showHover(); });
+    }, true);
+    document.addEventListener('scroll', function () { clearHover(); }, true);
+  }
+
   /* ---------- 绑定发布令牌（保存时用） ---------- */
   function openBindPop() {
     var el = $('#rcePal');
@@ -605,9 +795,18 @@
         return;
       }
     }
-    // 文字编辑
+    // 文字编辑（[data-k] 点一下直接在原位改字）
     var t = e.target.closest ? e.target.closest('[data-k]') : null;
-    if (t && !t.isContentEditable) { e.preventDefault(); e.stopPropagation(); startEdit(t); }
+    if (t && !t.isContentEditable) { e.preventDefault(); e.stopPropagation(); startEdit(t); return; }
+    // 其它任意元素（导航栏 / 页脚 / 按钮 / 任意文字）→ 通用编辑窗口
+    var gen = e.target;
+    if (gen && isEditableTarget(gen) && !(gen.closest && gen.closest('.rce-ptitle'))) {
+      e.preventDefault(); e.stopPropagation();
+      openElPop(gen);
+      return;
+    }
+    // 兜底：编辑模式下阻止一切链接跳转
+    if (gen && gen.closest && gen.closest('a[href]')) { e.preventDefault(); }
   }
   function startEdit(el) {
     el.setAttribute('contenteditable', 'true'); el.classList.add('rce-editing'); el.focus();
@@ -697,7 +896,7 @@
   /* ---------- 启动 ---------- */
   function buildChrome() {
     document.documentElement.classList.add('rce-on');
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=3'; document.head.appendChild(link);
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=4'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
     bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b><span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
       '<button type="button" data-rce="undo">撤销</button>' +
@@ -710,6 +909,10 @@
     ['rcePal', 'rceTheme', 'rceSec'].forEach(function (id) { var d = document.createElement('div'); d.id = id; d.className = 'rce-pop'; document.body.appendChild(d); });
     var m = document.createElement('div'); m.id = 'rceModal'; m.className = 'rce-modal'; document.body.appendChild(m);
     document.addEventListener('click', onDocClick, true);
+    if (!document.querySelector('main > section[data-section]')) {
+      $$('[data-rce="sections"],[data-rce="add"]').forEach(function (b) { b.style.display = 'none'; });
+    }
+    initHover();
     document.addEventListener('click', function (e) { if (popped && !e.target.closest('.rce-pop') && !e.target.closest('[data-rce-act]') && !e.target.closest('[data-rce]')) closePop(); }, false);
   }
 

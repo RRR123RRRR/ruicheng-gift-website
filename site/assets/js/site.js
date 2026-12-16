@@ -26,6 +26,9 @@
   /* ---- 2. 商品隐藏清单（main.js 读取） ---- */
   window.RC_HIDE = (S.hiddenProducts && S.hiddenProducts.length) ? S.hiddenProducts.slice() : [];
 
+  /* ---- 1b. 全站字体（可视化编辑的「全站字体」） ---- */
+  if (S.font) root.setAttribute('data-rce-font', String(S.font).replace(/[^a-z]/g, ''));
+
   /* ---- 4b. 板块内子项隐藏（可视化编辑删除的卡片 / logo / 步骤等） ---- */
   var ITEM_SEL = { partners: '.brandwall__item', products: '.p-card', process: '.step', advantages: '.adv-card', cases: '.case-card', news: '.news-card' };
   var HI = S.hiddenItems || {};
@@ -141,6 +144,35 @@
       main.appendChild(sec);
     }
   }
+
+  /* ---- 6. 元素级覆盖（导航栏 / 页脚 / 任意元素：文字 / 字体 / 字号 / 颜色 / 链接 / 图片） ---- */
+  (function () {
+    var EO = S.elOverrides || {};
+    var pth = location.pathname.split('/').pop() || '';
+    var pk = (pth === 'index.html' || pth === '') ? '' : pth;
+    var merged = {}, g = EO['_global'] || {}, pg = EO[pk] || {}, k;
+    for (k in g) if (g.hasOwnProperty(k)) merged[k] = g[k];
+    for (k in pg) if (pg.hasOwnProperty(k)) merged[k] = pg[k];
+    var FONTS = {
+      sans: '"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",Arial,sans-serif',
+      serif: '"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",Georgia,serif',
+      kai: '"Kaiti SC","STKaiti","KaiTi","FangSong",serif',
+      round: '"Yuanti SC","YouYuan","Quicksand","PingFang SC",sans-serif'
+    };
+    for (var sel in merged) {
+      if (!merged.hasOwnProperty(sel)) continue;
+      var v = merged[sel]; if (!v) continue;
+      var el; try { el = d.querySelector(sel); } catch (e) { continue; }
+      if (!el) continue;
+      if (v.fontFamily && FONTS[v.fontFamily]) el.style.setProperty('font-family', FONTS[v.fontFamily], 'important');
+      if (v.fontSize) el.style.setProperty('font-size', v.fontSize + 'px', 'important');
+      if (v.color) el.style.setProperty('color', v.color, 'important');
+      if (v.bg) el.style.setProperty('background', v.bg, 'important');
+      if (v.href != null && el.tagName === 'A') el.setAttribute('href', v.href);
+      if (v.src != null && el.tagName === 'IMG') el.setAttribute('src', v.src);
+      if (typeof v.text === 'string' && !el.hasAttribute('data-k') && !el.querySelector('*')) el.textContent = v.text;
+    }
+  })();
 
   /* ---- 3. 文案覆盖 ---- */
   var T = S.texts || {};

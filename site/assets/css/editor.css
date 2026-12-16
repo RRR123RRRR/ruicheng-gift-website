@@ -126,3 +126,10 @@ html.rce-on .rce-item:hover { box-shadow: 0 0 0 2px rgba(200, 161, 90, .55); }
 .rce-btn:hover { border-color: #C8A15A; background: #FFFBF2; }
 .rce-btn--red { background: #A3141D; border-color: #A3141D; color: #fff; }
 .rce-btn--red:hover { background: #7C0D14; border-color: #7C0D14; color: #fff; }
+
+/* 通用元素悬停高亮 + 「✎ 编辑这里」浮标 */
+html.rce-on .rce-hov { outline: 2px dashed #D9A441 !important; outline-offset: 2px !important; cursor: pointer; }
+html.rce-on a { cursor: pointer; }
+.rce-hovchip { position: fixed; z-index: 2147483500; padding: 5px 10px; border-radius: 14px; background: #7C0D14; color: #F6E7C4; font-size: 12px; font-weight: 700; font-family: "PingFang SC","Microsoft YaHei",sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.28); border: 1px solid #C8A15A; white-space: nowrap; user-select: none; letter-spacing: .02em; }
+.rce-hovchip:hover { background: #A3141D; }
+html.rce-on .rce-ovd { outline: 1px dotted rgba(200,161,90,.5); outline-offset: 1px; }

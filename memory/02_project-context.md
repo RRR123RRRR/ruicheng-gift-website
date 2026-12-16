@@ -116,3 +116,10 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - editor.js 商品卡左上 ¥ 按钮 → 编辑商品弹层（名称/主价/原价/标签/图/还原默认）
 - 触屏 ≤900px 时 × 与 ¥ 常驻显示
 - editor 增强：商品卡悬停出现「✎ 改价格·文案」胶囊；点价格/标题/规格也弹编辑窗（含 size/color 覆盖）；保存无令牌时弹「绑定发布令牌」窗（链接 github tokens/new?scopes=repo）→ 校验 /user → 写 sessionStorage 并自动保存
+
+## 2026-12-16（五）：任意元素可视化编辑 + 全站字体
+- `elOverrides: { _global: {cssPath: {text,fontFamily,fontSize,color,bg,href,src}}, "about.html": {...} }`；cssPath 规则与 runtime 一致（editor 生成，site.js 只按 selector querySelector）
+- 页头/页脚 → `_global` 全站生效；正文 → 按页面文件名（index 为 ''）
+- 悬停任意元素 → `.rce-hov` 虚线框 + `.rce-hovchip` 浮标 → `openElPop` 弹窗；点击任意元素兜底也弹窗且 preventDefault 阻止跳转
+- 全站字体：`site.json → font` → `html[data-rce-font]`；CSS 顺序/特异性：元素内联 important > `body section[data-rce-font]` > `html[data-rce-font] body *`
+- 注意：导航是 `#nav > a:nth-of-type(n)`（直接子 a，无 ul/li）
