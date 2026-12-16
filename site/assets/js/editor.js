@@ -32,7 +32,10 @@
   ];
   var PAL = [['', '默认'], ['#FFFFFF', '白'], ['#FBF8F3', '米白'], ['#F4EEE4', '暖米'], ['#FDF3E3', '浅金'], ['#8E1018', '瑞呈红'], ['#5E090F', '深红'], ['#1B1613', '墨色'], ['#C8A15A', '金色']];
   var PAL_TXT = [['', '默认'], ['#1B1613', '墨色'], ['#3D3833', '深灰'], ['#FFFFFF', '白色'], ['#F7E7C4', '浅金'], ['#E7CE9C', '金色'], ['#8E1018', '深红']];
-  var state = { draft: null, orig: '', shaJson: '', shaJs: '', undo: [], dirty: false };
+  var state = { draft: null, orig: '', shaJson: '', shaJs: '', undo: [], dirty: false, hist: [] };
+  var HIST_KEY = 'rc_site_hist_v1', HIST_MAX = 12;
+  function histLoad() { try { var a = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); state.hist = Array.isArray(a) ? a : []; } catch (err) { state.hist = []; } }
+  function histPush(d) { try { state.hist.push({ t: Date.now(), d: JSON.stringify(d) }); if (state.hist.length > HIST_MAX) state.hist = state.hist.slice(-HIST_MAX); localStorage.setItem(HIST_KEY, JSON.stringify(state.hist)); } catch (err) { } }
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -362,6 +365,42 @@
       if (!snapDone) { snapshot(); snapDone = true; }
       state.draft.theme[tk] = e.target.value;
       document.documentElement.style.setProperty('--' + tk, e.target.value); markDirty();
+    };
+    popAt(el, x, y);
+  }
+
+  function fmtTime(t) {
+    var d = new Date(t), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function restoreVersion(idx) {
+    if (idx < 0 || idx >= state.hist.length) return;
+    snapshot();
+    var j; try { j = JSON.parse(state.hist[idx].d); } catch (err) { toast('该版本记录已损坏', 'err'); return; }
+    state.draft = normalize(j);
+    applyAll(); markDirty(); closePop();
+    toast('已回到「' + fmtTime(state.hist[idx].t) + '」的版本' + (TOK ? '，正在保存发布…' : '（未绑定令牌：仅本页预览，绑定后点「保存并发布」生效）'), 'ok');
+    if (TOK) save(); else setState('已恢复旧版本（未保存）');
+  }
+  function openHist(x, y) {
+    var el = $('#rceHist');
+    histLoad();
+    var n = state.hist.length;
+    var rows = '';
+    for (var i = n - 1; i >= 0; i--) {
+      var h = state.hist[i], lab = (i === n - 1) ? '<b>当前版本</b>' : (i === n - 2 ? '上一个版本' : '更早');
+      rows += '<div class="rce-histrow"><div><span class="rce-histtag' + (i === n - 1 ? ' is-cur' : '') + '">' + lab + '</span><br><small>' + fmtTime(h.t) + '</small></div>' +
+        (i === n - 1 ? '<em>正在用</em>' : '<button type="button" class="rce-btn" data-ver="' + i + '">回到这个版本</button>') + '</div>';
+    }
+    if (!rows) rows = '<p class="rce-hint">还没有版本记录。每次点「保存并发布」都会在本机自动存一份；保存过之后这里就能回到之前的版本。</p>';
+    el.innerHTML = '<h4>版本记录 · 撤销已保存的修改<button type="button" data-close="1">×</button></h4>' +
+      (n >= 2 ? '<button type="button" class="rce-btn rce-btn--red" style="width:100%;margin-bottom:8px" data-ver="' + (n - 2) + '">↩ 撤销上次保存，回到上一个版本</button>' : '') +
+      '<div class="rce-histlist">' + rows + '</div>' +
+      '<p class="rce-hint">版本记录保存在本机浏览器（最近 12 次「保存并发布」）。回退会生成一次新的保存，网站约 1 分钟后恢复成旧版本；在 GitHub 仓库提交记录里也能看到每次改动。</p>';
+    el.onclick = function (ev) {
+      if (ev.target.closest('[data-close]')) { closePop(); return; }
+      var b = ev.target.closest('[data-ver]');
+      if (b) restoreVersion(+b.getAttribute('data-ver'));
     };
     popAt(el, x, y);
   }
@@ -741,12 +780,29 @@
     }).then(function (r) {
       if (!r.ok) throw new Error('写入 site.js 失败（' + r.status + '）');
       state.shaJs = r.body.content.sha;
-      state.dirty = false; toast('已发布！约 1 分钟后网站更新（点「退出编辑」看正式页面）', 'ok'); setState('已保存');
+      state.dirty = false; histPush(state.draft); toast('已发布！约 1 分钟后网站更新（点「退出编辑」看正式页面）', 'ok'); setState('已保存');
     }).catch(function (e) { toast(e.message || '保存失败', 'err'); setState('保存失败'); }).then(function () { btn.disabled = !state.dirty; });
   }
 
   /* ---------- 交互绑定 ---------- */
   function onDocClick(e) {
+    // 1) 链接照常跳转（自动带上 ?edit=1，切换页面后仍是编辑模式）；编辑请点悬停出现的「✎ 编辑这里」
+    var tgt = e.target;
+    var link = tgt && tgt.closest ? tgt.closest('a[href]') : null;
+    if (link && !(tgt.closest && tgt.closest('.rce-stool, .rce-pop, .rce-bar, .rce-modal'))) {
+      var raw = link.getAttribute('href') || '';
+      if (raw && !/^(https?:|mailto:|tel:|javascript:|#|\/\/)/i.test(raw)) {
+        var hashI = raw.indexOf('#'), hash = hashI >= 0 ? raw.slice(hashI) : '';
+        var noHash = hashI >= 0 ? raw.slice(0, hashI) : raw;
+        var qI = noHash.indexOf('?'), base = qI >= 0 ? noHash.slice(0, qI) : noHash, qs = qI >= 0 ? noHash.slice(qI + 1) : '';
+        if (base === '' || /\.html?$/i.test(base)) {
+          var q = qs ? qs.split('&').filter(function (x) { return x && x.indexOf('edit=') !== 0; }) : [];
+          q.push('edit=1');
+          link.setAttribute('href', base + '?' + q.join('&') + hash);
+        }
+      }
+      return; // 不拦截，让浏览器正常跳转
+    }
     // ✎ 改价格 / 文案 / 图片（按钮，或直接点卡片里的价格 / 标题 / 规格）
     var yen = e.target.closest ? e.target.closest('.rce-yen') : null;
     if (yen) { e.preventDefault(); e.stopPropagation(); openProductPop(yen.getAttribute('data-pedit'), yen.closest('.cat-card')); return; }
@@ -798,15 +854,6 @@
     // 文字编辑（[data-k] 点一下直接在原位改字）
     var t = e.target.closest ? e.target.closest('[data-k]') : null;
     if (t && !t.isContentEditable) { e.preventDefault(); e.stopPropagation(); startEdit(t); return; }
-    // 其它任意元素（导航栏 / 页脚 / 按钮 / 任意文字）→ 通用编辑窗口
-    var gen = e.target;
-    if (gen && isEditableTarget(gen) && !(gen.closest && gen.closest('.rce-ptitle'))) {
-      e.preventDefault(); e.stopPropagation();
-      openElPop(gen);
-      return;
-    }
-    // 兜底：编辑模式下阻止一切链接跳转
-    if (gen && gen.closest && gen.closest('a[href]')) { e.preventDefault(); }
   }
   function startEdit(el) {
     el.setAttribute('contenteditable', 'true'); el.classList.add('rce-editing'); el.focus();
@@ -883,6 +930,7 @@
       state.draft = JSON.parse(state.undo.pop()); applyAll(); toast('已撤销'); return;
     }
     if (act === 'theme') { openTheme(cx, cy); return; }
+    if (act === 'hist') { openHist(cx, cy); return; }
     if (act === 'sections') { openSections(cx, cy); return; }
     if (act === 'add') { openCustom(null); return; }
     if (act === 'save') { save(); return; }
@@ -896,7 +944,7 @@
   /* ---------- 启动 ---------- */
   function buildChrome() {
     document.documentElement.classList.add('rce-on');
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=5'; document.head.appendChild(link);
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=6'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
     var PAGES = [['index.html', '首页'], ['about.html', '关于瑞呈'], ['products.html', '产品中心'], ['solutions.html', '行业解决方案'], ['customization.html', '定制服务'], ['cases.html', '客户案例'], ['handbook.html', '礼赠方案手册'], ['benyi.html', '本一物礼盒'], ['news.html', '新闻动态'], ['contact.html', '联系我们']];
     var curPage = pageKey() || 'index.html';
@@ -905,14 +953,15 @@
         return '<option value="' + pg[0] + '"' + (pg[0] === curPage ? ' selected' : '') + '>' + esc(pg[1]) + '</option>';
       }).join('') + '</select>' +
       '<span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
-      '<button type="button" data-rce="undo">撤销</button>' +
+      '<button type="button" data-rce="undo" title="撤销本次编辑中还没保存的改动">撤销</button>' +
+      '<button type="button" data-rce="hist" title="回到之前保存过的版本（已发布的也能回退）">版本</button>' +
       '<button type="button" data-rce="theme">配色</button>' +
       '<button type="button" data-rce="sections">板块</button>' +
       '<button type="button" data-rce="add">＋ 添加区域</button>' +
       '<button type="button" data-rce="exit">退出编辑</button>' +
       '<button type="button" data-rce="save" class="rce-primary">保存并发布</button>';
     document.body.appendChild(bar);
-    ['rcePal', 'rceTheme', 'rceSec'].forEach(function (id) { var d = document.createElement('div'); d.id = id; d.className = 'rce-pop'; document.body.appendChild(d); });
+    ['rcePal', 'rceTheme', 'rceSec', 'rceHist'].forEach(function (id) { var d = document.createElement('div'); d.id = id; d.className = 'rce-pop'; document.body.appendChild(d); });
     var m = document.createElement('div'); m.id = 'rceModal'; m.className = 'rce-modal'; document.body.appendChild(m);
     var pn = document.getElementById('rcePageNav');
     if (pn) pn.onchange = function () { location.href = pn.value + '?edit=1'; };
@@ -926,6 +975,7 @@
 
   function start() {
     buildChrome();
+    histLoad();
     var load = TOK ? getFile(CFG.pathJson).then(function (f) { state.shaJson = f.sha; return JSON.parse(f.text); }).then(function (j) { return getFile(CFG.pathJs).then(function (f2) { state.shaJs = f2.sha; }).then(function () { return j; }); })
       .catch(function () { setState('读取仓库配置失败，使用本地配置（只读预览）'); return fetch('assets/data/site.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }); })
       : fetch('assets/data/site.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); });

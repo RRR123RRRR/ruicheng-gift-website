@@ -136,3 +136,10 @@ html.rce-on .rce-ovd { outline: 1px dotted rgba(200,161,90,.5); outline-offset: 
 
 .rce-pagesel { height: 28px; border-radius: 14px; border: 1px solid rgba(200,161,90,.7); background: #5E090F; color: #F6E7C4; font-size: 12.5px; font-weight: 600; padding: 0 8px; font-family: inherit; cursor: pointer; margin-left: 6px; }
 .rce-pagesel option { color: #231A14; background: #fff; }
+
+.rce-histrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #E9E1D4; font-size: 12.5px; color: #3D342C; }
+.rce-histrow small { color: #8A8378; }
+.rce-histrow em { color: #8A8378; font-style: normal; font-size: 12px; }
+.rce-histtag { display: inline-block; padding: 1px 6px; border-radius: 6px; background: #F4EEE4; color: #7A6E60; font-size: 11.5px; }
+.rce-histtag.is-cur { background: #FFF3DC; color: #7C0D14; }
+.rce-histlist { max-height: 260px; overflow: auto; margin-bottom: 8px; }

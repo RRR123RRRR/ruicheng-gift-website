@@ -123,3 +123,4 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 悬停任意元素 → `.rce-hov` 虚线框 + `.rce-hovchip` 浮标 → `openElPop` 弹窗；点击任意元素兜底也弹窗且 preventDefault 阻止跳转
 - 全站字体：`site.json → font` → `html[data-rce-font]`；CSS 顺序/特异性：元素内联 important > `body section[data-rce-font]` > `html[data-rce-font] body *`
 - 注意：导航是 `#nav > a:nth-of-type(n)`（直接子 a，无 ul/li）
+- 编辑模式链接恢复跳转（站内链接自动加 edit=1），编辑只走悬停浮标；新增「版本」面板（localStorage rc_site_hist_v1 存最近 12 次保存，可一键回退上次保存/任意旧版本并自动重发）
