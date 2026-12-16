@@ -75,8 +75,9 @@ def build_benyi():
     t = t.replace('<script src="assets/data/handbook.js"></script>\n  <script>window.RC_PRODUCTS = window.RC_HANDBOOK;</script>',
                   '<script src="assets/data/benyi.js"></script>\n  <script>window.RC_PRODUCTS = window.RC_BENYI;</script>')
     # 页脚加链接
-    t = t.replace('<li><a href="handbook.html">礼赠方案手册</a></li>',
-                  '<li><a href="handbook.html">礼赠方案手册</a></li>\n            <li><a href="benyi.html">2027 本一物礼盒</a></li>')
+    if '<li><a href="benyi.html">2027 本一物礼盒</a></li>' not in t:
+        t = t.replace('<li><a href="handbook.html">礼赠方案手册</a></li>',
+                      '<li><a href="handbook.html">礼赠方案手册</a></li>\n            <li><a href="benyi.html">2027 本一物礼盒</a></li>', 1)
     out = os.path.join(SITE, "benyi.html")
     open(out, "w", encoding="utf-8").write(t)
     print("built benyi.html", len(t), "bytes")
