@@ -257,8 +257,8 @@ def wire_links():
     t = open(p, encoding="utf-8").read()
     if 'href="wuyi.html"' not in t:
         old = '<a class="btn btn--line btn--sm" href="benyi.html">2027 礼盒系列 25 款</a>'
-        assert old in t
-        t = t.replace(old, old + '\n            <a class="btn btn--line btn--sm" href="wuyi.html">新欧科 318 款</a>', 1)
+        if old in t:  # 产品中心方案手册横幅已按需求删除；仅当横幅存在时补链接
+            t = t.replace(old, old + '\n            <a class="btn btn--line btn--sm" href="wuyi.html">新欧科 318 款</a>', 1)
     open(p, "w", encoding="utf-8").write(t)
 
     # 3) handbook.html 横幅增加入口
