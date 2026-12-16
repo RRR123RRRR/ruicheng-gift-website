@@ -102,3 +102,9 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 2026-12-16 二次修复：
   - 产品中心：类目/品牌 chips 改为联动计数（facet），0 数量置灰不可点；空结果给「清除类目/品牌/搜索/查看全部」按钮；卡片 img decoding=async、content-visibility:auto
   - 管理后台：登录（RR/qwe123）直接进后台（未绑定令牌时只读配置预览 + 顶栏提示），点保存才要求绑一次令牌并自动续存；红配金重做 admin.css；admin.js/admin.css 加 ?v= 防缓存；支持仓库内 admin-auth.json 自动解锁（未写入，用户暂未授权 device flow）
+
+## 2026-12-16（三）：可视化编辑模式（in-page editor）
+- 新增 `site/assets/js/editor.js` + `assets/css/editor.css`（仅 `?edit=1` 注入）：点 [data-k] 改字、卡片 ×（hiddenItems 按序号）、商品卡 ×（hiddenProducts）、板块工具条（↑↓／背景／文字色／隐藏）、顶栏（撤销／配色／板块／＋添加区域／退出／保存）
+- `site.json` 新字段 `hiddenItems: {sectionId: [idx]}`；`site.js` 支持隐藏子项；`editor.js` 与 `/admin/` 共用 site.json/site.js；令牌走 sessionStorage `rc_edit_tok`（admin 登录/绑定后写入）
+- `/admin/` 增加金色「可视化编辑」入口卡片（首页/产品中心/礼赠方案/本一物）
+- 坑：editor 里 GitHub 路径要带 `site/` 前缀（site/assets/data/site.json）；测试时注意浏览器缓存（site.js/site.json）

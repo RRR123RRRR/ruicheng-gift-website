@@ -168,3 +168,10 @@ code { background: #F4ECDD; color: #7A5A26; padding: 1px 6px; border-radius: 4px
 #saveBtn { background: linear-gradient(135deg, #E3C083, #BD8F45); color: #2E1C07; font-weight: 700; border-color: #EAD3A2; box-shadow: 0 6px 16px rgba(189, 143, 69, .35); }
 #saveBtn:hover { background: linear-gradient(135deg, #EDCE96, #C89A50); }
 #saveBtn[disabled] { opacity: .6; }
+
+/* 可视化编辑入口 */
+.launch { max-width: 1180px; margin: 16px auto 0; background: linear-gradient(135deg, #FFF8EA, #FDEFD8); border: 1px solid #E7CE9C; border-radius: 14px; padding: 16px 20px; box-shadow: 0 10px 26px rgba(120, 70, 20, .08); }
+.launch__title { font-family: "Songti SC", serif; font-size: 18px; color: #7C0D14; font-weight: 700; margin-bottom: 10px; }
+.launch__title small { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 400; font-size: 12.5px; color: #8A7A62; margin-left: 8px; }
+.launch__links { display: flex; gap: 10px; flex-wrap: wrap; }
+.launch__hint { margin: 10px 0 0; font-size: 12.5px; color: #8A7A62; }

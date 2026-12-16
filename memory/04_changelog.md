@@ -27,3 +27,4 @@
 - 管理后台：新增 `/admin/`（登录/板块/文字/配色/商品/添加区域/保存发布）、`site.json|site.js`、`assets/js/site.js`；index 加 data-section(10)+data-k(31)；main.js 隐藏商品支持；docs/11 使用说明
 - 后台登录改账号密码（RR/qwe123，哈希校验）+ 令牌本机加密绑定；docs/11 同步
 - 产品筛选联动计数+空结果一键清除；后台红配金改版+未绑定令牌可进入+缓存版本号
+- 新增可视化编辑模式 editor.js/editor.css（点字改字、×删除、板块工具条、配色面板、添加区域、撤销、保存）；site.js 支持 hiddenItems；/admin/ 加编辑入口卡片

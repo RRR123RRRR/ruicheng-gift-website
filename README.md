@@ -62,6 +62,7 @@ D:\hermes\wangzhan\
 │       ├── data/products.js|json ← 品牌货盘数据（1653 条 / 13 品牌，由 Excel 自动生成）
 │       ├── data/site.json|site.js ← 后台配置（主题色 / 板块顺序与显示 / 文案 / 商品隐藏 / 自定义区域）
 │       ├── js/site.js        ← 站点运行时（读取 RC_SITE 应用配置，先于 main.js 加载）
+│       ├── js/editor.js + css/editor.css ← 可视化编辑模式（仅 ?edit=1 加载：点字改字、卡片 ×、板块工具条、配色面板、添加区域）
 │       ├── data/handbook.js|json + handbook_meta.json ← 礼赠方案 122 条 / 案例 4 个 / 品牌 logo 44 个（来自 PPT）
 │       ├── products/*.webp   ← 产品主图（1627 张，自动从 Excel 提取压缩）
 │       ├── handbook/ cases/ brands/ ← 手册方案图 122 张 / 案例图 / 合作品牌 logo 44 个（来自 PPT，已压缩）

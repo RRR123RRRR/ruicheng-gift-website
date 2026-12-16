@@ -26,6 +26,10 @@
   /* ---- 2. 商品隐藏清单（main.js 读取） ---- */
   window.RC_HIDE = (S.hiddenProducts && S.hiddenProducts.length) ? S.hiddenProducts.slice() : [];
 
+  /* ---- 4b. 板块内子项隐藏（可视化编辑删除的卡片 / logo / 步骤等） ---- */
+  var ITEM_SEL = { partners: '.brandwall__item', products: '.p-card', process: '.step', advantages: '.adv-card', cases: '.case-card', news: '.news-card' };
+  var HI = S.hiddenItems || {};
+
   /* ---- 5. 自定义区域（仅含首页板块的页面） ---- */
   var main = d.querySelector('main');
   var hasSections = main && main.querySelector('section[data-section]');
@@ -49,6 +53,16 @@
       if (cfg.order != null) el.style.order = String(cfg.order);
       if (cfg.bg) el.style.background = cfg.bg;
       if (cfg.textColor) el.style.color = cfg.textColor;
+    }
+
+    // 4b. 隐藏子项
+    for (var vs in ITEM_SEL) {
+      if (!ITEM_SEL.hasOwnProperty(vs) || !HI[vs] || !HI[vs].length) continue;
+      var vsEl = map[vs]; if (!vsEl) continue;
+      var its = vsEl.querySelectorAll(ITEM_SEL[vs]);
+      for (var vi = 0; vi < its.length; vi++) {
+        if (HI[vs].indexOf(vi) >= 0) its[vi].style.display = 'none';
+      }
     }
 
     // 5. 追加自定义区域

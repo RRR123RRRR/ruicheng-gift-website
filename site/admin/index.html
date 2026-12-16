@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>管理后台 · 深圳市瑞呈礼品有限公司</title>
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
-<link rel="stylesheet" href="admin.css?v=20261216b">
+<link rel="stylesheet" href="admin.css?v=20261217a">
 </head>
 <body>
 
@@ -56,6 +56,17 @@
       <button class="btn btn--primary btn--sm" id="saveBtn" type="button">保存并发布</button>
     </div>
   </header>
+
+  <div class="launch" id="editLaunch" hidden>
+    <div class="launch__title">可视化编辑 <small>直接在真实页面上点着改：点文字改字、悬停卡片点 × 删除、板块左上角换背景色 / 调顺序</small></div>
+    <div class="launch__links">
+      <a class="btn btn--gold" href="../index.html?edit=1">编辑首页</a>
+      <a class="btn btn--ghost" href="../products.html?edit=1">编辑产品中心</a>
+      <a class="btn btn--ghost" href="../handbook.html?edit=1">编辑礼赠方案</a>
+      <a class="btn btn--ghost" href="../benyi.html?edit=1">编辑本一物礼盒</a>
+    </div>
+    <p class="launch__hint" id="launchHint"></p>
+  </div>
 
   <nav class="tabs" id="tabs">
     <button class="tab is-active" data-tab="sections" type="button">板块布局</button>
@@ -149,6 +160,6 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
-<script src="admin.js?v=20261216b"></script>
+<script src="admin.js?v=20261217a"></script>
 </body>
 </html>

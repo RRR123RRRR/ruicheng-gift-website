@@ -171,9 +171,12 @@
   function storeClear() { localStorage.removeItem(TOK_KEY); sessionStorage.removeItem(TOK_KEY); }
 
   function showStep(which) { $('stepLogin').hidden = which !== 'login'; $('stepBind').hidden = which !== 'bind'; }
+  function syncEditToken() { try { if (state.token) sessionStorage.setItem('rc_edit_tok', state.token); } catch (e) { } }
   function enterApp() {
+    syncEditToken();
     $('login').hidden = true; $('app').hidden = false;
     $('who').textContent = '已登录：' + AUTH.user;
+    var el = $('editLaunch'); if (el) { el.hidden = false; var lh = $('launchHint'); if (lh) lh.textContent = state.token ? '已绑定发布令牌：编辑后可直接「保存并发布」。' : '未绑定发布令牌：可进入编辑模式预览，保存前会提示回后台绑定一次。'; }
     var ts = $('tokState');
     if (ts) {
       ts.textContent = state.bound ? '发布令牌已绑定' : '未绑定发布令牌（可先编辑，保存时绑定一次）';
@@ -191,7 +194,7 @@
       state.user = res.body.login;
       return encryptToken(token, authCtx.pass).then(function (packed) { storeSet(packed, authCtx.remember); });
     }).then(function () { return loadSite(); }).then(function () {
-      state.bound = true;
+      state.bound = true; syncEditToken();
       $('login').hidden = true; $('app').hidden = false; $('who').textContent = '已登录：' + AUTH.user;
       var ts = $('tokState'); if (ts) { ts.textContent = '发布令牌已绑定'; ts.className = 'tok-state is-on'; }
       if (boot._done) refreshAll(); else boot();
@@ -238,7 +241,7 @@
             showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '本机保存的令牌已失效，请重新绑定';
             return;
           }
-          state.user = res.body.login; state.bound = true;
+          state.user = res.body.login; state.bound = true; syncEditToken();
           return loadSite().then(function () { $('loginBtn').disabled = false; enterApp(); });
         });
       });
