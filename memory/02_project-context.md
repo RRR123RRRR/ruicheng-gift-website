@@ -124,3 +124,9 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 全站字体：`site.json → font` → `html[data-rce-font]`；CSS 顺序/特异性：元素内联 important > `body section[data-rce-font]` > `html[data-rce-font] body *`
 - 注意：导航是 `#nav > a:nth-of-type(n)`（直接子 a，无 ul/li）
 - 编辑模式链接恢复跳转（站内链接自动加 edit=1），编辑只走悬停浮标；新增「版本」面板（localStorage rc_site_hist_v1 存最近 12 次保存，可一键回退上次保存/任意旧版本并自动重发）
+
+## 2026-12-16（六）：导入新欧科 · 勿一 货盘（318 款 / 8 品类）
+- 源：桌面 采购\采购成本表\12月\(已瘦身)勿一产品目录表（货盘）(1).xlsx（WPS DISPIMG 单元格图，393 张，cellimages.xml → media）
+- scripts/extract_wuyi.py：318 unique products（345 rows w/ image），含税价→dealPrice（集采价）、市场价→price，参数→desc，尺寸→size，sheet→series；图片 → site/assets/wuyi/wy-001..318.webp（1000px q80 共 8.3MB）+ 8 张 hero 封面
+- scripts/build_wuyi_pages.py：site/wuyi.html（clone benyi 模板 + body.page-wuyi，3:2 封面 + 标题两行 + 搜索占位/文案）+ site/case-wuyi.html（8 品类 masonry，每类 12 张）+ products/handbook 横幅、cases.html 第 4 条、13 页菜单/页脚加链接
+- main.js：brandList ≤1 时隐藏品牌筛选行；注意 wire_links 需有 guard 防重复插入

@@ -317,6 +317,7 @@
   // 品牌 chips（联动数量；当前类目下没有的品牌置灰不可点）
   function renderBrandChips() {
     if (!brandBox) return;
+    if (brandList.length <= 1) { brandBox.style.display = 'none'; if (brandBox.parentElement && brandBox.parentElement.classList.contains('cat-filters__row')) brandBox.parentElement.style.display = 'none'; return; }
     var f = facets();
     var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + f.brandAll + '</b></button>';
     for (var i = 0; i < brandList.length; i++) {

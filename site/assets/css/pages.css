@@ -718,3 +718,9 @@ body.p-modal-open { overflow: hidden; }
 .catalog-empty__cond { color: var(--muted); font-size: 13px; }
 .catalog-empty__acts { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 .cat-card { content-visibility: auto; contain-intrinsic-size: 360px; }
+
+/* ---------- 新欧科 · 勿一 货盘页（源图多为 16:9 横图，封面改 3:2 更饱满） ---------- */
+body.page-wuyi .cat-card__cover { aspect-ratio: 3 / 2; }
+body.page-wuyi .cat-card__cover img { padding: 4px; box-sizing: border-box; }
+body.page-wuyi .cat-card__body h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
+body.page-wuyi .cat-card__body { padding-top: 10px; }

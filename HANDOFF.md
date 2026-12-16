@@ -81,3 +81,11 @@ git log --oneline -5          # 看最近改动
 cat HANDOFF.md               # 看状态（本文件）
 cat AI_RULES.md              # 看规则
 ```
+
+
+## 新欧科 · 勿一 货盘（2026-12-16）
+
+- `scripts/extract_wuyi.py`（Excel + WPS DISPIMG 单元格图 → `assets/data/wuyi.js|json` + `assets/wuyi/*.webp` 318 张 + `assets/cases/wuyi/hero-wy-*.webp`）
+- `scripts/build_wuyi_pages.py`（生成 `site/wuyi.html`、`site/case-wuyi.html` 并接线 products/handbook/cases/各页菜单页脚）
+- 8 品类：wy-gf 国风礼盒 68 / wy-jq 节庆礼盒 39 / wy-sw 商务套装 99 / wy-kj 科技好礼 19 / wy-yd 运动户外 42 / wy-by 毕业季·入职礼 10 / wy-rs 热销爆款 21 / wy-lm 品牌联名专区 20
+- `pages.css` 新增 `body.page-wuyi` 规则（封面 3:2、标题两行）；`main.js` 单品牌隐藏品牌筛选行
