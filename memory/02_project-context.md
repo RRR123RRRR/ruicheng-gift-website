@@ -108,3 +108,10 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - `site.json` 新字段 `hiddenItems: {sectionId: [idx]}`；`site.js` 支持隐藏子项；`editor.js` 与 `/admin/` 共用 site.json/site.js；令牌走 sessionStorage `rc_edit_tok`（admin 登录/绑定后写入）
 - `/admin/` 增加金色「可视化编辑」入口卡片（首页/产品中心/礼赠方案/本一物）
 - 坑：editor 里 GitHub 路径要带 `site/` 前缀（site/assets/data/site.json）；测试时注意浏览器缓存（site.js/site.json）
+
+## 2026-12-16（四）：可视化编辑增强（价格 / 字号 / 字体 / 图片）
+- `productOverrides`（site.json）：{ pid: {name, dealPrice, price, dealLabel, img} }；main.js applyOverrides 幂等（保存 `p.__ov` 原始值，每次先还原再套用）；目录卡/弹窗/contact 预填都生效；改后调 `window.RC_CATALOG_REFRESH()`
+- `sections[].fontSize`（zoom 0.9/1.1/1.2/1.35）与 `fontFamily`（sans/serif/kai/round → section[data-rce-font] + style.css 规则 !important）
+- `imageOverrides`：键 `板块id:第几张img`，site.js 应用；编辑模式点图片弹「更换图片」（上传 WebP 或地址）
+- editor.js 商品卡左上 ¥ 按钮 → 编辑商品弹层（名称/主价/原价/标签/图/还原默认）
+- 触屏 ≤900px 时 × 与 ¥ 常驻显示

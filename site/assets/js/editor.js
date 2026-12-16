@@ -77,7 +77,7 @@
   function normalize(site) {
     site = site || {};
     site.theme = site.theme || {}; site.texts = site.texts || {}; site.hiddenProducts = site.hiddenProducts || [];
-    site.customSections = site.customSections || []; site.sections = site.sections || []; site.hiddenItems = site.hiddenItems || {};
+    site.customSections = site.customSections || []; site.sections = site.sections || []; site.hiddenItems = site.hiddenItems || {}; site.productOverrides = site.productOverrides || {}; site.imageOverrides = site.imageOverrides || {};
     BUILTIN.forEach(function (b, i) {
       var f = null; site.sections.forEach(function (s) { if (s.id === b.id) f = s; });
       if (!f) { f = { id: b.id, visible: true, order: (i + 1) * 10, bg: '' }; site.sections.push(f); }
@@ -108,7 +108,23 @@
       if (c.order != null) el.style.order = String(c.order);
       el.style.background = c.bg || '';
       el.style.color = c.textColor || '';
+      el.style.zoom = c.fontSize ? String(c.fontSize) : '';
+      if (c.fontFamily) el.setAttribute('data-rce-font', c.fontFamily); else el.removeAttribute('data-rce-font');
     });
+    // 图片替换（sectionId:imgIndex）
+    var IMG = d.imageOverrides || {};
+    var secEls = $$('main > section[data-section]', main);
+    secEls.forEach(function (sec) {
+      var sid2 = sec.getAttribute('data-section');
+      $$('img', sec).forEach(function (im, i) {
+        if (im.__rceOrig == null) im.__rceOrig = im.getAttribute('src') || '';
+        var k = sid2 + ':' + i, v = IMG[k];
+        im.src = v || im.__rceOrig;
+      });
+    });
+    // 让 main.js 的覆盖生效（价格 / 名称 / 商品图片）
+    if (window.RC_SITE) window.RC_SITE.productOverrides = d.productOverrides || {};
+    if (window.RC_CATALOG_REFRESH) window.RC_CATALOG_REFRESH();
     // 隐藏的子项（卡片 / logo / 步骤…）
     Object.keys(ITEM_SEL).forEach(function (sid) {
       var sec = byId[sid]; if (!sec) return;
@@ -182,6 +198,8 @@
         '<button type="button" data-rce-act="down" data-sid="' + b.id + '" title="下移">↓</button>' +
         '<button type="button" data-rce-act="bg" data-sid="' + b.id + '" title="背景色">背景</button>' +
         '<button type="button" data-rce-act="fg" data-sid="' + b.id + '" title="文字颜色">文字色</button>' +
+        '<button type="button" data-rce-act="fs" data-sid="' + b.id + '" title="本区字号">字号</button>' +
+        '<button type="button" data-rce-act="ff" data-sid="' + b.id + '" title="本区字体">字体</button>' +
         '<button type="button" data-rce-act="hide" data-sid="' + b.id + '" title="隐藏该板块（可在顶栏「板块」恢复）">隐藏</button>';
       sec.appendChild(bar);
     });
@@ -209,6 +227,9 @@
       card.classList.add('rce-item');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'rce-x'; b.textContent = '×'; b.title = '删除该商品（可撤销）';
       b.setAttribute('data-x-prod', pid); card.appendChild(b);
+      var y = document.createElement('button'); y.type = 'button'; y.className = 'rce-yen'; y.textContent = '¥'; y.title = '改价格 / 名称 / 图片';
+      y.setAttribute('data-pedit', pid); card.appendChild(y);
+      card.querySelectorAll('img').forEach(function (im) { im.title = '点击换图'; });
     });
   }
 
@@ -364,6 +385,111 @@
     }).catch(function (e) { toast(e.message || '上传失败', 'err'); });
   }
 
+  /* ---------- 选项 / 换图 / 商品（价格）编辑 ---------- */
+  function openChoices(x, y, title, options, current, cb) {
+    var el = $('#rcePal');
+    el.innerHTML = '<h4>' + esc(title) + '<button type="button" data-close="1">×</button></h4><div class="rce-choices">' +
+      options.map(function (o) {
+        var on = String(o[1]) === String(current);
+        return '<button type="button" class="rce-choice' + (on ? ' is-on' : '') + '" data-v="' + esc(o[1]) + '">' + esc(o[0]) + '</button>';
+      }).join('') + '</div>';
+    el.onclick = function (e) {
+      var b = e.target.closest('[data-v]');
+      if (b) { cb(b.getAttribute('data-v')); closePop(); return; }
+      if (e.target.closest('[data-close]')) closePop();
+    };
+    popAt(el, x, y);
+  }
+  function uploadOne(file) {
+    if (!TOK) { toast('未绑定令牌，无法上传图片（可填图片地址）', 'err'); return Promise.resolve(null); }
+    return compressImage(file).then(function (r) {
+      return blobB64(r.blob).then(function (b64) {
+        var name = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.' + r.ext;
+        return api(contentsPath(CFG.uploadDir + name), { method: 'PUT', body: JSON.stringify({ message: 'editor: 上传图片 ' + name, content: b64, branch: CFG.branch }) }).then(function (res) {
+          if (!res.ok) { toast('上传失败（' + res.status + '）', 'err'); return null; }
+          return 'assets/uploads/' + name;
+        });
+      });
+    }).catch(function (e) { toast(e.message || '上传失败', 'err'); return null; });
+  }
+  function openImgPop(key, imgEl) {
+    var el = $('#rcePal');
+    var cur = (state.draft.imageOverrides || {})[key] || '';
+    el.innerHTML = '<h4>更换图片<button type="button" data-close="1">×</button></h4>' +
+      '<div class="rce-imgprev"><img src="' + esc(imgEl.getAttribute('src') || '') + '" alt=""></div>' +
+      '<label class="rce-upload">从电脑选择图片（自动压缩为 WebP 上传）<input type="file" accept="image/*" id="rceImgFile"></label>' +
+      '<label class="rce-fl">或粘贴图片地址<input type="text" id="rceImgUrl" value="' + esc(cur) + '" placeholder="assets/uploads/xxx.webp"></label>' +
+      '<div class="rce-row" style="justify-content:flex-end;gap:6px"><button type="button" class="rce-btn" data-clear="1">恢复原图</button><button type="button" class="rce-btn rce-btn--red" data-ok="1">应用</button></div>';
+    el.onclick = function (e) {
+      if (e.target.closest('[data-close]')) { closePop(); return; }
+      if (e.target.closest('[data-clear]')) {
+        snapshot(); if (state.draft.imageOverrides) delete state.draft.imageOverrides[key];
+        applyAll(); markDirty(); closePop(); toast('已恢复原图'); return;
+      }
+      if (e.target.closest('[data-ok]')) {
+        var v = ($('#rceImgUrl').value || '').trim();
+        if (!v) { toast('请先上传或填写图片地址', 'err'); return; }
+        snapshot(); state.draft.imageOverrides = state.draft.imageOverrides || {};
+        state.draft.imageOverrides[key] = v; applyAll(); markDirty(); closePop(); toast('图片已更换（记得「保存并发布」）', 'ok');
+      }
+    };
+    el.querySelector('#rceImgFile').onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      toast('正在上传图片…');
+      uploadOne(f).then(function (path) { if (path) { $('#rceImgUrl').value = path; toast('上传完成，点「应用」生效', 'ok'); } });
+    };
+    var r = imgEl.getBoundingClientRect();
+    popAt(el, Math.min(window.innerWidth - 170, r.left + 60), Math.max(70, Math.min(window.innerHeight - 320, r.top + 30)));
+  }
+  function syncCatalog() {
+    if (window.RC_SITE) window.RC_SITE.productOverrides = state.draft.productOverrides || {};
+    if (window.RC_CATALOG_REFRESH) window.RC_CATALOG_REFRESH();
+    applyCatalog(); markDirty();
+  }
+  function openProductPop(pid, card) {
+    var o = (state.draft.productOverrides || {})[pid] || {};
+    var h3 = card.querySelector('h3'), b = card.querySelector('.cat-card__price b'), sl = card.querySelector('.cat-card__price s'), sm = card.querySelector('.cat-card__price small');
+    var curName = o.name || (h3 ? h3.textContent.trim() : '');
+    var curDeal = (o.dealPrice != null && o.dealPrice !== '') ? o.dealPrice : (b ? b.textContent.replace(/[^\d.]/g, '') : '');
+    var curOrig = (o.price != null && o.price !== '') ? o.price : (sl ? sl.textContent.replace(/[^\d.]/g, '') : '');
+    var curLabel = o.dealLabel || (sm ? sm.textContent.trim() : '团购价');
+    var el = $('#rcePal');
+    el.innerHTML = '<h4>编辑商品 <code>' + esc(pid) + '</code><button type="button" data-close="1">×</button></h4>' +
+      '<label class="rce-fl">商品名称<input type="text" id="ppName" value="' + esc(curName) + '"></label>' +
+      '<div class="rce-2c"><label class="rce-fl">优惠主价（前台大字）<input type="number" id="ppDeal" min="0" step="0.01" value="' + esc(String(curDeal)) + '"></label>' +
+      '<label class="rce-fl">划线原价<input type="number" id="ppOrig" min="0" step="0.01" value="' + esc(String(curOrig)) + '"></label></div>' +
+      '<label class="rce-fl">价格标签<select id="ppLabel"><option>团购价</option><option>集采价</option><option>优惠价</option><option>销售价</option></select></label>' +
+      '<label class="rce-fl">商品图地址<input type="text" id="ppImg" value="' + esc(o.img || '') + '" placeholder="留空 = 不改图"></label>' +
+      '<label class="rce-upload">上传新商品图（自动压缩 WebP）<input type="file" accept="image/*" id="ppFile"></label>' +
+      '<div class="rce-row" style="justify-content:flex-end;gap:6px"><button type="button" class="rce-btn" data-reset="1">还原默认</button><button type="button" class="rce-btn rce-btn--red" data-ok="1">保存修改</button></div>';
+    el.querySelector('#ppLabel').value = curLabel;
+    el.onclick = function (e) {
+      if (e.target.closest('[data-close]')) { closePop(); return; }
+      if (e.target.closest('[data-reset]')) { snapshot(); if (state.draft.productOverrides) delete state.draft.productOverrides[pid]; syncCatalog(); closePop(); toast('已还原默认（可撤销）'); return; }
+      if (e.target.closest('[data-ok]')) {
+        var mo = {}, nm = ($('#ppName').value || '').trim();
+        if (nm) mo.name = nm;
+        var dv = $('#ppDeal').value, ov2 = $('#ppOrig').value;
+        if (dv !== '') mo.dealPrice = +dv;
+        if (ov2 !== '') mo.price = +ov2;
+        mo.dealLabel = $('#ppLabel').value;
+        var im = ($('#ppImg').value || '').trim();
+        if (im) mo.img = im;
+        snapshot();
+        state.draft.productOverrides = state.draft.productOverrides || {};
+        state.draft.productOverrides[pid] = mo;
+        syncCatalog(); closePop(); toast('已保存商品修改（记得「保存并发布」）', 'ok');
+      }
+    };
+    el.querySelector('#ppFile').onchange = function () {
+      var f = this.files && this.files[0];
+      if (f) uploadOne(f).then(function (path) { if (path) { $('#ppImg').value = path; toast('图片已上传，点「保存修改」生效', 'ok'); } });
+      this.value = '';
+    };
+    var rr = card.getBoundingClientRect();
+    popAt(el, Math.min(window.innerWidth - 170, rr.left + 150), Math.max(70, Math.min(window.innerHeight - 420, rr.top + 50)));
+  }
+
   /* ---------- 保存 ---------- */
   function save() {
     if (!TOK) { toast('未绑定发布令牌：请先到 /admin/ 登录并绑定一次', 'err'); return; }
@@ -385,6 +511,9 @@
 
   /* ---------- 交互绑定 ---------- */
   function onDocClick(e) {
+    // ¥ 改价格 / 名称 / 图片
+    var yen = e.target.closest ? e.target.closest('.rce-yen') : null;
+    if (yen) { e.preventDefault(); e.stopPropagation(); openProductPop(yen.getAttribute('data-pedit'), yen.closest('.cat-card')); return; }
     // × 删除
     var x = e.target.closest ? e.target.closest('.rce-x') : null;
     if (x) {
@@ -413,6 +542,18 @@
     // 顶栏按钮
     var bar = e.target.closest ? e.target.closest('[data-rce]') : null;
     if (bar) { e.preventDefault(); doBar(bar.getAttribute('data-rce'), bar.getBoundingClientRect()); return; }
+    // 图片点击 → 换图
+    var imgT = e.target;
+    if (imgT && imgT.tagName === 'IMG' && !e.target.closest('.rce-stool') && !e.target.closest('.rce-pop') && imgT.closest('main > section')) {
+      var isec = imgT.closest('section');
+      if (isec && isec.getAttribute('data-section')) {
+        e.preventDefault(); e.stopPropagation();
+        var sid3 = isec.getAttribute('data-section');
+        var idx3 = Array.prototype.indexOf.call(isec.querySelectorAll('img'), imgT);
+        openImgPop(sid3 + ':' + idx3, imgT, isec, sid3);
+        return;
+      }
+    }
     // 文字编辑
     var t = e.target.closest ? e.target.closest('[data-k]') : null;
     if (t && !t.isContentEditable) { e.preventDefault(); e.stopPropagation(); startEdit(t); }
@@ -450,6 +591,20 @@
       applyAll(); markDirty(); return;
     }
     if (act === 'hide') { snapshot(); cfgOf(sid).visible = false; applyAll(); markDirty(); toast('已隐藏该板块（顶栏「板块」可恢复）'); return; }
+    if (act === 'fs') {
+      var c0 = cfgOf(sid), cur = c0.fontSize || '';
+      openChoices(cx, cy, '「' + (BNAME[sid] || sid) + '」字号', [
+        ['默认（100%）', ''], ['紧凑（90%）', 0.9], ['偏大（110%）', 1.1], ['大（120%）', 1.2], ['特大（135%）', 1.35]
+      ], cur, function (v) { snapshot(); c0.fontSize = v === '' ? '' : +v; applyAll(); markDirty(); toast('字号已改（整块等比缩放）'); });
+      return;
+    }
+    if (act === 'ff') {
+      var c1 = cfgOf(sid), curf = c1.fontFamily || '';
+      openChoices(cx, cy, '「' + (BNAME[sid] || sid) + '」字体', [
+        ['默认（标题宋体 / 正文黑体）', ''], ['黑体 · 无衬线', 'sans'], ['宋体 · 衬线', 'serif'], ['楷体', 'kai'], ['圆体', 'round']
+      ], curf, function (v) { snapshot(); c1.fontFamily = v; applyAll(); markDirty(); toast('字体已改'); });
+      return;
+    }
     if (act === 'bg') {
       var c = cfgOf(sid);
       openPalette(cx, cy, '「' + (BNAME[sid] || sid) + '」背景色', PAL, c.bg || '', function (v) { snapshot(); c.bg = v; applyAll(); markDirty(); });
@@ -491,7 +646,7 @@
   /* ---------- 启动 ---------- */
   function buildChrome() {
     document.documentElement.classList.add('rce-on');
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=1'; document.head.appendChild(link);
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=2'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
     bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b><span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
       '<button type="button" data-rce="undo">撤销</button>' +

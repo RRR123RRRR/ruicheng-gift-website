@@ -238,6 +238,21 @@
     return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
   }
 
+  // 可视化编辑的价格 / 名称 / 图片覆盖（site.json → productOverrides）；每次调用都先还原原始值再套用
+  function applyOverrides() {
+    var OV = (window.RC_SITE && window.RC_SITE.productOverrides) || {};
+    for (var oi = 0; oi < data.products.length; oi++) {
+      var op = data.products[oi];
+      if (!op.__ov) op.__ov = { name: op.name, price: op.price, dealPrice: op.dealPrice, dealLabel: op.dealLabel, img: op.img };
+      var o = OV[op.id];
+      op.name = (o && o.name) ? o.name : op.__ov.name;
+      op.price = (o && o.price != null && o.price !== '') ? +o.price : op.__ov.price;
+      op.dealPrice = (o && o.dealPrice != null && o.dealPrice !== '') ? +o.dealPrice : op.__ov.dealPrice;
+      op.dealLabel = (o && o.dealLabel) ? o.dealLabel : op.__ov.dealLabel;
+      op.img = (o && o.img) ? o.img : op.__ov.img;
+    }
+  }
+  applyOverrides();
   var state = { cat: param('cat') || 'all', brand: param('brand') || 'all', q: '', sort: 'default', shown: PAGE };
   var HIDE = window.RC_HIDE || [];
   function isHidden(p) { return HIDE.length > 0 && HIDE.indexOf(p.id) >= 0; }
@@ -550,6 +565,8 @@
       if (e.key === 'Escape') closeModal();
     });
   }
+  // 可视化编辑用：改了价格 / 名称 / 图片覆盖后刷新列表
+  window.RC_CATALOG_REFRESH = function () { applyOverrides(); renderChips(); renderBrandChips(); render(); };
 })();
 
 /* ==========================================================================
@@ -567,6 +584,12 @@
   if (window.RC_HANDBOOK && window.RC_HANDBOOK.products) ps = ps.concat(window.RC_HANDBOOK.products);
   if (window.RC_BENYI && window.RC_BENYI.products) ps = ps.concat(window.RC_BENYI.products);
   if (!ps.length) return;
+  // 价格 / 名称覆盖（与产品列表一致）
+  var OVP = (window.RC_SITE && window.RC_SITE.productOverrides) || {};
+  for (var pi2 = 0; pi2 < ps.length; pi2++) {
+    var ov = OVP[ps[pi2].id];
+    if (ov) { if (ov.name) ps[pi2].name = ov.name; if (ov.dealPrice != null && ov.dealPrice !== '') ps[pi2].dealPrice = +ov.dealPrice; if (ov.price != null && ov.price !== '') ps[pi2].price = +ov.price; }
+  }
   var p = null;
   for (var i = 0; i < ps.length; i++) if (ps[i].id === id) { p = ps[i]; break; }
   if (!p) return;

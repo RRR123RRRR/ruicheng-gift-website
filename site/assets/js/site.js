@@ -53,6 +53,8 @@
       if (cfg.order != null) el.style.order = String(cfg.order);
       if (cfg.bg) el.style.background = cfg.bg;
       if (cfg.textColor) el.style.color = cfg.textColor;
+      el.style.zoom = cfg.fontSize ? String(cfg.fontSize) : '';
+      if (cfg.fontFamily) el.setAttribute('data-rce-font', cfg.fontFamily); else el.removeAttribute('data-rce-font');
     }
 
     // 4b. 隐藏子项
@@ -63,6 +65,16 @@
       for (var vi = 0; vi < its.length; vi++) {
         if (HI[vs].indexOf(vi) >= 0) its[vi].style.display = 'none';
       }
+    }
+
+    // 4c. 图片替换（imageOverrides: "sectionId:imgIndex" → 新地址）
+    var IMG = S.imageOverrides || {};
+    for (var ik in IMG) {
+      if (!IMG.hasOwnProperty(ik) || !IMG[ik]) continue;
+      var ip = String(ik).split(':'), isec = map[ip[0]];
+      if (!isec) continue;
+      var imgs = isec.querySelectorAll('img'), iel = imgs[+ip[1]];
+      if (iel) iel.src = IMG[ik];
     }
 
     // 5. 追加自定义区域

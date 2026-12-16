@@ -1333,3 +1333,10 @@ button { cursor: pointer; }
 @media (max-width: 700px) {
   .csec__gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
+
+
+/* ---------- 可视化编辑：板块字体（section[data-rce-font]） ---------- */
+section[data-rce-font="sans"], section[data-rce-font="sans"] * { font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif !important; }
+section[data-rce-font="serif"], section[data-rce-font="serif"] * { font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif !important; }
+section[data-rce-font="kai"], section[data-rce-font="kai"] * { font-family: "Kaiti SC", "STKaiti", "KaiTi", "FangSong", "Songti SC", serif !important; }
+section[data-rce-font="round"], section[data-rce-font="round"] * { font-family: "Yuanti SC", "YouYuan", "Quicksand", "PingFang SC", "Microsoft YaHei", sans-serif !important; }

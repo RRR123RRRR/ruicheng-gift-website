@@ -257,6 +257,7 @@
     site.hiddenProducts = site.hiddenProducts || [];
     site.customSections = site.customSections || [];
     site.sections = site.sections || [];
+    site.hiddenItems = site.hiddenItems || {}; site.productOverrides = site.productOverrides || {}; site.imageOverrides = site.imageOverrides || {};
     BUILTIN.forEach(function (b, i) {
       var found = null;
       site.sections.forEach(function (s) { if (s.id === b.id) found = s; });

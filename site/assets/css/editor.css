@@ -82,3 +82,27 @@ section[data-custom] > .rce-stool { display: flex; }
   .rce-stool { left: 4px; top: 4px; padding: 4px 5px; gap: 3px; }
   .rce-stool__name { display: none; }
 }
+
+/* 价格 / 字体 / 换图（可视化编辑增强） */
+.rce-choices { display: flex; flex-direction: column; gap: 6px; }
+.rce-choice { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid #E2D4B8; background: #fff; cursor: pointer; font-size: 13px; font-family: inherit; color: #3D342C; }
+.rce-choice:hover { border-color: #C8A15A; background: #FFFBF2; }
+.rce-choice.is-on { border-color: #C8A15A; background: #FFF3DC; font-weight: 600; color: #7C0D14; }
+.rce-pop input[type=text], .rce-pop input[type=number], .rce-pop select { width: 100%; border: 1px solid #E2D4B8; border-radius: 8px; padding: 7px 9px; font: 13px/1.4 inherit; margin-top: 4px; background: #fff; color: #231A14; }
+.rce-pop input:focus, .rce-pop select:focus { outline: none; border-color: #C8A15A; box-shadow: 0 0 0 3px rgba(200, 161, 90, .16); }
+.rce-fl { display: block; font-size: 12px; color: #7A6E60; margin-bottom: 8px; }
+.rce-2c { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rce-upload { display: block; font-size: 12px; color: #7A6E60; margin-bottom: 8px; }
+.rce-upload input { display: block; margin-top: 4px; font-size: 12px; max-width: 100%; }
+.rce-imgprev { border: 1px solid #E2D4B8; border-radius: 8px; overflow: hidden; background: #fff; margin-bottom: 10px; max-height: 130px; display: flex; justify-content: center; }
+.rce-imgprev img { max-width: 100%; max-height: 130px; object-fit: contain; }
+.rce-yen { position: absolute; left: 6px; top: 6px; z-index: 60; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(200, 161, 90, .85); background: rgba(200, 161, 90, .95); color: #3A2408; font-size: 14px; font-weight: 700; cursor: pointer; display: none; align-items: center; justify-content: center; padding: 0; font-family: inherit; }
+html.rce-on .rce-item:hover > .rce-yen { display: inline-flex; }
+.rce-yen:hover { background: #E7C27E; transform: scale(1.08); }
+html.rce-on main > section img { cursor: pointer; }
+html.rce-on main > section img:hover { outline: 3px solid rgba(200, 161, 90, .9); outline-offset: -3px; }
+
+/* 触屏 / 小屏：× 与 ¥ 常驻显示，方便点按 */
+@media (max-width: 900px) {
+  html.rce-on .rce-item > .rce-x, html.rce-on .rce-item > .rce-yen { display: inline-flex; }
+}
