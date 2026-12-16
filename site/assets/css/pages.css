@@ -751,3 +751,5 @@ body.page-wuyi .cat-card__body { padding-top: 10px; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html { overflow-x: clip; } /* clip 不会破坏 position: sticky（用 hidden 会让吸顶失效） */
 img, svg, video { max-width: 100%; height: auto; }
+
+.chip--more { border-style: dashed !important; color: var(--red) !important; background: #FFF8EC !important; }

@@ -233,6 +233,7 @@
 
   <script src="assets/data/products.js"></script>
   <script src="assets/data/wuyi.js"></script>
+  <script src="assets/data/nianhuo.js"></script>
   <script>
   /* 把「新欧科」组合礼品（318 款）并入「产品中心 · 全部产品」，作为「组合礼品」类目，下挂 8 个细分品类 */
   (function () {
@@ -252,7 +253,25 @@
     P.categories.unshift({ id: 'wy', name: '组合礼品', count: W.products.length });
     P.subcats = P.subcats || {};
     P.subcats['wy'] = (W.categories || []).map(function (c) { return { id: c.id, name: c.name, count: c.count }; });
+    P.subcatLabels = P.subcatLabels || {};
+    P.subcatLabels['wy'] = '组合礼品分类';
     P.updated = W.updated || P.updated;
+    /* —— 新欧科 2027 年货节报价表（年货礼盒）并入 —— */
+    var N = window.RC_NIANHUO;
+    if (N && N.products) {
+      N.products.forEach(function (p) { P.products.push(p); });
+      P.categories = P.categories.filter(function (c) { return c.id !== 'nh'; });
+      P.categories.unshift({ id: 'nh', name: '年货礼盒', count: N.products.length });
+      P.subcats = P.subcats || {};
+      P.subcats['nh'] = (N.categories || []).map(function (c) { return { id: c.id, name: c.name, count: c.count }; });
+      P.subcatLabels = P.subcatLabels || {};
+      P.subcatLabels['nh'] = '年货礼盒分类';
+      P.updated = N.updated || P.updated;
+    }
+    /* 品牌统计按实际商品去重（用于「当前货盘：N 个品牌」与品牌筛选） */
+    var bset = {}, blist = [];
+    P.products.forEach(function (p) { var b = p.brand || '其他'; if (!bset[b]) { bset[b] = 1; blist.push(b); } });
+    P.brands = blist;
   })();
   </script>
   <script src="assets/data/site.js"></script>

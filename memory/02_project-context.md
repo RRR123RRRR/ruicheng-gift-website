@@ -135,3 +135,8 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - products.html 合并 wuyi.js（category 'wy' 组合礼品 318，sub 8 细分类 → P.subcats）；main.js 新增 sub 细分 chips、价格区间 min/max 注入过滤、排序沿用 catSort；contact 预填加 RC_WUYI
 - index 品牌墙删 logo-01(腾讯) 剩 43；全站「勿一」→「新欧科」（892 处）；scripts 同步清理（注意 SRC 路径行不动）
 - CSS：.cat-price/.cat-subchips；html{overflow-x:clip}（body hidden 会破坏 sticky）；≤860px 输入 16px 防 iOS 缩放
+
+## 2026-12-16（八）：年货节报价表(.xls 87MB) → 产品中心「年货礼盒」526 款
+- .xls 无法直接取图：用 WPS COM Ket.Application 转 xlsx（FileFormat 51）到 scratch/nianhuo/nianhuo.xlsx，再 zip 读 xl/drawings 锚点行→media
+- extract_nianhuo.py：deal=特惠团购价、price=零售价；brand 取名称【xx】；8 细分类；526 款/502 图/4.6MB；洁丽雅表头是「礼盒名称/克重」
+- products.html 合并 RC_NIANHUO → 类目 nh「年货礼盒」+ subcats.nh + subcatLabels；main.js 品牌 chips 只显有货、前 14 + 展开更多；P.brands 合并去重（58 品牌）

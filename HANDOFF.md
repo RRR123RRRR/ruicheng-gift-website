@@ -97,3 +97,10 @@ cat AI_RULES.md              # 看规则
 - main.js：`state.sub / pmin / pmax`、`initPrice()` 注入价格区间到 `.cat-toolbar`、按价格过滤、清除/空态提示、contact 预填读 `RC_WUYI`
 - 首页品牌墙去掉腾讯 logo-01（43 个）；全站清理「勿一」字样
 - 兼容：`html{overflow-x:clip}`、≤860px 价格控件铺满且输入 16px；viewport 不设 maximum-scale，双指缩放可用
+
+
+## 年货礼盒（新欧科 2027 年货节报价表）— 2026-12-16
+
+- `.xls` 老格式 + 87MB 图片：**WPS COM (`Ket.Application`) 转 xlsx** 后按 drawing 锚点行号取图；`scripts/extract_nianhuo.py` 产出 `nianhuo.js|json` + `assets/nh/*.webp`（526 款，502 图）
+- `products.html` 内联合并 `RC_NIANHUO` → 类目 `nh`「年货礼盒」+ `subcats.nh` 8 细分类；`main.js` 品牌 chips 改为「仅有货 + 前 14 个 + 展开更多」
+- 数据源 xlsx 缓存：`%LOCALAPPDATA%\hermes\cache\scratch\nianhuo\nianhuo.xlsx`

@@ -255,7 +255,7 @@
     }
   }
   applyOverrides();
-  var state = { cat: param('cat') || 'all', sub: 'all', brand: param('brand') || 'all', q: '', sort: 'default', pmin: '', pmax: '', shown: PAGE };
+  var state = { cat: param('cat') || 'all', sub: 'all', brand: param('brand') || 'all', brandExpand: false, q: '', sort: 'default', pmin: '', pmax: '', shown: PAGE };
   var HIDE = window.RC_HIDE || [];
   function isHidden(p) { return HIDE.length > 0 && HIDE.indexOf(p.id) >= 0; }
   var visibleTotal = 0, catCounts = {};
@@ -345,7 +345,8 @@
       all++;
       if (p.sub) counts[p.sub] = (counts[p.sub] || 0) + 1;
     }
-    var html = '<span class="cat-subchips__label">组合礼品分类</span><button class="chip' + (state.sub === 'all' ? ' is-active' : '') + '" type="button" data-sub="all">全部<b>' + all + '</b></button>';
+    var lab = (data.subcatLabels && data.subcatLabels[state.cat]) || '细分分类';
+    var html = '<span class="cat-subchips__label">' + esc(lab) + '</span><button class="chip' + (state.sub === 'all' ? ' is-active' : '') + '" type="button" data-sub="all">全部<b>' + all + '</b></button>';
     for (var j = 0; j < subs.length; j++) {
       var sc = subs[j], n = counts[sc.id] || 0, off = n === 0 && state.sub !== sc.id;
       html += '<button class="chip' + (state.sub === sc.id ? ' is-active' : '') + (off ? ' is-zero' : '') + '" type="button" data-sub="' + esc(sc.id) + '"' + (off ? ' disabled' : '') + '>' + esc(sc.name) + '<b>' + n + '</b></button>';
@@ -359,12 +360,26 @@
     if (brandList.length <= 1) { brandBox.style.display = 'none'; if (brandBox.parentElement && brandBox.parentElement.classList.contains('cat-filters__row')) brandBox.parentElement.style.display = 'none'; return; }
     var f = facets();
     var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + f.brandAll + '</b></button>';
+    // 只显示当前类目/搜索下有商品的品牌；品牌较多时默认折叠为前 14 个（按数量降序）
+    var items = [];
     for (var i = 0; i < brandList.length; i++) {
-      var bn = brandList[i];
-      var n = f.brand[bn] || 0;
-      var off = n === 0 && state.brand !== bn;
-      html += '<button class="chip' + (state.brand === bn ? ' is-active' : '') + (off ? ' is-zero' : '') + '" type="button" data-brand="' + esc(bn) + '"' + (off ? ' disabled' : '') + '>' + esc(bn) + '<b>' + n + '</b></button>';
+      var bn = brandList[i], n = f.brand[bn] || 0;
+      if (n === 0 && state.brand !== bn) continue;
+      items.push([bn, n]);
     }
+    items.sort(function (a, b) { return b[1] - a[1]; });
+    var LIMIT = 14, more = 0;
+    if (!state.brandExpand && items.length > LIMIT) {
+      more = items.length - LIMIT;
+      var cur = state.brand !== 'all' ? items.filter(function (it) { return it[0] === state.brand; })[0] : null;
+      items = items.slice(0, LIMIT);
+      if (cur && !items.some(function (it) { return it[0] === cur[0]; })) items.push(cur);
+    }
+    for (var k = 0; k < items.length; k++) {
+      html += '<button class="chip' + (state.brand === items[k][0] ? ' is-active' : '') + '" type="button" data-brand="' + esc(items[k][0]) + '">' + esc(items[k][0]) + '<b>' + items[k][1] + '</b></button>';
+    }
+    if (more > 0) html += '<button class="chip chip--more" type="button" data-brand-more="1">展开更多品牌 +' + more + '</button>';
+    else if (state.brandExpand && items.length > LIMIT) html += '<button class="chip chip--more" type="button" data-brand-more="0">收起品牌</button>';
     brandBox.innerHTML = html;
   }
 
@@ -487,6 +502,8 @@
 
   if (brandBox) {
     brandBox.addEventListener('click', function (e) {
+      var mb = e.target.closest ? e.target.closest('[data-brand-more]') : null;
+      if (mb) { state.brandExpand = mb.getAttribute('data-brand-more') === '1'; renderBrandChips(); return; }
       var btn = e.target.closest ? e.target.closest('[data-brand]') : null;
       if (!btn) return;
       state.brand = btn.getAttribute('data-brand');
