@@ -26,3 +26,4 @@
 - 本一物 2027 新欧科礼盒系列上线：新增 `extract_benyi.py`、`build_benyi_pages.py`、`benyi.html`（25 款）、`case-benyi.html`（4 系列 25 图 + 价格图注）、`assets/benyi/`、`assets/cases/benyi/`；首页案例 2×2 4 卡、cases 3 入口、products/handbook banner、contact 预填支持 benyi；docs/10 增 6.6
 - 管理后台：新增 `/admin/`（登录/板块/文字/配色/商品/添加区域/保存发布）、`site.json|site.js`、`assets/js/site.js`；index 加 data-section(10)+data-k(31)；main.js 隐藏商品支持；docs/11 使用说明
 - 后台登录改账号密码（RR/qwe123，哈希校验）+ 令牌本机加密绑定；docs/11 同步
+- 产品筛选联动计数+空结果一键清除；后台红配金改版+未绑定令牌可进入+缓存版本号

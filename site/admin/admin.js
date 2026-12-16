@@ -46,7 +46,8 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { token: '', user: '', site: null, shaJson: '', shaJs: '', fields: [], prodData: {}, prodKey: 'benyi', prodLoaded: {} };
+  var state = { token: '', user: '', site: null, shaJson: '', shaJs: '', fields: [], prodData: {}, prodKey: 'benyi', prodLoaded: {}, bound: false };
+  var pendingSave = false;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -114,6 +115,25 @@
   var TOK_KEY = 'rc_admin_tok';
   var authCtx = { pass: '', remember: true };
 
+  // 授权配置（站点仓库内 admin-auth.json：密码哈希 + 用密码加密的发布令牌）——存在时只需账号密码即可登录
+  var authReady = null;
+  function loadAuth() {
+    if (authReady) return authReady;
+    authReady = fetch('../assets/data/admin-auth.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (j) {
+      if (j && j.hash) {
+        AUTH.user = j.user || AUTH.user;
+        AUTH.salt = j.salt || AUTH.salt;
+        AUTH.iters = j.iters || AUTH.iters;
+        AUTH.hash = j.hash;
+        AUTH.tsalt = j.tsalt || AUTH.tsalt;
+        AUTH.token = j.token || '';
+      }
+    }).catch(function () { });
+    return authReady;
+  }
+
   function subtleOk() { return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
   function toHex(buf) { var b = new Uint8Array(buf), out = '', i; for (i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2); return out; }
   function b64u(buf) { var b = new Uint8Array(buf), out = '', i; for (i = 0; i < b.length; i++) out += String.fromCharCode(b[i]); return btoa(out); }
@@ -154,6 +174,11 @@
   function enterApp() {
     $('login').hidden = true; $('app').hidden = false;
     $('who').textContent = '已登录：' + AUTH.user;
+    var ts = $('tokState');
+    if (ts) {
+      ts.textContent = state.bound ? '发布令牌已绑定' : '未绑定发布令牌（可先编辑，保存时绑定一次）';
+      ts.className = 'tok-state' + (state.bound ? ' is-on' : ' is-off');
+    }
     boot();
   }
   function doBind(token) {
@@ -166,10 +191,13 @@
       state.user = res.body.login;
       return encryptToken(token, authCtx.pass).then(function (packed) { storeSet(packed, authCtx.remember); });
     }).then(function () { return loadSite(); }).then(function () {
+      state.bound = true;
       $('login').hidden = true; $('app').hidden = false; $('who').textContent = '已登录：' + AUTH.user;
+      var ts = $('tokState'); if (ts) { ts.textContent = '发布令牌已绑定'; ts.className = 'tok-state is-on'; }
       if (boot._done) refreshAll(); else boot();
       $('bindMsg').textContent = ''; $('tokenInput').value = '';
       toast('令牌已绑定（加密保存在本机浏览器）', 'ok');
+      if (pendingSave) { pendingSave = false; doSave(); }
     }).catch(function (e) {
       $('bindMsg').textContent = e.message || '绑定失败';
     }).then(function () { $('bindBtn').disabled = false; });
@@ -177,18 +205,40 @@
   function doLogin() {
     var user = ($('userInput').value || '').trim(), pass = $('passInput').value || '';
     if (!user || !pass) { $('loginMsg').textContent = '请输入账户名和密码'; return; }
-    if (user.toUpperCase() !== AUTH.user) { $('loginMsg').textContent = '账户名或密码不正确'; return; }
+    if (user.toUpperCase() !== AUTH.user.toUpperCase()) { $('loginMsg').textContent = '账户名或密码不正确'; return; }
     $('loginBtn').disabled = true; $('loginMsg').textContent = '正在验证…';
     authCtx.pass = pass; authCtx.remember = $('rememberToken').checked;
-    checkPass(pass).then(function (ok) {
+    loadAuth().then(function () {
+      return checkPass(pass);
+    }).then(function (ok) {
       if (!ok) throw new Error('账户名或密码不正确');
       $('loginMsg').textContent = '';
-      return decryptToken(storeGet(), pass).then(function (token) {
-        if (!token) { showStep('bind'); $('loginBtn').disabled = false; return; }
+      // ① 优先用仓库内 admin-auth.json 里（密码加密的）发布令牌 —— 任何设备只输账号密码即可
+      var packedRepo = AUTH.token || '';
+      var packedLocal = storeGet();
+      return decryptToken(packedRepo || packedLocal, pass).then(function (token) {
+        if (!token) {
+          // 没有可用令牌：先让用户进后台（可编辑 / 预览），点「保存并发布」时再绑定一次令牌
+          state.token = ''; state.bound = false; state.user = 'RR';
+          return loadLocalSite().then(function () { $('loginBtn').disabled = false; enterApp(); });
+        }
         state.token = token;
+        state.bound = true;
         return api('/user').then(function (res) {
-          if (!res.ok) { storeClear(); showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '本机保存的令牌已失效，请重新绑定'; return; }
-          state.user = res.body.login;
+          if (!res.ok) {
+            storeClear();
+            state.bound = false;
+            if (packedRepo) {
+              // 仓库令牌失效：尝试本机缓存的
+              return decryptToken(packedLocal, pass).then(function (t2) {
+                if (t2) { state.token = t2; return api('/user').then(function (r2) { if (!r2.ok) { showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '发布令牌已失效，请重新绑定'; return; } state.user = r2.body.login; return loadSite().then(function () { $('loginBtn').disabled = false; enterApp(); }); }); }
+                showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '发布令牌已失效，请重新绑定';
+              });
+            }
+            showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '本机保存的令牌已失效，请重新绑定';
+            return;
+          }
+          state.user = res.body.login; state.bound = true;
           return loadSite().then(function () { $('loginBtn').disabled = false; enterApp(); });
         });
       });
@@ -219,6 +269,14 @@
       state.site = normalize(JSON.parse(f.text));
       return getFile(CFG.pathJs).then(function (j) { state.shaJs = j.sha; });
     });
+  }
+
+  // 未绑定令牌时：从站点读取只读配置（可先编辑 / 预览，保存时再绑定令牌）
+  function loadLocalSite() {
+    return fetch('../assets/data/site.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      state.shaJson = ''; state.shaJs = '';
+      state.site = normalize(j);
+    }).catch(function () { state.site = normalize({}); });
   }
 
   /* ---------------- 板块 ---------------- */
@@ -556,6 +614,12 @@
 
   /* ---------------- 保存并发布 ---------------- */
   function doSave() {
+    if (!state.token) {
+      pendingSave = true;
+      $('app').hidden = true; $('login').hidden = false; showStep('bind');
+      $('bindMsg').textContent = '保存并发布需要绑定一次发布令牌（绑定后自动继续保存）';
+      return;
+    }
     collectTexts();
     state.site.updated = today();
     BUILTIN.forEach(function (b) { var f = state.site.sections.filter(function (s) { return s.id === b.id; })[0]; if (f) delete f._dummy; });
@@ -608,6 +672,7 @@
     status('已载入：' + (state.site.sections.length) + ' 个板块、' + (state.site.customSections.length) + ' 个自定义区域、' + state.site.hiddenProducts.length + ' 个隐藏商品');
   }
 
+  loadAuth();
   $('loginBtn').addEventListener('click', doLogin);
   $('passInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
   $('userInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('passInput').focus(); });

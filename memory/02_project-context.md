@@ -98,3 +98,7 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 测试：本地 http.server + 浏览器 mock fetch 全流程通过；线上 /admin/ 200
 
 - 2026-12-16 后台登录改为账号密码：账户 RR / 密码 qwe123（PBKDF2-SHA256 120k 迭代存哈希，admin.js AUTH.hash）；GitHub 令牌首次在本机绑定一次，AES-GCM（密码派生密钥）加密存 localStorage/sessionStorage，不进仓库；顶栏加「更换令牌」
+
+- 2026-12-16 二次修复：
+  - 产品中心：类目/品牌 chips 改为联动计数（facet），0 数量置灰不可点；空结果给「清除类目/品牌/搜索/查看全部」按钮；卡片 img decoding=async、content-visibility:auto
+  - 管理后台：登录（RR/qwe123）直接进后台（未绑定令牌时只读配置预览 + 顶栏提示），点保存才要求绑一次令牌并自动续存；红配金重做 admin.css；admin.js/admin.css 加 ?v= 防缓存；支持仓库内 admin-auth.json 自动解锁（未写入，用户暂未授权 device flow）

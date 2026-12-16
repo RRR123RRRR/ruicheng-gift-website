@@ -710,3 +710,11 @@ body.p-modal-open { overflow: hidden; }
 .case-block__count { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 10px; letter-spacing: 0; }
 .text-link { color: var(--red); border-bottom: 1px solid rgba(142, 16, 24, .35); padding-bottom: 1px; }
 .text-link:hover { border-bottom-color: var(--red); }
+
+
+/* 类目 / 品牌联动筛选：数量为 0 的置灰不可点；空结果给一键清除 */
+.chip.is-zero { opacity: .36; cursor: not-allowed; }
+.chip[disabled] { pointer-events: none; }
+.catalog-empty__cond { color: var(--muted); font-size: 13px; }
+.catalog-empty__acts { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.cat-card { content-visibility: auto; contain-intrinsic-size: 360px; }

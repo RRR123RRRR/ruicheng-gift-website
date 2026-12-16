@@ -256,22 +256,57 @@
     brandCounts[bb]++;
   }
 
-  // 类目 chips（全部 + 各分类 + 数量）
+  // 搜索匹配（名称 / 品牌 / 型号 / 条码 / 规格 / 系列 / 颜色 / 类目名）
+  function catName(id) {
+    for (var i = 0; i < data.categories.length; i++) if (data.categories[i].id === id) return data.categories[i].name;
+    return id;
+  }
+  function matchesQ(p, q) {
+    var hay = (p.name + ' ' + p.brand + ' ' + p.model + ' ' + (p.barcode || '') + ' ' + p.size + ' ' + p.series + ' ' + p.color + ' ' + p.category + ' ' + catName(p.category)).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  // 联动数量（facet）：类目 chip 数量 = 当前品牌 & 搜索下该类的数量；品牌 chip 数量 = 当前类目 & 搜索下该品牌的数量
+  function facets() {
+    var q = state.q.trim().toLowerCase();
+    var r = { catAll: 0, cat: {}, brandAll: 0, brand: {}, total: 0 };
+    for (var i = 0; i < data.products.length; i++) {
+      var p = data.products[i];
+      if (isHidden(p)) continue;
+      if (q && !matchesQ(p, q)) continue;
+      r.total++;
+      var okBrand = (state.brand === 'all' || (p.brand || '其他') === state.brand);
+      var okCat = (state.cat === 'all' || p.category === state.cat);
+      if (okBrand) { r.catAll++; r.cat[p.category] = (r.cat[p.category] || 0) + 1; }
+      if (okCat) { var b = p.brand || '其他'; r.brandAll++; r.brand[b] = (r.brand[b] || 0) + 1; }
+    }
+    return r;
+  }
+
+  // 类目 chips（联动数量；当前品牌下没有的类目置灰不可点）
   function renderChips() {
     if (!chipsBox) return;
-    var html = '<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" type="button" data-cat="all">全部产品<b>' + visibleTotal + '</b></button>';
+    var f = facets();
+    var html = '<button class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" type="button" data-cat="all">全部产品<b>' + f.catAll + '</b></button>';
     for (var i = 0; i < data.categories.length; i++) {
       var c = data.categories[i];
-      html += '<button class="chip' + (state.cat === c.id ? ' is-active' : '') + '" type="button" data-cat="' + esc(c.id) + '">' + esc(c.name) + '<b>' + (catCounts[c.id] || 0) + '</b></button>';
+      var n = f.cat[c.id] || 0;
+      var off = n === 0 && state.cat !== c.id;
+      html += '<button class="chip' + (state.cat === c.id ? ' is-active' : '') + (off ? ' is-zero' : '') + '" type="button" data-cat="' + esc(c.id) + '"' + (off ? ' disabled' : '') + '>' + esc(c.name) + '<b>' + n + '</b></button>';
     }
     chipsBox.innerHTML = html;
   }
 
+  // 品牌 chips（联动数量；当前类目下没有的品牌置灰不可点）
   function renderBrandChips() {
     if (!brandBox) return;
-    var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + visibleTotal + '</b></button>';
+    var f = facets();
+    var html = '<button class="chip' + (state.brand === 'all' ? ' is-active' : '') + '" type="button" data-brand="all">全部品牌<b>' + f.brandAll + '</b></button>';
     for (var i = 0; i < brandList.length; i++) {
-      html += '<button class="chip' + (state.brand === brandList[i] ? ' is-active' : '') + '" type="button" data-brand="' + esc(brandList[i]) + '">' + esc(brandList[i]) + '<b>' + brandCounts[brandList[i]] + '</b></button>';
+      var bn = brandList[i];
+      var n = f.brand[bn] || 0;
+      var off = n === 0 && state.brand !== bn;
+      html += '<button class="chip' + (state.brand === bn ? ' is-active' : '') + (off ? ' is-zero' : '') + '" type="button" data-brand="' + esc(bn) + '"' + (off ? ' disabled' : '') + '>' + esc(bn) + '<b>' + n + '</b></button>';
     }
     brandBox.innerHTML = html;
   }
@@ -283,11 +318,8 @@
       var p = data.products[i];
       if (isHidden(p)) continue;
       if (state.cat !== 'all' && p.category !== state.cat) continue;
-      if (state.brand !== 'all' && p.brand !== state.brand) continue;
-      if (q) {
-        var hay = (p.name + ' ' + p.brand + ' ' + p.model + ' ' + p.barcode + ' ' + p.size + ' ' + p.series + ' ' + p.color + ' ' + p.category).toLowerCase();
-        if (hay.indexOf(q) === -1) continue;
-      }
+      if (state.brand !== 'all' && (p.brand || '其他') !== state.brand) continue;
+      if (q && !matchesQ(p, q)) continue;
       out.push(p);
     }
     function dp(p) { return p.dealPrice != null ? p.dealPrice : p.price; }
@@ -297,9 +329,36 @@
     return out;
   }
 
+  // 空结果：给出当前条件 + 一键清除
+  function emptyState() {
+    if (!emptyEl) return;
+    var cond = [];
+    if (state.cat !== 'all') cond.push('类目「' + esc(catName(state.cat)) + '」');
+    if (state.brand !== 'all') cond.push('品牌「' + esc(state.brand) + '」');
+    if (state.q.trim()) cond.push('搜索「' + esc(state.q.trim()) + '」');
+    var acts = '';
+    if (state.cat !== 'all') acts += '<button type="button" class="btn btn--line btn--sm" data-clear="cat">清除类目筛选</button>';
+    if (state.brand !== 'all') acts += '<button type="button" class="btn btn--line btn--sm" data-clear="brand">清除品牌筛选</button>';
+    if (state.q.trim()) acts += '<button type="button" class="btn btn--line btn--sm" data-clear="q">清除搜索</button>';
+    acts += '<button type="button" class="btn btn--primary btn--sm" data-clear="all">查看全部商品</button>';
+    emptyEl.innerHTML = '<strong>没有找到匹配的商品</strong>' + (cond.length ? '<br><span class="catalog-empty__cond">当前条件：' + cond.join(' + ') + '（该组合下没有货品，换个条件即可）</span>' : '') +
+      '<br><span class="catalog-empty__acts">' + acts + '</span>';
+  }
+  function clearFilter(kind) {
+    if (kind === 'cat' || kind === 'all') state.cat = 'all';
+    if (kind === 'brand' || kind === 'all') state.brand = 'all';
+    if (kind === 'q' || kind === 'all') {
+      state.q = '';
+      if (searchBox) searchBox.value = '';
+      if (searchWrap) searchWrap.classList.remove('has-value');
+    }
+    state.shown = PAGE;
+    renderChips(); renderBrandChips(); render();
+  }
+
   function card(p) {
     var img = p.img
-      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="520" height="520">'
+      ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="520" height="520">'
       : '<span class="cat-card__noimg">图片待补</span>';
     var spec = '';
     if (p.size) spec += '规格 ' + esc(p.size);
@@ -335,7 +394,7 @@
     for (var i = 0; i < slice.length; i++) html += card(slice[i]);
     grid.innerHTML = html;
     if (countEl) countEl.innerHTML = '共 <strong>' + list.length + '</strong> 件商品';
-    if (emptyEl) emptyEl.hidden = list.length !== 0;
+    if (emptyEl) { emptyEl.hidden = list.length !== 0; if (list.length === 0) emptyState(); }
     if (moreBtn) moreBtn.hidden = state.shown >= list.length;
     if (shownEl) {
       shownEl.textContent = list.length ? ('已显示 ' + slice.length + ' / ' + list.length + ' 件') : '';
@@ -357,6 +416,7 @@
       if (!btn) return;
       state.brand = btn.getAttribute('data-brand');
       state.shown = PAGE;
+      renderChips();
       renderBrandChips();
       render();
     });
@@ -369,6 +429,7 @@
       state.cat = btn.getAttribute('data-cat');
       state.shown = PAGE;
       renderChips();
+      renderBrandChips();
       render();
     });
   }
@@ -381,6 +442,8 @@
       timer = window.setTimeout(function () {
         state.q = searchBox.value;
         state.shown = PAGE;
+        renderChips();
+        renderBrandChips();
         render();
       }, 160);
     });
@@ -392,6 +455,8 @@
       if (searchWrap) searchWrap.classList.remove('has-value');
       state.q = '';
       state.shown = PAGE;
+      renderChips();
+      renderBrandChips();
       render();
       searchBox.focus();
     });
@@ -401,6 +466,12 @@
       state.sort = sortSel.value;
       state.shown = PAGE;
       render();
+    });
+  }
+  if (emptyEl) {
+    emptyEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-clear]') : null;
+      if (b) clearFilter(b.getAttribute('data-clear'));
     });
   }
   if (moreBtn) {
