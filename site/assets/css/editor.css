@@ -133,3 +133,6 @@ html.rce-on a { cursor: pointer; }
 .rce-hovchip { position: fixed; z-index: 2147483500; padding: 5px 10px; border-radius: 14px; background: #7C0D14; color: #F6E7C4; font-size: 12px; font-weight: 700; font-family: "PingFang SC","Microsoft YaHei",sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.28); border: 1px solid #C8A15A; white-space: nowrap; user-select: none; letter-spacing: .02em; }
 .rce-hovchip:hover { background: #A3141D; }
 html.rce-on .rce-ovd { outline: 1px dotted rgba(200,161,90,.5); outline-offset: 1px; }
+
+.rce-pagesel { height: 28px; border-radius: 14px; border: 1px solid rgba(200,161,90,.7); background: #5E090F; color: #F6E7C4; font-size: 12.5px; font-weight: 600; padding: 0 8px; font-family: inherit; cursor: pointer; margin-left: 6px; }
+.rce-pagesel option { color: #231A14; background: #fff; }

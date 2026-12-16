@@ -896,9 +896,15 @@
   /* ---------- 启动 ---------- */
   function buildChrome() {
     document.documentElement.classList.add('rce-on');
-    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=4'; document.head.appendChild(link);
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=5'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
-    bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b><span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
+    var PAGES = [['index.html', '首页'], ['about.html', '关于瑞呈'], ['products.html', '产品中心'], ['solutions.html', '行业解决方案'], ['customization.html', '定制服务'], ['cases.html', '客户案例'], ['handbook.html', '礼赠方案手册'], ['benyi.html', '本一物礼盒'], ['news.html', '新闻动态'], ['contact.html', '联系我们']];
+    var curPage = pageKey() || 'index.html';
+    bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b>' +
+      '<select class="rce-pagesel" id="rcePageNav" title="切换要编辑的页面（保持编辑模式）">' + PAGES.map(function (pg) {
+        return '<option value="' + pg[0] + '"' + (pg[0] === curPage ? ' selected' : '') + '>' + esc(pg[1]) + '</option>';
+      }).join('') + '</select>' +
+      '<span class="rce-bar__state" id="rceState">已载入</span><span class="rce-bar__sp"></span>' +
       '<button type="button" data-rce="undo">撤销</button>' +
       '<button type="button" data-rce="theme">配色</button>' +
       '<button type="button" data-rce="sections">板块</button>' +
@@ -908,6 +914,8 @@
     document.body.appendChild(bar);
     ['rcePal', 'rceTheme', 'rceSec'].forEach(function (id) { var d = document.createElement('div'); d.id = id; d.className = 'rce-pop'; document.body.appendChild(d); });
     var m = document.createElement('div'); m.id = 'rceModal'; m.className = 'rce-modal'; document.body.appendChild(m);
+    var pn = document.getElementById('rcePageNav');
+    if (pn) pn.onchange = function () { location.href = pn.value + '?edit=1'; };
     document.addEventListener('click', onDocClick, true);
     if (!document.querySelector('main > section[data-section]')) {
       $$('[data-rce="sections"],[data-rce="add"]').forEach(function (b) { b.style.display = 'none'; });
