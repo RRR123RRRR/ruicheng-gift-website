@@ -946,7 +946,7 @@
     document.documentElement.classList.add('rce-on');
     var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'assets/css/editor.css?v=6'; document.head.appendChild(link);
     var bar = document.createElement('div'); bar.className = 'rce-bar';
-    var PAGES = [['index.html', '首页'], ['about.html', '关于瑞呈'], ['products.html', '产品中心'], ['solutions.html', '行业解决方案'], ['customization.html', '定制服务'], ['cases.html', '客户案例'], ['handbook.html', '礼赠方案手册'], ['benyi.html', '本一物礼盒'], ['news.html', '新闻动态'], ['contact.html', '联系我们']];
+    var PAGES = [['index.html', '首页'], ['about.html', '关于瑞呈'], ['products.html', '产品中心'], ['solutions.html', '行业解决方案'], ['customization.html', '定制服务'], ['cases.html', '客户案例'], ['handbook.html', '礼赠方案手册'], ['benyi.html', '2027 礼盒系列'], ['news.html', '新闻动态'], ['contact.html', '联系我们']];
     var curPage = pageKey() || 'index.html';
     bar.innerHTML = '<span class="rce-bar__seal">瑞</span><b>可视化编辑</b>' +
       '<select class="rce-pagesel" id="rcePageNav" title="切换要编辑的页面（保持编辑模式）">' + PAGES.map(function (pg) {

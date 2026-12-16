@@ -40,7 +40,7 @@
     { name: '香槟金棕', v: { red: '#8A5326', 'red-deep': '#5F3818', 'red-dark': '#41240E', gold: '#CBA265', 'gold-light': '#EDD9B4', 'gold-deep': '#9B7742', ink: '#231A13', text: '#4A4038', muted: '#8D8378', bg: '#FBF7F0', 'bg-warm': '#F3EBDD', line: '#E7DCC9' } }
   ];
   var PROD_SETS = [
-    { key: 'benyi', name: '2027 本一物礼盒', url: SITE + 'assets/data/benyi.json' },
+    { key: 'benyi', name: '2027 礼盒系列', url: SITE + 'assets/data/benyi.json' },
     { key: 'handbook', name: '瑞呈礼 · 礼赠方案手册', url: SITE + 'assets/data/handbook.json' },
     { key: 'products', name: '全站货盘（富安娜 / 新欧科等）', url: SITE + 'assets/data/products.json' }
   ];

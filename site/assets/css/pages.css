@@ -702,7 +702,7 @@ body.p-modal-open { overflow: hidden; }
 }
 
 
-/* 2027 本一物礼盒：图注 / 计数 / 文字链接 */
+/* 2027 礼盒系列：图注 / 计数 / 文字链接 */
 .masonry__item figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; padding: 10px 12px 11px; background: #fff; border-top: 1px solid var(--line); }
 .masonry__item figcaption b { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.5; }
 .masonry__item figcaption span { flex: none; font-family: var(--font-serif); font-size: 12.5px; color: var(--red); white-space: nowrap; }

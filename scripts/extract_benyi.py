@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-「本一物」2027 新欧科礼盒系列 PPT 提取器（4 份 PPT → 产品中心 + 客户案例）
-  源目录：C:\\Users\\admin\\Desktop\\采购\\采购成本表\\12月销售表\\本一物
+「国风礼盒」2027 新欧科礼盒系列 PPT 提取器（4 份 PPT → 产品中心 + 客户案例）
+  源目录：C:\\Users\\admin\\Desktop\\采购\\采购成本表\\12月销售表\\国风礼盒
   输出：
     site/assets/benyi/by-*.webp          产品主图（≤900px，WebP q80）
     site/assets/data/benyi.json|benyi.js 产品数据（window.RC_BENYI，结构同 handbook.js）
@@ -20,7 +20,7 @@ SITE = os.path.join(ROOT, "site")
 A = os.path.join(SITE, "assets")
 OUT = os.path.join(A, "benyi")
 DATA = os.path.join(A, "data")
-DECK_DIR = r"C:\Users\admin\Desktop\采购\采购成本表\12月销售表\本一物"
+DECK_DIR = r"C:\Users\admin\Desktop\采购\采购成本表\12月销售表\国风礼盒"
 for d in (OUT, DATA, os.path.join(A, "cases", "benyi")):
     os.makedirs(d, exist_ok=True)
 
@@ -42,10 +42,10 @@ DECKS = [
      "slides": [7, 9, 12, 14, 16], "hero": 1,
      "intro": "二苏雅集系列线香商务礼：以香为媒介复刻宋代文人雅集，书法画框可单独陈列——「礼毕留物，雅韵长存」。5 款组合含葫芦香道、汝瓷茉莉香道、汝瓷花香道、葫芦香道（大盒）与钛杯香道。"},
 ]
-BRAND = "新欧科 · 本一物"
+BRAND = "新欧科"
 DECK_BRAND = "新欧科"
 PREFIX = {"yy": "by-yy", "pa": "by-pa", "ti": "by-ti", "es": "by-es"}
-META = {"key": "by", "note": "数据来自《本一物 2027 新欧科礼盒系列》4 份 PPT（平安喜乐 / 羊羊得亿 / 梅兰芳钛杯星澈 / 二苏雅集），由 scripts/extract_benyi.py 自动提取；团购价（集采价）为主价，全国统一零售价为划线原价。"}
+META = {"key": "by", "note": "数据来自《2027 新欧科礼盒系列》4 份 PPT（平安喜乐 / 羊羊得亿 / 梅兰芳钛杯星澈 / 二苏雅集），由 scripts/extract_benyi.py 自动提取；团购价（集采价）为主价，全国统一零售价为划线原价。"}
 
 
 def clean(t):
@@ -334,7 +334,7 @@ def main():
     products_sorted = sorted(all_products, key=lambda p: (["by-yy", "by-pa", "by-ti", "by-es"].index(p["category"]), p["id"]))
     data = {
         "updated": time.strftime("%Y-%m-%d"), "brand": BRAND, "brands": [BRAND], "brandName": DECK_BRAND,
-        "source": "本一物 2027 新欧科礼盒系列（4 份 PPT）",
+        "source": "2027 新欧科礼盒系列（4 份 PPT）",
         "note": META["note"], "categories": categories, "products": products_sorted,
     }
     json.dump(data, open(os.path.join(DATA, "benyi.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -342,10 +342,10 @@ def main():
         f.write("/* 自动生成：scripts/extract_benyi.py — 请勿手改 */\nwindow.RC_BENYI = ")
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
-    cdata = {"updated": time.strftime("%Y-%m-%d"), "title": "2027 新欧科 · 本一物国风礼盒系列",
-             "client": "新欧科 · 本一物", "tag": "国风礼盒 · 2027 新品",
-             "desc": "本一物 2027 新欧科礼盒系列：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼，四大系列 25 款组合礼盒，统一国风视觉与画心 / 腰封定制，覆盖节庆礼赠、商务往来与员工福利。",
-             "facts": [("合作品牌", "新欧科 · 本一物"), ("产品系列", "平安喜乐 / 羊羊得亿 / 梅兰芳钛杯 / 二苏雅集"), ("在售组合", "25 款礼盒（可定制内容物）"), ("价格区间", "¥143 – ¥523 / 套（团购价）")],
+    cdata = {"updated": time.strftime("%Y-%m-%d"), "title": "2027 新欧科国风礼盒系列",
+             "client": "新欧科", "tag": "国风礼盒 · 2027 新品",
+             "desc": "2027 新欧科礼盒系列：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼，四大系列 25 款组合礼盒，统一国风视觉与画心 / 腰封定制，覆盖节庆礼赠、商务往来与员工福利。",
+             "facts": [("合作品牌", "新欧科"), ("产品系列", "平安喜乐 / 羊羊得亿 / 梅兰芳钛杯 / 二苏雅集"), ("在售组合", "25 款礼盒（可定制内容物）"), ("价格区间", "¥143 – ¥523 / 套（团购价）")],
              "sections": [{"key": c["key"], "no": "%02d" % (i + 1), "title": c["title"], "desc": c["intro"],
                            "images": [g["src"] for g in c["images"]]} for i, c in enumerate(cases)],
              "cases": cases}

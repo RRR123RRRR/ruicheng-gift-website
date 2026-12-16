@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-生成「本一物 2027 新欧科礼盒」两个页面：
+生成「国风礼盒 2027 新欧科礼盒」两个页面：
   site/benyi.html       产品中心 · 2027 礼盒系列（复用 handbook.html 模板，数据 window.RC_BENYI）
-  site/case-benyi.html  客户案例 · 2027 新欧科本一物国风礼盒系列（4 大系列图廊，带名称与价格图注）
+  site/case-benyi.html  客户案例 · 2027 新欧科国风礼盒国风礼盒系列（4 大系列图廊，带名称与价格图注）
 依赖：先跑 scripts/extract_benyi.py 生成 benyi.json / benyi_cases.json / 图片
 用法：$PY scripts/build_benyi_pages.py
 """
@@ -32,10 +32,10 @@ def build_benyi():
     t = tpl
     t = re.sub(r'<meta name="description" content="[^"]*">',
                '<meta name="description" content="%s">' % esc(
-                   "2027 新欧科 · 本一物礼盒系列：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼，4 大系列 25 款国风礼盒，团购价 ¥143 起，支持内容物定制、画心腰封与 LOGO 定制。"),
+                   "2027 新欧科国风礼盒系列：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼，4 大系列 25 款国风礼盒，团购价 ¥143 起，支持内容物定制、画心腰封与 LOGO 定制。"),
                t, count=1)
     t = t.replace("<title>礼赠方案 · 瑞呈礼产品手册 - 深圳市瑞呈礼品有限公司</title>",
-                  "<title>2027 礼盒系列 · 本一物 - 深圳市瑞呈礼品有限公司</title>")
+                  "<title>2027 礼盒系列 - 深圳市瑞呈礼品有限公司</title>")
     old_hero = '''        <nav class="breadcrumb" aria-label="面包屑">
           <a href="index.html">首页</a><span>/</span><span aria-current="page">礼赠方案</span>
         </nav>
@@ -43,20 +43,20 @@ def build_benyi():
         <h1>礼赠方案 · 瑞呈礼产品手册</h1>
         <p>节庆礼盒、商务伴手礼、办公用品、保险行销、高校文创、员工福利…… 122 款瑞呈礼自研礼赠方案，支持 LOGO 定制、专属包装与组合搭配。</p>'''
     new_hero = '''        <nav class="breadcrumb" aria-label="面包屑">
-          <a href="index.html">首页</a><span>/</span><a href="products.html">产品中心</a><span>/</span><span aria-current="page">2027 本一物礼盒</span>
+          <a href="index.html">首页</a><span>/</span><a href="products.html">产品中心</a><span>/</span><span aria-current="page">2027 礼盒系列</span>
         </nav>
         <span class="eyebrow">2027 NEW COLLECTION</span>
-        <h1>2027 礼盒系列 · 本一物</h1>
-        <p>新欧科 · 本一物 2027 国风礼盒：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼—— 4 大系列 25 款，团购价 ¥143 起，支持内容物定制、画心 / 腰封与 LOGO 定制。</p>'''
+        <h1>2027 礼盒系列</h1>
+        <p>新欧科 2027 国风礼盒：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼—— 4 大系列 25 款，团购价 ¥143 起，支持内容物定制、画心 / 腰封与 LOGO 定制。</p>'''
     assert old_hero in t
     t = t.replace(old_hero, new_hero)
     t = t.replace('placeholder="搜索方案 / 产品，如：开门红、保温杯、GX-001、国风"',
                   'placeholder="搜索礼盒 / 系列，如：平安喜乐、焖壶、钛杯、二苏雅集"')
-    t = t.replace('<span id="catUpdated">当前货盘：富安娜家纺</span>', '<span id="catUpdated">当前货盘：新欧科 · 本一物</span>')
+    t = t.replace('<span id="catUpdated">当前货盘：富安娜家纺</span>', '<span id="catUpdated">当前货盘：新欧科</span>')
     # 顶部入口条
     banner = '''    <div class="container">
       <div class="hb-banner" style="margin-top: 28px;">
-        <span><strong>2027 新欧科 · 本一物礼盒系列</strong>：平安喜乐 / 羊羊得亿 / 梅兰芳钛杯星澈 / 二苏雅集，25 款整盒方案；点击卡片可查看礼盒配置、尺寸与团购价。</span>
+        <span><strong>2027 新欧科国风礼盒系列</strong>：平安喜乐 / 羊羊得亿 / 梅兰芳钛杯星澈 / 二苏雅集，25 款整盒方案；点击卡片可查看礼盒配置、尺寸与团购价。</span>
         <span style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a class="btn btn--line btn--sm" href="handbook.html">礼赠方案手册 122 款</a>
           <a class="btn btn--line btn--sm" href="products.html">全站货盘</a>
@@ -69,15 +69,15 @@ def build_benyi():
     t = t.replace('    <section class="section catalog">', banner + '    <section class="section catalog">', 1)
     # 底部说明
     t = re.sub(r'<p class="filter-note"[^>]*>.*?</p>',
-               '<p class="filter-note" style="margin-top: 28px; text-align: center;">以上内容来自《本一物 2027 新欧科礼盒系列》4 份产品 PPT（自动提取）。团购价 / 集采价为企业集采参考价，全国统一零售价（或销售价）为划线原价；LOGO 定制、专属画心 / 腰封与内容物调整可按预算另行配置。</p>',
+               '<p class="filter-note" style="margin-top: 28px; text-align: center;">以上内容来自《2027 新欧科礼盒系列》4 份产品 PPT（自动提取）。团购价 / 集采价为企业集采参考价，全国统一零售价（或销售价）为划线原价；LOGO 定制、专属画心 / 腰封与内容物调整可按预算另行配置。</p>',
                t, count=1, flags=re.S)
     # 数据脚本
     t = t.replace('<script src="assets/data/handbook.js"></script>\n  <script>window.RC_PRODUCTS = window.RC_HANDBOOK;</script>',
                   '<script src="assets/data/benyi.js"></script>\n  <script>window.RC_PRODUCTS = window.RC_BENYI;</script>')
     # 页脚加链接
-    if '<li><a href="benyi.html">2027 本一物礼盒</a></li>' not in t:
+    if '<li><a href="benyi.html">2027 礼盒系列</a></li>' not in t:
         t = t.replace('<li><a href="handbook.html">礼赠方案手册</a></li>',
-                      '<li><a href="handbook.html">礼赠方案手册</a></li>\n            <li><a href="benyi.html">2027 本一物礼盒</a></li>', 1)
+                      '<li><a href="handbook.html">礼赠方案手册</a></li>\n            <li><a href="benyi.html">2027 礼盒系列</a></li>', 1)
     out = os.path.join(SITE, "benyi.html")
     open(out, "w", encoding="utf-8").write(t)
     print("built benyi.html", len(t), "bytes")
