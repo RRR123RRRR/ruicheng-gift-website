@@ -483,6 +483,7 @@
   var ps = [];
   if (window.RC_PRODUCTS && window.RC_PRODUCTS.products) ps = ps.concat(window.RC_PRODUCTS.products);
   if (window.RC_HANDBOOK && window.RC_HANDBOOK.products) ps = ps.concat(window.RC_HANDBOOK.products);
+  if (window.RC_BENYI && window.RC_BENYI.products) ps = ps.concat(window.RC_BENYI.products);
   if (!ps.length) return;
   var p = null;
   for (var i = 0; i < ps.length; i++) if (ps[i].id === id) { p = ps[i]; break; }

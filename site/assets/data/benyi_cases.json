@@ -1,0 +1,280 @@
+{
+ "updated": "2026-12-16",
+ "title": "2027 新欧科 · 本一物国风礼盒系列",
+ "client": "新欧科 · 本一物",
+ "tag": "国风礼盒 · 2027 新品",
+ "desc": "本一物 2027 新欧科礼盒系列：平安喜乐、羊羊得亿、梅兰芳钛杯与星澈钛葫芦、二苏雅集线香商务礼，四大系列 25 款组合礼盒，统一国风视觉与画心 / 腰封定制，覆盖节庆礼赠、商务往来与员工福利。",
+ "facts": [
+  [
+   "合作品牌",
+   "新欧科 · 本一物"
+  ],
+  [
+   "产品系列",
+   "平安喜乐 / 羊羊得亿 / 梅兰芳钛杯 / 二苏雅集"
+  ],
+  [
+   "在售组合",
+   "25 款礼盒（可定制内容物）"
+  ],
+  [
+   "价格区间",
+   "¥143 – ¥523 / 套（团购价）"
+  ]
+ ],
+ "sections": [
+  {
+   "key": "yy",
+   "no": "01",
+   "title": "羊羊得亿系列",
+   "desc": "2027 新欧科羊羊得亿系列国风礼盒，以「吉羊纳福」为主题：285×285×140mm 方形礼盒，配皮提手、实木装饰画框与腰封；6 款组合覆盖焖茶壶茶香、焖壶花茶、冰裂葫芦茶具、纯钛杯茶香道与汝瓷茶香道，可按预算定制内容物。",
+   "images": [
+    "assets/cases/benyi/by-yy-01.webp",
+    "assets/cases/benyi/by-yy-02.webp",
+    "assets/cases/benyi/by-yy-03.webp",
+    "assets/cases/benyi/by-yy-04.webp",
+    "assets/cases/benyi/by-yy-05.webp",
+    "assets/cases/benyi/by-yy-06.webp"
+   ]
+  },
+  {
+   "key": "pa",
+   "no": "02",
+   "title": "平安喜乐系列",
+   "desc": "平安喜乐系列 350×275×135mm 礼盒（富贵金 / 如意红两色），通版平安喜乐画心，可增配透明吉羊画心或选配插画吉羊画心；8 款组合从焖壶陈皮茶、冰裂葫芦到纯钛杯与滋补四拼，覆盖员工福利与节庆礼赠。",
+   "images": [
+    "assets/cases/benyi/by-pa-01.webp",
+    "assets/cases/benyi/by-pa-02.webp",
+    "assets/cases/benyi/by-pa-03.webp",
+    "assets/cases/benyi/by-pa-04.webp",
+    "assets/cases/benyi/by-pa-05.webp",
+    "assets/cases/benyi/by-pa-06.webp",
+    "assets/cases/benyi/by-pa-07.webp",
+    "assets/cases/benyi/by-pa-08.webp"
+   ]
+  },
+  {
+   "key": "ti",
+   "no": "03",
+   "title": "梅兰芳 · 钛杯与星澈钛葫芦",
+   "desc": "梅兰芳联名钛杯与星澈钛葫芦礼盒：580ml 纯钛杯（黑色 / 金色 / 钛本色）与 180ml 钛葫芦（钛蓝 / 钛紫 / 钛黑）共 6 款，配磁吸杯盖、滤网、亚克力盒与毛毡手提袋。",
+   "images": [
+    "assets/cases/benyi/by-ti-01.webp",
+    "assets/cases/benyi/by-ti-02.webp",
+    "assets/cases/benyi/by-ti-03.webp",
+    "assets/cases/benyi/by-ti-04.webp",
+    "assets/cases/benyi/by-ti-05.webp",
+    "assets/cases/benyi/by-ti-06.webp"
+   ]
+  },
+  {
+   "key": "es",
+   "no": "04",
+   "title": "二苏雅集系列",
+   "desc": "二苏雅集系列线香商务礼：以香为媒介复刻宋代文人雅集，书法画框可单独陈列——「礼毕留物，雅韵长存」。5 款组合含葫芦香道、汝瓷茉莉香道、汝瓷花香道、葫芦香道（大盒）与钛杯香道。",
+   "images": [
+    "assets/cases/benyi/by-es-01.webp",
+    "assets/cases/benyi/by-es-02.webp",
+    "assets/cases/benyi/by-es-03.webp",
+    "assets/cases/benyi/by-es-04.webp",
+    "assets/cases/benyi/by-es-05.webp"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "key": "yy",
+   "cat": "by-yy",
+   "title": "羊羊得亿系列",
+   "catName": "羊羊得亿 · 国风礼",
+   "intro": "2027 新欧科羊羊得亿系列国风礼盒，以「吉羊纳福」为主题：285×285×140mm 方形礼盒，配皮提手、实木装饰画框与腰封；6 款组合覆盖焖茶壶茶香、焖壶花茶、冰裂葫芦茶具、纯钛杯茶香道与汝瓷茶香道，可按预算定制内容物。",
+   "hero": "assets/cases/benyi/hero-yy.webp",
+   "images": [
+    {
+     "src": "assets/cases/benyi/by-yy-01.webp",
+     "name": "吉羊纳福 · 焖壶+茶香",
+     "deal": 177,
+     "orig": 319
+    },
+    {
+     "src": "assets/cases/benyi/by-yy-02.webp",
+     "name": "吉羊纳福 · 焖壶+花茶",
+     "deal": 168,
+     "orig": 319
+    },
+    {
+     "src": "assets/cases/benyi/by-yy-03.webp",
+     "name": "吉羊纳福 · 冰裂葫芦茶香道",
+     "deal": 209,
+     "orig": 365
+    },
+    {
+     "src": "assets/cases/benyi/by-yy-04.webp",
+     "name": "吉羊纳福 · 钛杯滋补+茶",
+     "deal": 199,
+     "orig": 349
+    },
+    {
+     "src": "assets/cases/benyi/by-yy-05.webp",
+     "name": "吉羊纳福 · 钛杯茶香道",
+     "deal": 299,
+     "orig": 339
+    },
+    {
+     "src": "assets/cases/benyi/by-yy-06.webp",
+     "name": "吉羊纳福 · 汝瓷茶香道",
+     "deal": 158,
+     "orig": 299
+    }
+   ],
+   "count": 6
+  },
+  {
+   "key": "pa",
+   "cat": "by-pa",
+   "title": "平安喜乐系列",
+   "catName": "平安喜乐系列",
+   "intro": "平安喜乐系列 350×275×135mm 礼盒（富贵金 / 如意红两色），通版平安喜乐画心，可增配透明吉羊画心或选配插画吉羊画心；8 款组合从焖壶陈皮茶、冰裂葫芦到纯钛杯与滋补四拼，覆盖员工福利与节庆礼赠。",
+   "hero": "assets/cases/benyi/hero-pa.webp",
+   "images": [
+    {
+     "src": "assets/cases/benyi/by-pa-01.webp",
+     "name": "平安喜乐 · 焖壶+陈皮+2茶",
+     "deal": 220,
+     "orig": 388
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-02.webp",
+     "name": "平安喜乐 · 冰裂葫芦+2八马",
+     "deal": 239,
+     "orig": 418
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-03.webp",
+     "name": "平安喜乐 · 冰裂葫芦+花茶套装",
+     "deal": 206,
+     "orig": 360
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-04.webp",
+     "name": "平安喜乐 · 大小钛杯+茶香套装+葫芦挂件",
+     "deal": 225,
+     "orig": 396
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-05.webp",
+     "name": "平安喜乐 · 纯钛杯+2滋补+葫芦挂件",
+     "deal": 297,
+     "orig": 549
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-06.webp",
+     "name": "平安喜乐 · 纯钛杯+大西洋参",
+     "deal": 374,
+     "orig": 656
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-07.webp",
+     "name": "平安喜乐 · 滋补4拼+香道",
+     "deal": 198,
+     "orig": 358
+    },
+    {
+     "src": "assets/cases/benyi/by-pa-08.webp",
+     "name": "平安喜乐 · 滋补4拼+葫芦挂饰",
+     "deal": 198,
+     "orig": 358
+    }
+   ],
+   "count": 8
+  },
+  {
+   "key": "ti",
+   "cat": "by-ti",
+   "title": "梅兰芳 · 钛杯与星澈钛葫芦",
+   "catName": "梅兰芳 · 钛杯星澈",
+   "intro": "梅兰芳联名钛杯与星澈钛葫芦礼盒：580ml 纯钛杯（黑色 / 金色 / 钛本色）与 180ml 钛葫芦（钛蓝 / 钛紫 / 钛黑）共 6 款，配磁吸杯盖、滤网、亚克力盒与毛毡手提袋。",
+   "hero": "assets/cases/benyi/hero-ti.webp",
+   "images": [
+    {
+     "src": "assets/cases/benyi/by-ti-01.webp",
+     "name": "梅兰芳 · 钛杯系列（黑色）",
+     "deal": 522,
+     "orig": 830
+    },
+    {
+     "src": "assets/cases/benyi/by-ti-02.webp",
+     "name": "梅兰芳 · 钛杯系列（金色）",
+     "deal": 523,
+     "orig": 830
+    },
+    {
+     "src": "assets/cases/benyi/by-ti-03.webp",
+     "name": "梅兰芳 · 钛杯系列（钛本色）",
+     "deal": 523,
+     "orig": 830
+    },
+    {
+     "src": "assets/cases/benyi/by-ti-04.webp",
+     "name": "梅兰芳 · 星澈钛葫芦礼盒（钛蓝）",
+     "deal": 523,
+     "orig": 830
+    },
+    {
+     "src": "assets/cases/benyi/by-ti-05.webp",
+     "name": "梅兰芳 · 星澈钛葫芦礼盒（钛紫）",
+     "deal": 523,
+     "orig": 830
+    },
+    {
+     "src": "assets/cases/benyi/by-ti-06.webp",
+     "name": "梅兰芳 · 星澈钛葫芦礼盒（钛黑）",
+     "deal": 523,
+     "orig": 830
+    }
+   ],
+   "count": 6
+  },
+  {
+   "key": "es",
+   "cat": "by-es",
+   "title": "二苏雅集系列",
+   "catName": "二苏雅集 · 线香烟道",
+   "intro": "二苏雅集系列线香商务礼：以香为媒介复刻宋代文人雅集，书法画框可单独陈列——「礼毕留物，雅韵长存」。5 款组合含葫芦香道、汝瓷茉莉香道、汝瓷花香道、葫芦香道（大盒）与钛杯香道。",
+   "hero": "assets/cases/benyi/hero-es.webp",
+   "images": [
+    {
+     "src": "assets/cases/benyi/by-es-01.webp",
+     "name": "二苏雅集 · 葫芦香道（小盒）",
+     "deal": 143,
+     "orig": 296
+    },
+    {
+     "src": "assets/cases/benyi/by-es-02.webp",
+     "name": "二苏雅集 · 汝瓷茉莉香道",
+     "deal": 159,
+     "orig": 318
+    },
+    {
+     "src": "assets/cases/benyi/by-es-03.webp",
+     "name": "二苏雅集 · 汝瓷花香道",
+     "deal": 193,
+     "orig": 378
+    },
+    {
+     "src": "assets/cases/benyi/by-es-04.webp",
+     "name": "二苏雅集 · 葫芦香道（大盒）",
+     "deal": 194,
+     "orig": 378
+    },
+    {
+     "src": "assets/cases/benyi/by-es-05.webp",
+     "name": "二苏雅集 · 钛杯香道",
+     "deal": 234,
+     "orig": 458
+    }
+   ],
+   "count": 5
+  }
+ ]
+}

@@ -23,3 +23,4 @@
 - 新欧科杯壶表上架：新增 `scripts/import_cups.py`（3 sheet、合并单元格展开、组图共用、单价格列→团购价），导入 389 款（钛杯36/保温杯246/玻璃杯107）→ 总 1653 款/13 品牌/1627 图；docs/10、README、HANDOFF、scripts/README 同步
 - 产品手册 PPT 上线：新增 `scripts/extract_handbook.py`（122 方案/10 类/4 案例/44 logo，875MB→5MB 高品质 WebP）；新增 `handbook.html`；重写 `cases.html`（真实案例）；首页加合作品牌 logo 墙、真实案例、手册入口；关于页简介更新；docs/10、README、HANDOFF、AI_RULES、scripts/README 同步
 - 合作品牌墙改彩色静态网格（不滚动）+ 12 个细线 logo 修复；新增 `case-fude.html`/`case-cuhk.html` 案例详情页（36 图 1.8MB WebP，瀑布流+项目概览+翻页）；`cases.html` 改 2 入口；新增 `scripts/extract_cases.py`、`build_case_pages.py`、`brand_logo_fix.py`、`enhance_logos.py`；docs/10 增 6.4/6.5
+- 本一物 2027 新欧科礼盒系列上线：新增 `extract_benyi.py`、`build_benyi_pages.py`、`benyi.html`（25 款）、`case-benyi.html`（4 系列 25 图 + 价格图注）、`assets/benyi/`、`assets/cases/benyi/`；首页案例 2×2 4 卡、cases 3 入口、products/handbook banner、contact 预填支持 benyi；docs/10 增 6.6

@@ -68,6 +68,7 @@
 - **JS**：`site/assets/js/main.js` 是唯一脚本，IIFE 包裹，`'use strict'`，ES5 风格（`var`、无箭头函数）以兼容旧版微信 X5；功能按编号注释分块，新增功能往对应块加；事件用 `addEventListener`，滚动监听 `{ passive: true }`。
 - **产品数据**：`site/products.html` 由 `site/assets/data/products.js`（`window.RC_PRODUCTS`）驱动渲染，数据由 `scripts/import_excel.py`（富安娜：`import_fulanna.py`）从客户 Excel 生成，**不要手改 products.js**；导入规则见 `docs/09_产品数据导入.md`、上架流程见 `docs/10_货盘上架流程.md`。`price`=原销售价（划线小字），`dealPrice`=团购价（表格「价格」列，客户指定主展示）；挂网链接/备注/店铺不导入。数据由 `scripts/import_excel.py --config scripts/configs/<brand>.json` 生成，新品牌只加 config 不改代码（见 `docs/10_货盘上架流程.md`）。
 - **图片**：静态占位素材在 `assets/img/*.svg`；产品实拍图在 `assets/products/*.webp`（≤520px）；礼赠方案图 `assets/handbook/*.webp`（≤900px）、案例图 `assets/cases/`（≤1200px）、合作品牌 logo `assets/brands/`（≤200px）。新图片加 `width` `height` 与 `loading="lazy"`（首屏/跑马灯图用 eager）。
+- **本一物礼盒**：`benyi.html` 复用 main.js（数据 `benyi.js` → `RC_BENYI`，价格 `dealPrice`+`dealLabel`，`price` 为划线原价）；`case-benyi.html` 由 `build_benyi_pages.py` 生成，图注含名称与价格。改内容改 `scripts/extract_benyi.py` 的 DECKS 配置后重跑，勿手改。
 - **案例页**：`cases.html` 为 2 个入口；详情页 `case-fude.html` / `case-cuhk.html` 由 `scripts/extract_cases.py` + `scripts/build_case_pages.py` 从 `cases.json` 生成，勿手改（改配置后重跑）；图廊用 CSS 多列 `.masonry`，点击新窗口看原图。
 - **合作品牌**：首页 `#partners` 为静态彩色网格（严禁加灰度/滚动动画）；细线 logo 见 `scripts/brand_logo_fix.py`。
 - **礼赠方案页**：`site/handbook.html` 复用 products 页交互，数据源 `assets/data/handbook.js`（`window.RC_HANDBOOK`，脚本 `scripts/extract_handbook.py` 生成）；手册无价格，卡片显示「详询」。首页品牌墙与 `handbook_meta.json` 的 `brands` 一一对应。

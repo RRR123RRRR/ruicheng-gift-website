@@ -2,7 +2,7 @@
 
 ## 一句话状态
 
-官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入 13 品牌 1653 款货盘**；**新增礼赠方案页 122 款**（来自《瑞呈礼品产品手册》PPT，10 个类目）+ **成功案例 4 个真实项目** + **首页合作品牌 logo 墙 44 个**；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
+官网**已上线并稳定运行**：https://rrr123rrrr.github.io/ruicheng-gift-website/ （GitHub Pages，电脑关机也可访问）；框架 8 页 + 404；**产品中心已接入 13 品牌 1653 款货盘**；**新增 2027 本一物礼盒 25 款**；**新增礼赠方案页 122 款**（来自《瑞呈礼品产品手册》PPT，10 个类目）+ **成功案例 4 个真实项目** + **首页合作品牌 logo 墙 44 个**；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website；其它版块仍为占位；仓库：https://github.com/RRR123RRRR/ruicheng-gift-website
 
 ---
 

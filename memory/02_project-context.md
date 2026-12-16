@@ -83,3 +83,9 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 案例：`scripts/extract_cases.py`（9s）→ 36 张 WebP（1.8MB）+ `assets/data/cases.json`；`scripts/build_case_pages.py` 生成 `case-fude.html`（8 图）/`case-cuhk.html`（3 子项 26 图，锚点 #apec #pin #8th）
 - cases.html 改为 2 个入口；首页 3 张案例卡 → case-fude.html / case-cuhk.html#apec / #8th
 - 坑：build_case_pages 模板曾把 cases.html `<main>` 前的旧 page-hero 带进详情页（出现双红区+占位文案），已在脚本内正则剔除；浏览器截图会缓存旧 logo 图，验证要 `Network.setCacheDisabled` + 给图片 URL 加版本号
+
+## 2026-12-16：本一物 2027 新欧科礼盒系列上线
+- 源：`C:\Users\admin\Desktop\采购\采购成本表\12月销售表\本一物` 4 份 PPT（羊羊得亿 / 平安喜乐 / 梅兰芳钛杯星澈 / 二苏雅集，共 234MB）
+- `scripts/extract_benyi.py`（12s）→ 25 款（6/8/6/5），带团购价（或集采价）+ 全国统一零售价，¥143–¥523；图片 1.9MB 主图 + 2.7MB 案例图
+- 页面：`benyi.html`（产品中心，RC_BENYI）+ `case-benyi.html`（客户案例，4 系列锚点 + 图注价格）；首页案例区 3→4 卡改 2×2；cases.html 3 入口
+- 细节：平安喜乐/钛杯海报右侧有品牌色块/留白 → 卡片图裁 64.5%/50%；案例图廊平安喜乐也裁 64.5%；二苏雅集葫芦香道重名 → 小盒/大盒

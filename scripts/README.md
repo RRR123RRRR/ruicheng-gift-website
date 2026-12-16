@@ -12,6 +12,8 @@
 | `build_case_pages.py` | 由 cases.json + cases.html 模板生成 `case-fude.html`、`case-cuhk.html` | `"$PY" scripts/build_case_pages.py` |
 | `brand_logo_fix.py` | 修复 12 个过淡的细线合作品牌 logo（深棕墨色 + 加粗 1px），在 extract_handbook.py 之后跑一次 | `"$PY" scripts/brand_logo_fix.py` |
 | `enhance_logos.py` | logo 亮度分位数压暗（旧方案，参考用） | `"$PY" scripts/enhance_logos.py` |
+| `extract_benyi.py` | 本一物 4 份 PPT → 25 款礼盒（benyi.js/json + 产品主图 + 案例图廊） | `"$PY" scripts/extract_benyi.py` |
+| `build_benyi_pages.py` | 生成 `benyi.html`（产品中心）与 `case-benyi.html`（客户案例） | `"$PY" scripts/build_benyi_pages.py` |
 | `extract_ppt.py` | PPT/PPTX 产品目录提取：逐页标题+文字+导出图片，写 `slides.json` | `"$PY" scripts/extract_ppt.py "xxx.pptx"` |
 
 运行环境（openpyxl + Pillow + python-pptx）：
