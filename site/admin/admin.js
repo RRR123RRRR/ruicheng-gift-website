@@ -103,28 +103,98 @@
     });
   }
 
-  /* ---------------- 登录 ---------------- */
-  function doLogin(token, remember) {
-    state.token = String(token || '').trim();
-    if (!state.token) { $('loginMsg').textContent = '请先粘贴 GitHub 令牌'; return; }
-    $('loginBtn').disabled = true; $('loginMsg').textContent = '正在验证令牌…';
+  /* ---------------- 账号密码登录 + 令牌加密 ----------------
+     账户：RR；密码只存 PBKDF2-SHA256 哈希（不可逆）。
+     发布用的 GitHub 令牌：首次在本机绑定一次，用密码派生的 AES-GCM 密钥加密后存本机浏览器（不上传仓库）。 */
+  var AUTH = {
+    user: 'RR', salt: 'ruicheng-admin-v1', iters: 120000,
+    hash: '8dea35b17fe5e21d6f3a44232425b8d07bd6ceb4cf23fe6a5fef56c56a96b9ef',
+    tsalt: 'ruicheng-token-v1'
+  };
+  var TOK_KEY = 'rc_admin_tok';
+  var authCtx = { pass: '', remember: true };
+
+  function subtleOk() { return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
+  function toHex(buf) { var b = new Uint8Array(buf), out = '', i; for (i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2); return out; }
+  function b64u(buf) { var b = new Uint8Array(buf), out = '', i; for (i = 0; i < b.length; i++) out += String.fromCharCode(b[i]); return btoa(out); }
+  function unb64u(str) { var bin = atob(str), b = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+  function pbkdf2(pass, salt, iters, usage) {
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits', 'deriveKey']).then(function (base) {
+      if (usage === 'bits') return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: iters, hash: 'SHA-256' }, base, 256);
+      return window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode(salt), iterations: iters, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, [usage]);
+    });
+  }
+  function checkPass(pass) {
+    if (!subtleOk()) return Promise.reject(new Error('当前浏览器不支持加密校验，请用 Chrome / Edge 打开'));
+    return pbkdf2(pass, AUTH.salt, AUTH.iters, 'bits').then(function (bits) { return toHex(bits) === AUTH.hash; });
+  }
+  function encryptToken(token, pass) {
+    return pbkdf2(pass, AUTH.tsalt, AUTH.iters, 'encrypt').then(function (key) {
+      var iv = window.crypto.getRandomValues(new Uint8Array(12));
+      return window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(token)).then(function (ct) {
+        return b64u(iv) + '.' + b64u(ct);
+      });
+    });
+  }
+  function decryptToken(packed, pass) {
+    var parts = String(packed || '').split('.');
+    if (parts.length !== 2) return Promise.resolve('');
+    return pbkdf2(pass, AUTH.tsalt, AUTH.iters, 'decrypt').then(function (key) {
+      return window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(parts[0]) }, key, unb64u(parts[1])).then(function (pt) {
+        return new TextDecoder().decode(pt);
+      }).catch(function () { return ''; });
+    }).catch(function () { return ''; });
+  }
+  function storeGet() { return localStorage.getItem(TOK_KEY) || sessionStorage.getItem(TOK_KEY) || ''; }
+  function storeSet(packed, remember) { localStorage.removeItem(TOK_KEY); sessionStorage.removeItem(TOK_KEY); (remember ? localStorage : sessionStorage).setItem(TOK_KEY, packed); }
+  function storeClear() { localStorage.removeItem(TOK_KEY); sessionStorage.removeItem(TOK_KEY); }
+
+  function showStep(which) { $('stepLogin').hidden = which !== 'login'; $('stepBind').hidden = which !== 'bind'; }
+  function enterApp() {
+    $('login').hidden = true; $('app').hidden = false;
+    $('who').textContent = '已登录：' + AUTH.user;
+    boot();
+  }
+  function doBind(token) {
+    token = String(token || '').trim();
+    if (!token) { $('bindMsg').textContent = '请粘贴 GitHub 令牌'; return; }
+    $('bindBtn').disabled = true; $('bindMsg').textContent = '正在验证令牌…';
+    state.token = token;
     api('/user').then(function (res) {
       if (!res.ok) throw new Error(res.status === 401 ? '令牌无效或已过期（401）' : '验证失败（' + res.status + '）');
       state.user = res.body.login;
-      if (remember) localStorage.setItem('rc_admin_token', state.token); else sessionStorage.setItem('rc_admin_token', state.token);
-      return loadSite();
-    }).then(function () {
-      $('login').hidden = true; $('app').hidden = false; $('who').textContent = '已登录：' + state.user;
-      boot();
+      return encryptToken(token, authCtx.pass).then(function (packed) { storeSet(packed, authCtx.remember); });
+    }).then(function () { return loadSite(); }).then(function () {
+      $('login').hidden = true; $('app').hidden = false; $('who').textContent = '已登录：' + AUTH.user;
+      if (boot._done) refreshAll(); else boot();
+      $('bindMsg').textContent = ''; $('tokenInput').value = '';
+      toast('令牌已绑定（加密保存在本机浏览器）', 'ok');
     }).catch(function (e) {
-      $('loginMsg').textContent = e.message || '登录失败';
-      $('loginBtn').disabled = false;
-    });
+      $('bindMsg').textContent = e.message || '绑定失败';
+    }).then(function () { $('bindBtn').disabled = false; });
   }
-  function logout() {
-    localStorage.removeItem('rc_admin_token'); sessionStorage.removeItem('rc_admin_token');
-    location.reload();
+  function doLogin() {
+    var user = ($('userInput').value || '').trim(), pass = $('passInput').value || '';
+    if (!user || !pass) { $('loginMsg').textContent = '请输入账户名和密码'; return; }
+    if (user.toUpperCase() !== AUTH.user) { $('loginMsg').textContent = '账户名或密码不正确'; return; }
+    $('loginBtn').disabled = true; $('loginMsg').textContent = '正在验证…';
+    authCtx.pass = pass; authCtx.remember = $('rememberToken').checked;
+    checkPass(pass).then(function (ok) {
+      if (!ok) throw new Error('账户名或密码不正确');
+      $('loginMsg').textContent = '';
+      return decryptToken(storeGet(), pass).then(function (token) {
+        if (!token) { showStep('bind'); $('loginBtn').disabled = false; return; }
+        state.token = token;
+        return api('/user').then(function (res) {
+          if (!res.ok) { storeClear(); showStep('bind'); $('loginBtn').disabled = false; $('bindMsg').textContent = '本机保存的令牌已失效，请重新绑定'; return; }
+          state.user = res.body.login;
+          return loadSite().then(function () { $('loginBtn').disabled = false; enterApp(); });
+        });
+      });
+    }).catch(function (e) { $('loginMsg').textContent = e.message || '登录失败'; $('loginBtn').disabled = false; });
   }
+  function logout() { storeClear(); location.reload(); }
 
   /* ---------------- 读取 / 规范化 ---------------- */
   function normalize(site) {
@@ -519,8 +589,15 @@
       loadProducts(state.prodKey).then(renderProducts).catch(function () { $('prodList').innerHTML = '<div class="prod-row"><span class="muted">加载失败</span></div>'; });
     }
   }
-  function boot() {
+  function refreshAll() {
     renderSections(); renderTheme(); renderCustomList();
+    if (state.fields.length) renderTexts();
+    if (state.prodLoaded[state.prodKey]) renderProducts();
+  }
+  function boot() {
+    refreshAll();
+    if (boot._done) return;
+    boot._done = true;
     $('tabs').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-tab]') : null; if (b) switchTab(b.getAttribute('data-tab'));
     });
@@ -531,10 +608,15 @@
     status('已载入：' + (state.site.sections.length) + ' 个板块、' + (state.site.customSections.length) + ' 个自定义区域、' + state.site.hiddenProducts.length + ' 个隐藏商品');
   }
 
-  $('loginBtn').addEventListener('click', function () { doLogin($('tokenInput').value, $('rememberToken').checked); });
-  $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(this.value, $('rememberToken').checked); });
-  (function auto() {
-    var t = localStorage.getItem('rc_admin_token') || sessionStorage.getItem('rc_admin_token');
-    if (t) { $('tokenInput').value = t; doLogin(t, true); }
-  })();
+  $('loginBtn').addEventListener('click', doLogin);
+  $('passInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+  $('userInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('passInput').focus(); });
+  $('bindBtn').addEventListener('click', function () { doBind($('tokenInput').value); });
+  $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doBind(this.value); });
+  $('rebindBtn').addEventListener('click', function () {
+    $('app').hidden = true; $('login').hidden = false; showStep('bind');
+    $('bindMsg').textContent = ''; $('tokenInput').value = ''; $('tokenInput').focus();
+  });
+  // 兼容旧版本（之前存过 rc_admin_token）：清掉即可
+  try { localStorage.removeItem('rc_admin_token'); sessionStorage.removeItem('rc_admin_token'); } catch (e) { }
 })();

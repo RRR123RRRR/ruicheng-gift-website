@@ -96,3 +96,5 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 后台 5 页签：板块布局（排序/显示/背景色/自定义区域）、文字内容（DOM 自动发现 data-k）、配色方案（4 预设+12 变量 → CSS vars）、商品显示（benyi 25 / handbook 122 / products 1653 逐条隐藏）、添加区域（text/media/gallery/cta，图片前端压缩 ≤1600px WebP 上传 assets/uploads/）
 - 保存 = PUT site.json + site.js（带 sha，409/422 自动重取 sha 重试）；Actions 自动部署
 - 测试：本地 http.server + 浏览器 mock fetch 全流程通过；线上 /admin/ 200
+
+- 2026-12-16 后台登录改为账号密码：账户 RR / 密码 qwe123（PBKDF2-SHA256 120k 迭代存哈希，admin.js AUTH.hash）；GitHub 令牌首次在本机绑定一次，AES-GCM（密码派生密钥）加密存 localStorage/sessionStorage，不进仓库；顶栏加「更换令牌」

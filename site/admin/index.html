@@ -16,21 +16,30 @@
     <div class="login__logo">瑞</div>
     <h1>瑞呈官网 · 管理后台</h1>
     <p class="login__sub">修改内容 → 自动提交到 GitHub → 网站约 1 分钟后更新（无需服务器、电脑关机也在线）</p>
-    <ol class="login__steps">
-      <li>点下面按钮打开 GitHub 授权页，创建 <b>Fine-grained token</b>（<b>仅选择本仓库</b>，权限选 <code>Contents: Read and write</code>）</li>
-      <li>生成后复制令牌（<code>github_pat_…</code> 或 <code>ghp_…</code>），粘贴到下面</li>
-      <li>登录后即可编辑板块、文字、配色、商品与新增区域</li>
-    </ol>
-    <div class="login__links">
-      <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">创建 Fine-grained 令牌（推荐）</a>
-      <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=ruicheng-admin">创建经典令牌（repo 权限）</a>
+
+    <div id="stepLogin">
+      <label class="login__label" for="userInput">账户名</label>
+      <input class="login__input" id="userInput" type="text" autocomplete="username" placeholder="请输入账户名" spellcheck="false">
+      <label class="login__label" for="passInput">密码</label>
+      <input class="login__input" id="passInput" type="password" autocomplete="current-password" placeholder="请输入密码">
+      <label class="login__check"><input type="checkbox" id="rememberToken" checked> 在本机浏览器保持登录</label>
+      <button class="btn btn--primary" id="loginBtn" type="button">登录后台</button>
+      <p class="login__msg" id="loginMsg"></p>
     </div>
-    <label class="login__label" for="tokenInput">GitHub 令牌</label>
-    <input class="login__input" id="tokenInput" type="password" placeholder="粘贴 github_pat_… 或 ghp_…" autocomplete="off" spellcheck="false">
-    <label class="login__check"><input type="checkbox" id="rememberToken" checked> 在本机浏览器记住登录（不清除就一直有效）</label>
-    <button class="btn btn--primary" id="loginBtn" type="button">登录后台</button>
-    <p class="login__msg" id="loginMsg"></p>
-    <p class="login__tip">令牌只保存在你的浏览器本地，不会上传到任何第三方；仓库：RRR123RRRR/ruicheng-gift-website</p>
+
+    <div id="stepBind" hidden>
+      <p class="login__note">账号密码验证通过。这台设备还没绑定发布令牌，需要绑定一次（之后只需账号密码登录；令牌会加密保存在本机浏览器，不会上传到仓库）。</p>
+      <label class="login__label" for="tokenInput">GitHub 令牌（Fine-grained：仅选本仓库，Contents 选 Read and write）</label>
+      <input class="login__input" id="tokenInput" type="password" placeholder="github_pat_… 或 ghp_…" autocomplete="off" spellcheck="false">
+      <div class="login__links">
+        <a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">创建 Fine-grained 令牌</a>
+        <a class="btn btn--ghost btn--sm" target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=ruicheng-admin">创建经典令牌（repo）</a>
+      </div>
+      <button class="btn btn--primary" id="bindBtn" type="button">绑定并进入后台</button>
+      <p class="login__msg" id="bindMsg"></p>
+    </div>
+
+    <p class="login__tip">仓库：RRR123RRRR/ruicheng-gift-website · 令牌只保存在你的浏览器本地，不会上传到任何第三方</p>
   </div>
 </div>
 
@@ -41,6 +50,7 @@
     <div class="topbar__right">
       <span class="who" id="who"></span>
       <button class="btn btn--ghost btn--sm" id="reloadBtn" type="button">重新载入</button>
+      <button class="btn btn--ghost btn--sm" id="rebindBtn" type="button">更换令牌</button>
       <button class="btn btn--ghost btn--sm" id="logoutBtn" type="button">退出</button>
       <button class="btn btn--primary btn--sm" id="saveBtn" type="button">保存并发布</button>
     </div>
