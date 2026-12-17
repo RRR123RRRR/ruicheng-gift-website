@@ -145,3 +145,4 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - 年货 xlsx 有 WPS 单元格图（xl/cellimages.xml + DISPIMG 公式）+ drawing 浮动勋章图；extract_nianhuo.py 改为「DISPMIMG 优先，否则同行取像素面积最大」
 - 删 customization.html + 全站导航/菜单/页脚/editor PAGES/sitemap 引用（改为不出现，不重定向）
 - 首页改版：新增 site/assets/css/home-v2.css（body.page-home 作用域；index.html 引入；hero 加 hero__seal / hero__chips；p-card 封面需 body.page-home .p-card:nth-child(n) .p-card__cover 才能压过原 style.css nth-child 规则）
+- 品牌墙刷新：scripts/brand_logo_refresh.py（Bing 候选→vision 选图→统一清洗白底画布 380×140 WebP q90）；43→52 个 logo，新增 小米/纽曼/苏泊尔/八马/倍轻松/英雄钢笔/九阳/晨光/金龙鱼；31/34-37/40-44 换官方彩色；品牌墙卡片白底与白底 logo 融合无白框

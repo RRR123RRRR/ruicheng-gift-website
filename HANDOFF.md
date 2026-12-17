@@ -111,3 +111,12 @@ cat AI_RULES.md              # 看规则
 - `site/assets/css/home-v2.css`（仅 `body.page-home` 生效，index.html 单独引入）：深酒红渐变 Hero + 玻璃数据条 + 金线标题组 + 编辑部式品类卡（覆盖原 nth-child 浅色封面）+ 时间轴流程 + 案例/新闻/关于/联系升级；`index.html` 加 `page-home`、`hero__seal`、`hero__chips`
 - 删除 `customization.html` 及全部导航/页脚/菜单/`editor.js PAGES`/sitemap 引用（14 个页面清理）
 - 年货图修正：`extract_nianhuo.py` 支持 WPS `xl/cellimages.xml` + DISPIMG 公式优先，drawing 同行多图取面积最大
+
+
+## 2026-12-17：品牌墙刷新（52 个彩色 logo + 9 个新品牌）
+
+- `scripts/brand_logo_refresh.py`：把颜色错误的 10 个（31 LOCK&LOCK / 34 泰福高 / 35 摩飞 / 36 膳魔师 / 37 徕芬 / 40 双立人 / 41 usmile / 42 STANLEY / 43 yoose / 44 飞利浦）换成官方彩色版；新增 45–53（小米、纽曼、苏泊尔、八马茶业、倍轻松、英雄钢笔、九阳、晨光文具、金龙鱼）
+- 来源：Bing 图片搜索候选（`%LOCALAPPDATA%\hermes\cache\scratch\brandcand\`）→ 人工/vision 挑选官方彩色版
+- 统一清洗：近白/浅灰杂色归白 → 裁掉四周白边 → 限 360×120 不放大 → 380×140 白底画布居中 → WebP q90（53 个共 217 KB）
+- index.html 品牌墙 43 → 52 项、说明文案改为「…小米、九阳、苏泊尔、晨光、金龙鱼…等 50+ 品牌」；handbook_meta.json brands 同步
+- 注：38 飞剑 / 39 太可 未找到可用官方彩色图（保持灰色版）；白底 Logo 与白色卡片融合，页面无白框痕迹
