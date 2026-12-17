@@ -62,6 +62,18 @@ def main():
     os.makedirs(OUT_IMG, exist_ok=True)
     z = zipfile.ZipFile(XLSX)
     wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
+    wb_f = openpyxl.load_workbook(XLSX, read_only=True, data_only=False)  # 取 =DISPIMG("ID_...") 公式
+
+    # WPS 单元格图片：xl/cellimages.xml 里 ID -> media（这类行在 drawing 里只挂了「主推品/王炸爆品」小勋章，必须用单元格图）
+    cellimg = {}
+    if "xl/cellimages.xml" in z.namelist() and "xl/_rels/cellimages.xml.rels" in z.namelist():
+        ci = z.read("xl/cellimages.xml").decode("utf-8", "ignore")
+        crels = z.read("xl/_rels/cellimages.xml.rels").decode("utf-8", "ignore")
+        crmap = dict(re.findall(r'Id="(rId\d+)"[^>]*Target="(?:/xl/)?(?:media/)?([^"]+)"', crels))
+        for m in re.finditer(r'<xdr:cNvPr[^>]*name="([^"]+)"[^>]*/>.*?<a:blip[^>]*r:embed="(rId\d+)"', ci, re.S):
+            tgt = crmap.get(m.group(2), "")
+            cellimg[m.group(1)] = tgt.split("/")[-1]
+    print("cellimages:", len(cellimg))
 
     # 每张 sheet 的 drawing → media
     def sheet_images(sheet_names):
@@ -103,15 +115,42 @@ def main():
                 media = rid2media.get(bl.group(1))
                 if not media:
                     continue
-                prev = res.get(row0)
-                # 优先取 B 列（礼盒图片，col==1）的图
-                if prev is None or (col0 == 1 and prev[1] != 1):
-                    res[row0] = (media, col0)
-            out[nm] = {r: v[0] for r, v in res.items()}
+                res.setdefault(row0, []).append((col0, media))
+            # 同一行可能叠了「主推品/王炸爆品」勋章等小图：取面积最大的一张（= 礼盒主图）
+            out[nm] = {r: pick_best(v) for r, v in res.items() if v}
         return out
+
+    _dim_cache = {}
+
+    def media_area(media):
+        if media in _dim_cache:
+            return _dim_cache[media]
+        try:
+            im = Image.open(io.BytesIO(z.read("xl/media/" + media)))
+            a = im.size[0] * im.size[1]
+        except Exception:
+            a = 0
+        _dim_cache[media] = a
+        return a
+
+    def pick_best(cands):
+        # 先限 B 列（col==1）；再按像素面积取最大
+        bcol = [c for c in cands if c[0] == 1]
+        pool = bcol if bcol else cands
+        return max(pool, key=lambda c: media_area(c[1]))[1]
 
     names = wb.sheetnames
     imgmap = sheet_images(names)
+    dispimg = {}  # (sheet, row_index) -> media
+    for wsf in wb_f.worksheets:
+        for i, r in enumerate(wsf.iter_rows(values_only=True)):
+            for c in r:
+                if isinstance(c, str) and "DISPIMG" in c:
+                    mm = re.search(r'DISPIMG\(\s*"([^"]+)"', c)
+                    if mm and mm.group(1) in cellimg:
+                        dispimg[(wsf.title.strip(), i)] = cellimg[mm.group(1)]
+                    break
+    print("dispimg cells:", len(dispimg))
     print("sheets:", len(names), "| sheets with images:", sum(1 for v in imgmap.values() if v))
 
     rows = []
@@ -167,7 +206,7 @@ def main():
             nm = re.sub(r"\s{2,}", " ", nm)
             if not nm:
                 continue
-            media = im.get(i)
+            media = dispimg.get((ws.title.strip(), i)) or dispimg.get((sheet, i)) or im.get(i)
             deal = num(cell(r, "deal"))
             price = num(cell(r, "price"))
             if deal is None and price is None:

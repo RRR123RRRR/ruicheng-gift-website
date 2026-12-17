@@ -104,3 +104,10 @@ cat AI_RULES.md              # 看规则
 - `.xls` 老格式 + 87MB 图片：**WPS COM (`Ket.Application`) 转 xlsx** 后按 drawing 锚点行号取图；`scripts/extract_nianhuo.py` 产出 `nianhuo.js|json` + `assets/nh/*.webp`（526 款，502 图）
 - `products.html` 内联合并 `RC_NIANHUO` → 类目 `nh`「年货礼盒」+ `subcats.nh` 8 细分类；`main.js` 品牌 chips 改为「仅有货 + 前 14 个 + 展开更多」
 - 数据源 xlsx 缓存：`%LOCALAPPDATA%\hermes\cache\scratch\nianhuo\nianhuo.xlsx`
+
+
+## 2026-12-17：首页 v2 + 删除定制服务页 + 年货图片修正
+
+- `site/assets/css/home-v2.css`（仅 `body.page-home` 生效，index.html 单独引入）：深酒红渐变 Hero + 玻璃数据条 + 金线标题组 + 编辑部式品类卡（覆盖原 nth-child 浅色封面）+ 时间轴流程 + 案例/新闻/关于/联系升级；`index.html` 加 `page-home`、`hero__seal`、`hero__chips`
+- 删除 `customization.html` 及全部导航/页脚/菜单/`editor.js PAGES`/sitemap 引用（14 个页面清理）
+- 年货图修正：`extract_nianhuo.py` 支持 WPS `xl/cellimages.xml` + DISPIMG 公式优先，drawing 同行多图取面积最大

@@ -140,3 +140,8 @@ index（首页）/ about（关于瑞呈）/ products（产品中心，8 类 × 4
 - .xls 无法直接取图：用 WPS COM Ket.Application 转 xlsx（FileFormat 51）到 scratch/nianhuo/nianhuo.xlsx，再 zip 读 xl/drawings 锚点行→media
 - extract_nianhuo.py：deal=特惠团购价、price=零售价；brand 取名称【xx】；8 细分类；526 款/502 图/4.6MB；洁丽雅表头是「礼盒名称/克重」
 - products.html 合并 RC_NIANHUO → 类目 nh「年货礼盒」+ subcats.nh + subcatLabels；main.js 品牌 chips 只显有货、前 14 + 展开更多；P.brands 合并去重（58 品牌）
+
+## 2026-12-17：年货图修正 / 删定制服务页 / 首页 v2
+- 年货 xlsx 有 WPS 单元格图（xl/cellimages.xml + DISPIMG 公式）+ drawing 浮动勋章图；extract_nianhuo.py 改为「DISPMIMG 优先，否则同行取像素面积最大」
+- 删 customization.html + 全站导航/菜单/页脚/editor PAGES/sitemap 引用（改为不出现，不重定向）
+- 首页改版：新增 site/assets/css/home-v2.css（body.page-home 作用域；index.html 引入；hero 加 hero__seal / hero__chips；p-card 封面需 body.page-home .p-card:nth-child(n) .p-card__cover 才能压过原 style.css nth-child 规则）
