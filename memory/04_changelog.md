@@ -28,3 +28,4 @@
 - 后台登录改账号密码（RR/qwe123，哈希校验）+ 令牌本机加密绑定；docs/11 同步
 - 产品筛选联动计数+空结果一键清除；后台红配金改版+未绑定令牌可进入+缓存版本号
 - 新增可视化编辑模式 editor.js/editor.css（点字改字、×删除、板块工具条、配色面板、添加区域、撤销、保存）；site.js 支持 hiddenItems；/admin/ 加编辑入口卡片
+- 2026-12-19 首页合作品牌墙升级：新增中国银行/中国农业银行/中国建设银行/招商银行 4 个 logo（`assets/brands/logo-bank-*.webp`，380×140 白底 WebP），品牌墙按行业分 6 组（金融·银行 4、通信·数码 3C 12、家电·厨房小电 12、厨具·杯壶·家居 12、茗茶·食品·礼盒 12、文具·办公 4，共 56 个），卡片放大（桌面 104px 高 / logo 最大 78px，银行 4 列 116px）；02-44 号 logo 补真实 alt；修复 desc「等 等」重复与无对应 logo 的「新秀丽」；style.css/home-v2.css 同步 grid 与分类标题；site.json/site.js 文案同步；截图 docs/screenshots/{desk,m}_partners_*.png
