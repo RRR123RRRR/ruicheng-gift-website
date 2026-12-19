@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "theme": {},
  "sections": [
   {
@@ -63,7 +63,9 @@
    "bg": ""
   }
  ],
- "texts": {},
+ "texts": {
+  "sec.partners.title": "合作<span style=\"font-size: clamp(1.5rem, 2.2vw, 1.95rem); letter-spacing: 0.02em;\" class=\"\">客户</span>"
+ },
  "hiddenProducts": [],
  "customSections": [],
  "hiddenItems": {},
