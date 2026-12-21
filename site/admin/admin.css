@@ -175,3 +175,27 @@ code { background: #F4ECDD; color: #7A5A26; padding: 1px 6px; border-radius: 4px
 .launch__title small { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 400; font-size: 12.5px; color: #8A7A62; margin-left: 8px; }
 .launch__links { display: flex; gap: 10px; flex-wrap: wrap; }
 .launch__hint { margin: 10px 0 0; font-size: 12.5px; color: #8A7A62; }
+
+/* 账户管理 */
+.pane__title { font-family: var(--font-serif, serif); font-size: 1.25rem; margin: 0 0 8px; }
+.pane__tip { font-size: 13px; color: #7A6E60; line-height: 1.75; margin: 0 0 14px; }
+.acc-form { background: #fff; border: 1px solid #E9E1D4; border-radius: 12px; padding: 14px 14px 10px; margin-bottom: 14px; }
+.acc-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.acc-perms { display: flex; align-items: center; gap: 16px; padding-top: 22px; }
+.acc-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3D342C; cursor: pointer; }
+.acc-check input { width: 16px; height: 16px; accent-color: #A3141D; }
+.acc-actions { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.acc-list { display: flex; flex-direction: column; gap: 10px; }
+.acc-row { background: #fff; border: 1px solid #E9E1D4; border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.acc-row.is-off { opacity: .55; }
+.acc-row__main { flex: 1 1 190px; min-width: 160px; }
+.acc-row__main b { font-size: 14.5px; color: #1B1613; }
+.acc-row__main small { display: block; color: #8A8378; font-size: 12px; margin-top: 3px; }
+.acc-row label { font-size: 12.5px; color: #4A4038; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.acc-row input[type=checkbox] { width: 15px; height: 15px; accent-color: #A3141D; }
+.acc-row__btns { display: flex; gap: 6px; }
+.acc-row__btns button { border: 1px solid #E2D4B8; background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; cursor: pointer; color: #3D342C; }
+.acc-row__btns button:hover { border-color: #C8A15A; background: #FFFBF2; }
+.acc-row__btns button[data-act="del"] { color: #A3141D; border-color: #E8C4C4; }
+.acc-foot { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+@media (max-width: 700px) { .acc-form .row2 { grid-template-columns: 1fr; } .acc-perms { padding-top: 4px; } }

@@ -120,3 +120,13 @@ cat AI_RULES.md              # 看规则
 - 统一清洗：近白/浅灰杂色归白 → 裁掉四周白边 → 限 360×120 不放大 → 380×140 白底画布居中 → WebP q90（53 个共 217 KB）
 - index.html 品牌墙 43 → 52 项、说明文案改为「…小米、九阳、苏泊尔、晨光、金龙鱼…等 50+ 品牌」；handbook_meta.json brands 同步
 - 注：38 飞剑 / 39 太可 未找到可用官方彩色图（保持灰色版）；白底 Logo 与白色卡片融合，页面无白框痕迹
+
+
+## 2026-12-21：会员登录 + 价格权限 + 账户管理
+
+- 新增 `site/assets/js/auth.js`（14 个页面在 main.js 之前引入）：导航「获取定制方案」左侧注入「会员登录」；PBKDF2-SHA256(120000) 校验 `site/assets/data/users.json`；登录后写 localStorage `rc_user`（exp = 7 天），同步恢复登录态（脚本一加载就 loadSession，保证 main.js 首次渲染即按权限出价）
+- `main.js`：新增 `rcPrice(p)`——有 `groupPrice` 权限 → 团购价红 + 原价划线；游客/普通会员 → 只显示销售价（原划线价变红色主价、标签「销售价」、无划线）。卡片 / 详情弹窗 / 询价预填 三处统一；导出 `window.RC_CATALOG_REFRESH` 供登录/退出即时重渲染
+- `users.json` 首个账号：`xs` / `123456`，perms {groupPrice:true, edit:false}；perms.edit=true 的账号在用户菜单里多一个「进入可视化编辑」（= 当前页 ?edit=1）
+- 后台 `/admin/` 新增第 6 个标签「账户管理」：列表 + 增/删/改权限/停用/重置密码（浏览器内算哈希），保存走 GitHub Contents API 写 `site/assets/data/users.json`
+- 测试：游客 销售价 ¥899 无划线；xs 登录 → 团购价 ¥273 + 划线 ¥899；刷新仍保持；退出恢复；普通会员（无 groupPrice）只看到销售价；弹窗 / 询价预填同规则
+- 注意：auth.js 里 `$` 是 querySelector，id 选择器必须写 `#`（曾因 `$('rcRemember', ov)` 报 null 导致登录无响应）

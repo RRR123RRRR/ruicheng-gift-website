@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-17",
+ "users": [
+  {
+   "id": "u1",
+   "username": "xs",
+   "name": "xs",
+   "note": "默认会员账号",
+   "perms": {
+    "groupPrice": true,
+    "edit": false
+   },
+   "salt": "d9906927fc8e8de52a795b6a2061abd2",
+   "iters": 120000,
+   "hash": "e698d5b0a0de7eb7e825ac061625ad4913e367c26eb6c7302a18a005971075a0",
+   "created": "2026-12-17",
+   "disabled": false
+  }
+ ]
+}

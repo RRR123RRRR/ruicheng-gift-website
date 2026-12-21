@@ -74,6 +74,7 @@
     <button class="tab" data-tab="theme" type="button">配色方案</button>
     <button class="tab" data-tab="products" type="button">商品显示</button>
     <button class="tab" data-tab="add" type="button">添加区域</button>
+    <button class="tab" data-tab="accounts" type="button">账户管理</button>
   </nav>
 
   <main class="panel">
@@ -151,7 +152,34 @@
       <h3 class="sub">已添加的区域</h3>
       <div id="customList" class="list"></div>
     </section>
-  </main>
+  
+    <section class="pane" id="pane-accounts">
+      <h2 class="pane__title">账户管理 · 会员登录与权限</h2>
+      <p class="pane__tip">账号保存在仓库 <code>site/assets/data/users.json</code>（密码只存 PBKDF2 哈希，不存明文）。前台导航「会员登录」用这些账号；登录后 7 天免密码。<b>权限</b>：看团购价（会员价）/ 编辑模式（可视化编辑）。</p>
+      <div class="acc-form">
+        <div class="row2">
+          <label>用户名（登录账号）<input id="accUser" type="text" placeholder="如 xs（英文/数字）"></label>
+          <label>姓名 / 备注<input id="accName" type="text" placeholder="如 小呈"></label>
+        </div>
+        <div class="row2">
+          <label>初始密码<input id="accPass" type="text" placeholder="至少 6 位"></label>
+          <div class="acc-perms">
+            <label class="acc-check"><input type="checkbox" id="accPGroup" checked> 可查看团购价</label>
+            <label class="acc-check"><input type="checkbox" id="accPEdit"> 可进入编辑模式</label>
+          </div>
+        </div>
+        <div class="acc-actions">
+          <button class="btn btn--primary" id="accAdd" type="button">＋ 添加账号</button>
+          <span class="muted" id="accMsg"></span>
+        </div>
+      </div>
+      <div id="accList" class="acc-list"><p class="muted">加载中…</p></div>
+      <div class="acc-foot">
+        <button class="btn btn--primary" id="accSave" type="button">保存并发布账户库</button>
+        <span class="muted">写入 GitHub，约 1 分钟后生效</span>
+      </div>
+    </section>
+</main>
 
   <footer class="statusbar">
     <span id="statusText">就绪</span>

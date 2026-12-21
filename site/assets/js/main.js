@@ -233,6 +233,17 @@
     if (typeof n !== 'number' || isNaN(n)) return '';
     return (n % 1 === 0) ? String(n) : n.toFixed(2);
   }
+  /* ---- 会员权限：团购价仅对有权限的登录会员可见，其他人只看到销售价（红色主价） ---- */
+  function rcCanGroup() { return !!(window.RC_AUTH && window.RC_AUTH.canGroupPrice && window.RC_AUTH.canGroupPrice()); }
+  function rcPrice(p) {
+    if (rcCanGroup()) {
+      if (p.dealPrice != null) return { label: p.dealLabel || '团购价', main: p.dealPrice, old: (p.price != null && p.price > p.dealPrice) ? p.price : null };
+      if (p.price != null) return { label: '销售价', main: p.price, old: null };
+      return { label: '价格', main: null, old: null };
+    }
+    if (p.price != null) return { label: '销售价', main: p.price, old: null };
+    return { label: '价格', main: null, old: null };
+  }
   function param(key) {
     var m = new RegExp('[?&]' + key + '=([^&]*)').exec(window.location.search);
     return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
@@ -453,14 +464,10 @@
     var spec = '';
     if (p.size) spec += '规格 ' + esc(p.size);
     if (p.color) spec += (spec ? ' · ' : '') + '<i>' + esc(p.color) + '</i>';
-    var price = '', label = '';
-    if (p.dealPrice != null) {
-      label = p.dealLabel || '团购价';
-      price = '<b>¥' + esc(money(p.dealPrice)) + '</b>';
-      if (p.price != null && p.price > p.dealPrice) price += '<s>¥' + esc(money(p.price)) + '</s>';
-    } else if (p.price != null) {
-      label = '销售价';
-      price = '<b>¥' + esc(money(p.price)) + '</b>';
+    var rp = rcPrice(p), label = rp.label, price = '';
+    if (rp.main != null) {
+      price = '<b>¥' + esc(money(rp.main)) + '</b>';
+      if (rp.old != null) price += '<s>¥' + esc(money(rp.old)) + '</s>';
     } else {
       price = '<b class="is-inq">详询</b>';
     }
@@ -627,16 +634,12 @@
     var labelEl = doc.getElementById('pmPriceLabel');
     var oldEl = doc.getElementById('pmOldPrice');
     var noteEl = doc.getElementById('pmPriceNote');
-    if (p.dealPrice != null) {
-      priceEl.textContent = '¥' + money(p.dealPrice); priceEl.className = '';
-      if (labelEl) labelEl.textContent = p.dealLabel || '团购价';
-      if (oldEl) { oldEl.textContent = (p.price != null && p.price > p.dealPrice) ? '原销售价 ¥' + money(p.price) : ''; oldEl.hidden = !(p.price != null && p.price > p.dealPrice); }
-      if (noteEl) noteEl.hidden = false;
-    } else if (p.price != null) {
-      priceEl.textContent = '¥' + money(p.price); priceEl.className = '';
-      if (labelEl) labelEl.textContent = '销售价';
-      if (oldEl) { oldEl.textContent = ''; oldEl.hidden = true; }
-      if (noteEl) noteEl.hidden = true;
+    var mrp = rcPrice(p);
+    if (mrp.main != null) {
+      priceEl.textContent = '¥' + money(mrp.main); priceEl.className = '';
+      if (labelEl) labelEl.textContent = mrp.label;
+      if (oldEl) { oldEl.textContent = mrp.old != null ? '原销售价 ¥' + money(mrp.old) : ''; oldEl.hidden = mrp.old == null; }
+      if (noteEl) noteEl.hidden = mrp.old == null;
     } else {
       priceEl.textContent = '详询'; priceEl.className = 'is-inq';
       if (labelEl) labelEl.textContent = '价格';
@@ -702,13 +705,15 @@
   if (p.model) lines.push('厂家型号：' + p.model);
   if (p.size) lines.push('规格尺寸：' + p.size);
   if (p.color) lines.push('颜色：' + p.color);
-  if (p.dealPrice != null) lines.push((p.dealLabel || '团购价') + '：¥' + p.dealPrice + (p.price != null && p.price > p.dealPrice ? '（原销售价 ¥' + p.price + '）' : ''));
-  else lines.push('销售价：' + (p.price == null ? '需询价' : '¥' + p.price));
+  var canG = !!(window.RC_AUTH && window.RC_AUTH.canGroupPrice && window.RC_AUTH.canGroupPrice());
+  if (canG && p.dealPrice != null) lines.push((p.dealLabel || '团购价') + '：¥' + p.dealPrice + (p.price != null && p.price > p.dealPrice ? '（原销售价 ¥' + p.price + '）' : ''));
+  else if (p.price != null) lines.push('销售价：¥' + p.price);
+  else lines.push('价格：需询价');
   if (!msg.value) msg.value = lines.join('\n') + '\n\n我的需求（数量 / 预算 / 交期 / 是否需要定制 LOGO 或包装）：';
   var pre = doc.getElementById('formPrefill');
   if (pre) {
     pre.hidden = false;
-    var showP = p.dealPrice != null ? p.dealPrice : p.price;
+    var showP = (canG && p.dealPrice != null) ? p.dealPrice : p.price;
     pre.innerHTML = '正在咨询：<strong>' + p.name.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</strong>（' + (showP == null ? '详询' : '¥' + showP) + '）· <a href="products.html" style="text-decoration:underline">返回产品中心</a>';
   }
 })();

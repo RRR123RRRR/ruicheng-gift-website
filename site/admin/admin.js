@@ -11,6 +11,7 @@
     api: 'https://api.github.com',
     pathJson: 'site/assets/data/site.json',
     pathJs: 'site/assets/data/site.js',
+    pathUsers: 'site/assets/data/users.json',
     uploadDir: 'site/assets/uploads/'
   };
   var SITE = '../'; // 相对 /admin/
@@ -46,7 +47,7 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { token: '', user: '', site: null, shaJson: '', shaJs: '', fields: [], prodData: {}, prodKey: 'benyi', prodLoaded: {}, bound: false };
+  var state = { token: '', user: '', site: null, shaJson: '', shaJs: '', fields: [], prodData: {}, prodKey: 'benyi', prodLoaded: {}, bound: false, users: null, shaUsers: '', usersLoading: false };
   var pendingSave = false;
 
   function esc(s) {
@@ -646,12 +647,129 @@
     }).then(function () { $('saveBtn').disabled = false; });
   }
 
+  /* ---------------- 账户管理（会员账号 users.json） ---------------- */
+  function accHex(b) { var s = ''; for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2); return s; }
+  function accRandomHex(n) { var a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); return accHex(a); }
+  function accHash(pass, saltHex, iters) {
+    var salt = new Uint8Array(saltHex.length / 2);
+    for (var i = 0; i < salt.length; i++) salt[i] = parseInt(saltHex.substr(i * 2, 2), 16);
+    return window.crypto.subtle.importKey('raw', new TextEncoder().encode(pass), { name: 'PBKDF2' }, false, ['deriveBits'])
+      .then(function (k) { return window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: iters, hash: 'SHA-256' }, k, 256); })
+      .then(function (buf) { return accHex(new Uint8Array(buf)); });
+  }
+  function loadUsers(force) {
+    if (state.users && !force) return Promise.resolve(state.users);
+    if (state.usersLoading) return Promise.resolve(null);
+    state.usersLoading = true;
+    return getFile(CFG.pathUsers).then(function (f) {
+      state.shaUsers = f.sha;
+      var j = JSON.parse(f.text);
+      state.users = (j && j.users) || [];
+      state.usersLoading = false;
+      return state.users;
+    }).catch(function () {
+      state.users = state.users || []; state.shaUsers = state.shaUsers || ''; state.usersLoading = false;
+      toast('读取账户库失败（' + (state.token ? CFG.pathUsers : '需要发布令牌') + '）', 'err');
+      return state.users;
+    });
+  }
+  function accFind(id) { var us = state.users || []; for (var i = 0; i < us.length; i++) if (us[i].id === id) return us[i]; return null; }
+  function renderAccounts() {
+    var box = $('accList'); if (!box) return;
+    var us = state.users || [];
+    if (!us.length) { box.innerHTML = '<p class="muted">还没有账号，用上面的表单添加一个吧。</p>'; return; }
+    var html = '';
+    us.forEach(function (u) {
+      var p = u.perms || {};
+      var pt = [];
+      if (p.groupPrice) pt.push('团购价'); if (p.edit) pt.push('编辑模式'); if (!pt.length) pt.push('普通会员');
+      html += '<div class="acc-row' + (u.disabled ? ' is-off' : '') + '" data-id="' + esc(u.id || '') + '">' +
+        '<div class="acc-row__main"><b>' + esc(u.username) + '</b>' + (u.name && u.name !== u.username ? ' · ' + esc(u.name) : '') +
+        '<small>' + (u.note ? esc(u.note) + ' · ' : '') + '创建 ' + esc(u.created || '-') + ' · 当前：' + esc(pt.join(' / ')) + (u.disabled ? ' · 已停用' : '') + '</small></div>' +
+        '<label><input type="checkbox" data-perm="groupPrice"' + (p.groupPrice ? ' checked' : '') + '> 团购价</label>' +
+        '<label><input type="checkbox" data-perm="edit"' + (p.edit ? ' checked' : '') + '> 编辑模式</label>' +
+        '<label><input type="checkbox" data-perm="disabled"' + (u.disabled ? ' checked' : '') + '> 停用</label>' +
+        '<div class="acc-row__btns"><button type="button" data-act="pwd">重置密码</button><button type="button" data-act="del">删除</button></div>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+  function addAccount() {
+    var un = ($('accUser').value || '').trim(), nm = ($('accName').value || '').trim(), pw = $('accPass').value || '';
+    var msg = $('accMsg');
+    function say(t, ok) { msg.textContent = t; msg.style.color = ok ? '#1A7F37' : '#B3261E'; }
+    if (!/^[A-Za-z0-9_.-]{2,20}$/.test(un)) { say('用户名需 2–20 位，仅字母/数字/下划线'); return; }
+    if ((state.users || []).some(function (u) { return String(u.username).toLowerCase() === un.toLowerCase(); })) { say('用户名已存在'); return; }
+    if (pw.length < 6) { say('密码至少 6 位'); return; }
+    say('正在生成密码哈希…', true);
+    var salt = accRandomHex(16), iters = 120000;
+    accHash(pw, salt, iters).then(function (hash) {
+      state.users = state.users || [];
+      state.users.push({
+        id: 'u' + Date.now().toString(36), username: un, name: nm || un, note: '',
+        perms: { groupPrice: $('accPGroup').checked, edit: $('accPEdit').checked },
+        salt: salt, iters: iters, hash: hash, created: today(), disabled: false
+      });
+      $('accUser').value = ''; $('accName').value = ''; $('accPass').value = '';
+      renderAccounts(); say('已加入列表，记得点下方「保存并发布账户库」', true);
+    }).catch(function (e) { say(e.message || '生成失败'); });
+  }
+  function saveAccounts() {
+    if (!state.token) { toast('请先绑定发布令牌（刷新页面重新登录后台）', 'err'); return; }
+    if (!state.users) { toast('账户库还没载入', 'err'); return; }
+    var data = { updated: today(), users: state.users };
+    var text = JSON.stringify(data, null, 1) + '\n';
+    var msg = 'admin: 更新会员账户库（' + new Date().toLocaleString('zh-CN') + '）';
+    $('accSave').disabled = true; status('正在提交账户库到 GitHub…');
+    putWithRetry(CFG.pathUsers, text, msg, state.shaUsers).then(function (res) {
+      if (!res.ok) throw new Error('写入 users.json 失败（' + res.status + '）');
+      state.shaUsers = res.body.content.sha;
+      toast('账户库已提交 GitHub，约 1 分钟后生效', 'ok'); status('账户库已保存');
+    }).catch(function (e) { toast(e.message || '保存失败', 'err'); status('账户库保存失败'); })
+      .then(function () { $('accSave').disabled = false; });
+  }
+  function bindAccounts() {
+    var box = $('accList');
+    if (!box) return;
+    $('accAdd').addEventListener('click', addAccount);
+    $('accSave').addEventListener('click', saveAccounts);
+    box.addEventListener('change', function (e) {
+      var row = e.target.closest ? e.target.closest('[data-id]') : null; if (!row) return;
+      var u = accFind(row.getAttribute('data-id')); if (!u) return;
+      var perm = e.target.getAttribute('data-perm');
+      if (perm === 'disabled') u.disabled = e.target.checked;
+      else { u.perms = u.perms || {}; u.perms[perm] = e.target.checked; }
+      renderAccounts();
+      toast('已修改「' + u.username + '」权限，记得保存并发布账户库', 'ok');
+    });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-act]') : null; if (!b) return;
+      var row = b.closest('[data-id]'), u = row && accFind(row.getAttribute('data-id')); if (!u) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'del') {
+        if (!confirm('确定删除账号「' + u.username + '」？删除后该账号无法再登录（需保存并发布后生效）。')) return;
+        state.users = state.users.filter(function (x) { return x !== u; });
+        renderAccounts(); toast('已删除「' + u.username + '」，记得保存并发布', 'ok');
+      } else if (act === 'pwd') {
+        var np = prompt('给「' + u.username + '」设置新密码（至少 6 位）：', '');
+        if (np == null) return;
+        if (np.length < 6) { toast('密码至少 6 位', 'err'); return; }
+        var salt = accRandomHex(16);
+        accHash(np, salt, 120000).then(function (hash) {
+          u.salt = salt; u.iters = 120000; u.hash = hash;
+          toast('已重置「' + u.username + '」密码，记得保存并发布', 'ok');
+        });
+      }
+    });
+  }
+
   /* ---------------- 启动 ---------------- */
   function switchTab(name) {
     var tabs = document.querySelectorAll('.tab'), panes = document.querySelectorAll('.pane'), i;
     for (i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-active', tabs[i].getAttribute('data-tab') === name);
     for (i = 0; i < panes.length; i++) panes[i].classList.toggle('is-active', panes[i].id === 'pane-' + name);
     if (name === 'texts' && !state.fields.length) loadTextFields();
+    if (name === 'accounts') { if (!state.users) { $('accList').innerHTML = '<p class="muted">加载中…</p>'; loadUsers(true).then(function () { renderAccounts(); }); } else renderAccounts(); }
     if (name === 'products' && !state.prodLoaded[state.prodKey]) {
       $('prodList').innerHTML = '<div class="prod-row"><span class="muted">加载中…</span></div>';
       loadProducts(state.prodKey).then(renderProducts).catch(function () { $('prodList').innerHTML = '<div class="prod-row"><span class="muted">加载失败</span></div>'; });
@@ -669,7 +787,7 @@
     $('tabs').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-tab]') : null; if (b) switchTab(b.getAttribute('data-tab'));
     });
-    bindSections(); bindTexts(); bindTheme(); bindProducts(); bindCustom();
+    bindSections(); bindTexts(); bindTheme(); bindProducts(); bindCustom(); bindAccounts();
     $('saveBtn').addEventListener('click', doSave);
     $('logoutBtn').addEventListener('click', logout);
     $('reloadBtn').addEventListener('click', function () { status('重新载入中…'); loadSite().then(function () { renderSections(); renderTheme(); renderCustomList(); if (state.fields.length) renderTexts(); if (state.prodLoaded[state.prodKey]) renderProducts(); status('已重新载入'); toast('已从 GitHub 重新载入最新配置', 'ok'); }).catch(function (e) { toast(e.message || '载入失败', 'err'); }); });
