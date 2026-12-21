@@ -130,3 +130,12 @@ cat AI_RULES.md              # 看规则
 - 后台 `/admin/` 新增第 6 个标签「账户管理」：列表 + 增/删/改权限/停用/重置密码（浏览器内算哈希），保存走 GitHub Contents API 写 `site/assets/data/users.json`
 - 测试：游客 销售价 ¥899 无划线；xs 登录 → 团购价 ¥273 + 划线 ¥899；刷新仍保持；退出恢复；普通会员（无 groupPrice）只看到销售价；弹窗 / 询价预填同规则
 - 注意：auth.js 里 `$` 是 querySelector，id 选择器必须写 `#`（曾因 `$('rcRemember', ov)` 报 null 导致登录无响应）
+
+
+## 2026-12-21（二）：品牌墙 56 个 + 视觉大小调优
+
+- 新增 4 家银行：`logo-54` 中国银行（红）、`logo-55` 兴业银行（蓝）、`logo-56` 中国建设银行（蓝）、`logo-57` 平安银行（橙，从 pa_6 裁出右侧「平安银行 PING AN BANK」去水印）
+- 候选图：Bing 图片搜索 `bankcand/`（boc_3 / cib_3 / ccb_0）、`bankcand2/pa_6`；vision 选图核对颜色
+- 新脚本 `scripts/brand_logo_tune.py`：去近白/低饱和杂色 → 裁白边 → **横幅标（≥1.6:1）按宽 330 对齐，方形/竖式标按高 104 对齐**（允许最多 2.6× 放大 + UnsharpMask 锐化）→ 380×140 白底画布 → WebP q90；57 个共 238 KB
+- index.html 品牌墙 52 → 56 项（7×8 整行），说明文案经 owner 的 site.json 覆盖也已同步为「…飞利浦、中国银行、建设银行、兴业银行、平安银行等 60+ 品牌长期合作」（site.json + site.js 双胞胎同改）
+- 注意：`brandcand` 候选目录 24h 后被 scratch 清理；脚本已做「候选缺失 → 退回在库 webp」的兜底
