@@ -23,7 +23,7 @@
    "note": "",
    "perms": {
     "groupPrice": true,
-    "edit": false
+    "edit": true
    },
    "salt": "0eb9e425c755f338708f3a78f6bf292a",
    "iters": 120000,
