@@ -8,7 +8,7 @@
    "note": "默认会员账号",
    "perms": {
     "groupPrice": true,
-    "edit": true
+    "edit": false
    },
    "salt": "d9906927fc8e8de52a795b6a2061abd2",
    "iters": 120000,
