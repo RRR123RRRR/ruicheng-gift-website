@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-21",
  "users": [
   {
    "id": "u1",
@@ -8,7 +8,7 @@
    "note": "默认会员账号",
    "perms": {
     "groupPrice": true,
-    "edit": false
+    "edit": true
    },
    "salt": "d9906927fc8e8de52a795b6a2061abd2",
    "iters": 120000,
