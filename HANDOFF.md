@@ -148,3 +148,11 @@ cat AI_RULES.md              # 看规则
 - 字段：`dealPrice`=团购价 / `dealLabel`='团购价'；`price`=零售价 → 游客/普通会员看到红色「销售价」=零售价（无划线）；有团购价权限的会员看到团购价红 + 零售价划线
 - 图片用 openpyxl 锚点 `im.anchor._from.(row,col)` 按「产品展示」列取（找不到退邻行 / 包装列、取字节最大）；42→43 全有图
 - `products.html` 引入 zga.js，并在合并 IIFE 里 unshift 分类 `zga`「ZGA 电子」（subcats：音频类/电源类/多功能礼品类/大礼包，subcatLabels 'ZGA 分类'）；全部产品 2497 → 2540，品牌 59 个（新增 ZGA）
+
+
+## 2026-12-21（四）：导入歌帝梵巧克力（35 款）
+
+- 源：`C:\Users\admin\Desktop\采购\采购成本表\12月销售表\新欧科-歌帝梵常规巧克力报价单.xlsx`（单 sheet，35 款，全有图）
+- `scripts/extract_godiva.py` → `site/assets/godiva/gd-001…035.webp`（35 张，长边≤1000 WebP q80，共 1.07MB）+ `data/godiva.js|json`（`window.RC_GODIVA`）
+- 字段：零售价=price（游客红色「销售价」）、团购价=dealPrice（会员可见）；净含量→size，箱规→color，配置/保质期/尺寸/条码→desc，货品编号→model
+- `products.html` 引入 godiva.js 并 unshift 分类 `godiva`「歌帝梵巧克力」（无子分类）；全部产品 2540 → 2575
