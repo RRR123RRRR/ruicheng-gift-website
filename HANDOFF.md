@@ -139,3 +139,12 @@ cat AI_RULES.md              # 看规则
 - 新脚本 `scripts/brand_logo_tune.py`：去近白/低饱和杂色 → 裁白边 → **横幅标（≥1.6:1）按宽 330 对齐，方形/竖式标按高 104 对齐**（允许最多 2.6× 放大 + UnsharpMask 锐化）→ 380×140 白底画布 → WebP q90；57 个共 238 KB
 - index.html 品牌墙 52 → 56 项（7×8 整行），说明文案经 owner 的 site.json 覆盖也已同步为「…飞利浦、中国银行、建设银行、兴业银行、平安银行等 60+ 品牌长期合作」（site.json + site.js 双胞胎同改）
 - 注意：`brandcand` 候选目录 24h 后被 scratch 清理；脚本已做「候选缺失 → 退回在库 webp」的兜底
+
+
+## 2026-12-21（三）：导入 ZGA 电子产品（43 款）到产品中心
+
+- 源：`C:\Users\admin\Desktop\采购\采购成本表\12月销售表\ZGA 电子产品报价单 新欧科.xlsx`（77.8MB，4 个 sheet：音频类 29 / 电源类 10 / 多功能礼品类 2 / 大礼包 2）
+- `scripts/extract_zga.py` → `site/assets/zga/zga-001…043.webp`（43 张，长边≤1000，WebP q80，共 1.06MB）+ `site/assets/data/zga.js|json`（`window.RC_ZGA`）
+- 字段：`dealPrice`=团购价 / `dealLabel`='团购价'；`price`=零售价 → 游客/普通会员看到红色「销售价」=零售价（无划线）；有团购价权限的会员看到团购价红 + 零售价划线
+- 图片用 openpyxl 锚点 `im.anchor._from.(row,col)` 按「产品展示」列取（找不到退邻行 / 包装列、取字节最大）；42→43 全有图
+- `products.html` 引入 zga.js，并在合并 IIFE 里 unshift 分类 `zga`「ZGA 电子」（subcats：音频类/电源类/多功能礼品类/大礼包，subcatLabels 'ZGA 分类'）；全部产品 2497 → 2540，品牌 59 个（新增 ZGA）
