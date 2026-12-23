@@ -268,7 +268,9 @@
   applyOverrides();
   var state = { cat: param('cat') || 'all', sub: 'all', brand: param('brand') || 'all', brandExpand: false, q: '', sort: 'default', pmin: '', pmax: '', shown: PAGE };
   var HIDE = window.RC_HIDE || [];
-  function isHidden(p) { return HIDE.length > 0 && HIDE.indexOf(p.id) >= 0; }
+  var XHIDE = []; /* 编辑模式下「已删除但未保存」的商品：不刷新页面也保持隐藏（加载更多/筛选重绘时生效） */
+  window.RC_SET_EXTRA_HIDDEN = function (arr) { XHIDE = (arr || []).slice(); };
+  function isHidden(p) { return (HIDE.length > 0 && HIDE.indexOf(p.id) >= 0) || (XHIDE.length > 0 && XHIDE.indexOf(p.id) >= 0); }
   var visibleTotal = 0, catCounts = {};
   for (var hi = 0; hi < data.products.length; hi++) {
     var hp = data.products[hi];
@@ -496,6 +498,7 @@
     if (shownEl) {
       shownEl.textContent = list.length ? ('已显示 ' + slice.length + ' / ' + list.length + ' 件') : '';
     }
+    if (typeof window.RCE_AFTER_RENDER === 'function') { try { window.RCE_AFTER_RENDER(); } catch (e) { } }
   }
 
   if (brandEl && data.updated) {

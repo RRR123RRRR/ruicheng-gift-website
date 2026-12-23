@@ -156,3 +156,13 @@ cat AI_RULES.md              # 看规则
 - `scripts/extract_godiva.py` → `site/assets/godiva/gd-001…035.webp`（35 张，长边≤1000 WebP q80，共 1.07MB）+ `data/godiva.js|json`（`window.RC_GODIVA`）
 - 字段：零售价=price（游客红色「销售价」）、团购价=dealPrice（会员可见）；净含量→size，箱规→color，配置/保质期/尺寸/条码→desc，货品编号→model
 - `products.html` 引入 godiva.js 并 unshift 分类 `godiva`「歌帝梵巧克力」（无子分类）；全部产品 2540 → 2575
+
+
+## 2026-12-23：删完无图商品 + 修复「编辑模式删除后点加载更多会复原/刷新」
+
+- **删除无图商品**：新脚本 `scripts/prune_noimg.py`（可反复运行；`--dry` 先看名单）→ 删掉 `products.js` 26 个（fn-053、mf-001…）+ `nianhuo.js` 15 个（nh-051…）= 41 个，重算 categories count/imgs 与 brands；全部产品 2575 → **2534**，页面「图片待补」占位 0 个。
+  - 坑：`prune_noimg.py` 第一版把 `window.RC_PRODUCTS = {` 的 `=` 弄丢了导致整页白屏，已修为 `prefix = t[:m.end()] + " "`（保留等号）；以后重写数据文件务必 `node --check`。
+- **编辑器删除 × 加载更多复原**：原因 = 删除只做了 DOM `display:none`（`editor.js applyCatalog`），main.js `render()` 重新出卡时按 `site.hiddenProducts`（已保存值）过滤 → 卡片复活且编辑按钮丢失。
+  - main.js：新增 `XHIDE`（`window.RC_SET_EXTRA_HIDDEN(arr)` 由编辑器同步草稿里的 hiddenProducts），`isHidden()` 同时看 HIDE 与 XHIDE；`render()` 末尾回调 `window.RCE_AFTER_RENDER()`。
+  - editor.js：`applyAll()` 在 `RC_CATALOG_REFRESH()` 之前先同步 XHIDE（撤销后能立刻恢复）；`applyCatalog()` 也同步；新增 `window.RCE_AFTER_RENDER = decorateCatalog + applyCatalog`，重绘后自动补回 × / 改价格按钮；`editor.js?v=7`。
+  - 实测：删 2 张 → 计数 2534→2533→2532 且不再出现；点加载更多 24→48 张已删仍隐藏、新卡都有 ×；撤销后 fn-001 立即恢复、计数回 2534；全程无刷新（`window.__mark` 仍在）。

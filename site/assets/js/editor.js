@@ -128,6 +128,8 @@
     });
     // 让 main.js 的覆盖生效（价格 / 名称 / 商品图片）
     if (window.RC_SITE) window.RC_SITE.productOverrides = d.productOverrides || {};
+    /* 先同步「已删但未保存」的商品列表，再让 main.js 重绘（撤销后也能立刻恢复显示） */
+    if (window.RC_SET_EXTRA_HIDDEN) window.RC_SET_EXTRA_HIDDEN(d.hiddenProducts || []);
     if (window.RC_CATALOG_REFRESH) window.RC_CATALOG_REFRESH();
     // 隐藏的子项（卡片 / logo / 步骤…）
     Object.keys(ITEM_SEL).forEach(function (sid) {
@@ -182,13 +184,17 @@
 
   // 产品目录页：按 hiddenProducts 隐藏 / 恢复商品卡
   function applyCatalog() {
-    var grid = document.getElementById('catalogGrid'); if (!grid) return;
     var hid = state.draft.hiddenProducts || [];
+    /* 同步给 main.js：重新渲染（加载更多 / 筛选 / 登录切换）后，未保存的删除依然保持隐藏 */
+    if (window.RC_SET_EXTRA_HIDDEN) window.RC_SET_EXTRA_HIDDEN(hid);
+    var grid = document.getElementById('catalogGrid'); if (!grid) return;
     $$('.cat-card', grid).forEach(function (card) {
       var o = card.querySelector('[data-open]'); if (!o) return;
       card.style.display = hid.indexOf(o.getAttribute('data-open')) >= 0 ? 'none' : '';
     });
   }
+  /* main.js 每次重绘商品网格后回调：重新挂上编辑按钮（× / 改价格）并隐藏已删卡片 */
+  window.RCE_AFTER_RENDER = function () { decorateCatalog(); applyCatalog(); };
 
   /* ---------- 通用元素覆盖：导航栏 / 页脚 / 任意元素的文字·字体·字号·颜色·链接·图片 ---------- */
   var FONT_CSS = {
